@@ -105,30 +105,43 @@
        "html": "공개 자료 기준 대표 랩 — 출국 전 1저자 논문과 추천서를 만드는 랩 선택에 참고하세요."
       },
       {
-       "t": "pf",
+       "t": "pdgrid",
        "groups": [
         {
          "domain": "대사·비만",
          "items": [
           {
            "name": "최장현",
-           "org": "UNIST · 현재 인턴 지도교수(PI)",
-           "why": "POSTECH 박사 → Harvard/DFCI(Spiegelman) 포닥 · 대사·비만·MASLD · 지금 직접 지도받는 추천서"
+           "org": "현재 인턴 지도교수(PI)",
+           "why": "POSTECH 박사 → Harvard/DFCI(Spiegelman) 포닥 · 대사·비만·MASLD · 지금 직접 지도받는 추천서",
+           "goto": {
+            "tab": "lab",
+            "sub": "p_choi"
+           }
           },
           {
            "name": "박지영",
-           "org": "UNIST",
-           "why": "SNU 박사 → UTSW(Scherer) 포닥·Instructor · 2025 PhD 조우빈 → UTSW 포닥 배출 · 2023~24 UCSD 방문"
+           "why": "SNU 박사 → UTSW(Scherer) 포닥·Instructor · 2025 PhD 조우빈 → UTSW 포닥 배출 · 2023~24 UCSD 방문",
+           "goto": {
+            "tab": "lab",
+            "sub": "p_parkjy"
+           }
           },
           {
            "name": "윤혜진",
-           "org": "UNIST",
-           "why": "SNU 박사 → Harvard Med(Haigis) 포닥 2015~2022 · HFSP 2026"
+           "why": "SNU 박사 → Harvard Med(Haigis) 포닥 2015~2022 · HFSP 2026",
+           "goto": {
+            "tab": "lab",
+            "sub": "p_yoonhj"
+           }
           },
           {
            "name": "고명곤",
-           "org": "UNIST",
-           "why": "SNU 박사 → Harvard Med → La Jolla Institute(Rao) · Nature 2010·2013 · LJI/UCSD·UPenn 라인"
+           "why": "SNU 박사 → Harvard Med → La Jolla Institute(Rao) · Nature 2010·2013 · LJI/UCSD·UPenn 라인",
+           "goto": {
+            "tab": "lab",
+            "sub": "p_komg"
+           }
           }
          ]
         },
@@ -137,18 +150,28 @@
          "items": [
           {
            "name": "황성민",
-           "org": "UNIST · 2027-1 후보",
-           "why": "POSTECH 박사 → Weill Cornell(2020~2025) 포닥 · Nature 2024 1저자 · 2026년까지 MSKCC·Duke 공저"
+           "org": "2027-1 후보",
+           "why": "POSTECH 박사 → Weill Cornell(2020~2025) 포닥 · Nature 2024 1저자 · 2026년까지 MSKCC·Duke 공저",
+           "goto": {
+            "tab": "lab",
+            "sub": "p_hwang"
+           }
           },
           {
            "name": "이상준",
-           "org": "UNIST",
-           "why": "쓰쿠바 박사 → St. Jude(Kanneganti) 포닥 · Nature 2021 · Sci Immunol · 선천면역·PANoptosis"
+           "why": "쓰쿠바 박사 → St. Jude(Kanneganti) 포닥 · Nature 2021 · Sci Immunol · 선천면역·PANoptosis",
+           "goto": {
+            "tab": "lab",
+            "sub": "p_leesj"
+           }
           },
           {
            "name": "채영찬",
-           "org": "UNIST",
-           "why": "POSTECH 박사 → Wistar 포닥·Associate Staff Scientist · Johns Hopkins 방문 2023~24"
+           "why": "POSTECH 박사 → Wistar 포닥·Associate Staff Scientist · Johns Hopkins 방문 2023~24",
+           "goto": {
+            "tab": "lab",
+            "sub": "p_chaeyc"
+           }
           }
          ]
         },
@@ -157,28 +180,43 @@
          "items": [
           {
            "name": "강세병",
-           "org": "UNIST",
-           "why": "UAB PhD · PhD 3명 → <b>Wistar(2025)·Penn(2025)·St. Jude(2023)</b> 포닥 배출 · 단백질 나노입자·나노바디"
+           "why": "UAB PhD · PhD 3명 → <b>Wistar(2025)·Penn(2025)·St. Jude(2023)</b> 포닥 배출 · 단백질 나노입자·나노바디",
+           "goto": {
+            "tab": "lab",
+            "sub": "p_kangsb"
+           }
           },
           {
            "name": "김은희",
-           "org": "UNIST",
-           "why": "아주대 박사 → Cleveland Clinic·MSKCC 포닥 · <b>PhD 2024 → DFCI 포닥</b>, MS 2023 → Boston Children's"
+           "why": "아주대 박사 → Cleveland Clinic·MSKCC 포닥 · <b>PhD 2024 → DFCI 포닥</b>, MS 2023 → Boston Children's",
+           "goto": {
+            "tab": "lab",
+            "sub": "p_kimeh"
+           }
           },
           {
            "name": "김홍태",
-           "org": "UNIST",
-           "why": "가톨릭대 박사 → Mayo·Yale(Junjie Chen) 포닥 · <b>PhD 이남수 → MD Anderson</b> · DNA 손상·CML"
+           "why": "가톨릭대 박사 → Mayo·Yale(Junjie Chen) 포닥 · <b>PhD 이남수 → MD Anderson</b> · DNA 손상·CML",
+           "goto": {
+            "tab": "lab",
+            "sub": "p_kimht"
+           }
           },
           {
            "name": "김재익",
-           "org": "UNIST",
-           "why": "(신경) SNU 박사 → Stanford 포닥 · PhD 이영은 → MIT, 김현진 → Univ of Colorado"
+           "why": "(신경) SNU 박사 → Stanford 포닥 · PhD 이영은 → MIT, 김현진 → Univ of Colorado",
+           "goto": {
+            "tab": "lab",
+            "sub": "p_kimjy"
+           }
           },
           {
            "name": "남덕우",
-           "org": "UNIST",
-           "why": "(AI) KAIST PhD · PhD Sora Yoon → UPenn 포닥(2020) · UPenn 공저"
+           "why": "(AI) KAIST PhD · PhD Sora Yoon → UPenn 포닥(2020) · UPenn 공저",
+           "goto": {
+            "tab": "lab",
+            "sub": "p_namdw"
+           }
           }
          ]
         }
@@ -291,15 +329,15 @@
        "html": "공개 자료 기준 대표 랩 — 출국 전 1저자 논문과 추천서를 만드는 랩 선택에 참고하세요."
       },
       {
-       "t": "pf",
+       "t": "pdgrid",
        "groups": [
         {
-         "domain": "서울대 (생명과학부)",
+         "domain": "",
          "items": [
           {
            "name": "김빛내리",
            "org": "IBS RNA 연구단장 · NAS·RS 회원",
-           "why": "RNA·mRNA·CRISPR — 최근 제자·포닥 → <b>Harvard(Weingarten)·Yale(Pyle)·Stanford(Howard Chang)·MIT(Kwanghun Chung)·Broad·UCSF/Arc Institute·Univ of Washington(Shendure)</b>·Mount Sinai·UCLA·ETH. RNA 모달리티·유전자제어 최강 카드."
+           "why": "RNA·mRNA·CRISPR — 최근 제자·포닥 → <b>Harvard(Weingarten)·Yale(Pyle)·Stanford(Howard Chang)·MIT(Kwanghun Chung)·Broad·UCSF/Arc Institute·Univ of Washington(Shendure)</b>·Mount Sinai·UCLA·ETH · RNA 모달리티·유전자제어 최강 카드"
           },
           {
            "name": "백성희",
@@ -309,7 +347,7 @@
           {
            "name": "정종경",
            "org": "유전공학연구소장",
-           "why": "세포신호·신경·대사(파킨슨·미토콘드리아) → <b>UMass 부교수·Univ of Toronto 부교수·UC Irvine 교수·UNC Chapel Hill 조교수</b>·UCSF·Caltech·UPenn·Dana-Farber. 배출이 매우 많고 제자들이 미국에서 교수·연구원으로 자리 잡음."
+           "why": "세포신호·신경·대사(파킨슨·미토콘드리아) → <b>UMass 부교수·Univ of Toronto 부교수·UC Irvine 교수·UNC Chapel Hill 조교수</b>·UCSF·Caltech·UPenn·Dana-Farber · 배출 다수, 제자들이 미국 교수·연구원으로 자리 잡음"
           }
          ]
         }
@@ -400,20 +438,20 @@
        "html": "공개 자료 기준 대표 랩 — 출국 전 1저자 논문과 추천서를 만드는 랩 선택에 참고하세요."
       },
       {
-       "t": "pf",
+       "t": "pdgrid",
        "groups": [
         {
-         "domain": "KAIST (생명과학과 · GSMSE)",
+         "domain": "",
          "items": [
           {
            "name": "이흥규",
            "org": "면역항암(뇌종양·T세포)",
-           "why": "→ <b>Harvard Med(도동선)·Boston Children's(김채원)·WashU(김유민)·Univ of Rochester(김현진)·Cedars-Sinai(임주희)·City of Hope(김재호)</b> 등 6명+. KAIST 면역항암 1순위 · Yale·Iwasaki 라인 · JEM 2025."
+           "why": "→ <b>Harvard Med(도동선)·Boston Children's(김채원)·WashU(김유민)·Univ of Rochester(김현진)·Cedars-Sinai(임주희)·City of Hope(김재호)</b> 등 6명+ · KAIST 면역항암 1순위 · Yale·Iwasaki 라인 · JEM 2025."
           },
           {
            "name": "임대식",
            "org": "Wnt·줄기세포·간암",
-           "why": "→ <b>Harvard Med·MIT·UC Berkeley·MD Anderson·Penn</b> 등 8명+. 미국 포닥 배출 수 최상위."
+           "why": "→ <b>Harvard Med·MIT·UC Berkeley·MD Anderson·Penn</b> 등 8명+ · 미국 포닥 배출 수 최상위"
           },
           {
            "name": "정원일",
@@ -520,10 +558,10 @@
        "html": "공개 자료 기준 대표 랩 — 출국 전 1저자 논문과 추천서를 만드는 랩 선택에 참고하세요."
       },
       {
-       "t": "pf",
+       "t": "pdgrid",
        "groups": [
         {
-         "domain": "POSTECH (생명과학과)",
+         "domain": "",
          "items": [
           {
            "name": "임신혁",

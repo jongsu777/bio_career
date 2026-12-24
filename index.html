@@ -1365,6 +1365,117 @@ main { min-width: 0; }
   .stat-grid.boxed { grid-template-columns: minmax(0, 1fr); }
   .stat-grid.boxed .stat:last-child:nth-child(odd) { grid-column: auto; }
 }
+/* 미국 포닥 배출 대표 랩 — stats.boxed와 같은 시각 언어: 3열 박스 그리드 + 은은한 테두리 + 상단 교수/랩명 파스텔 알약 배지 */
+.pd-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.pd-card {
+  grid-column: span 2;
+  background: var(--card);
+  border: 1px solid rgb(15 23 42 / .14);
+  border-radius: 14px;
+  padding: 12px 14px 14px;
+  min-width: 0;
+}
+/* 항목이 3의 배수+2(예: 5개)면 마지막 줄 2개가 3열 폭을 반씩 나눠 빈 칸 없이 채움 */
+.pd-list .pd-card:nth-child(3n+1):nth-last-child(2),
+.pd-list .pd-card:last-child:nth-child(3n+2) { grid-column: span 3; }
+/* 항목이 4개면 2×2 박스로 나눠 마지막 줄이 한 칸에 몰리지 않게 */
+.pd-list .pd-card:first-child:nth-last-child(4),
+.pd-list .pd-card:first-child:nth-last-child(4) ~ .pd-card { grid-column: span 3; }
+.pd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.pd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 10px;
+  border: 0;
+  margin: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-align: left;
+  color: var(--pill-fg, var(--text));
+  background: var(--pill-bg, transparent);
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+button.pd-pill {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+button.pd-pill:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+button.pd-pill:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.pd-pill .prof-arrow { font-weight: 700; font-size: 1.15em; line-height: 1; margin-left: 1px; transition: transform 120ms ease-out; }
+button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
+.pd-org {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--quiet);
+  line-height: 1.4;
+  min-width: 0;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.pd-why {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.55;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.pd-why b { font-weight: 700; }
+/* 교수/랩명 알약 배지 — 항목별 파스텔 8색 순환(stats.boxed와 같은 팔레트) */
+.pd-list .pd-card:nth-child(8n+1) .pd-pill { --pill-fg: #1D4ED8; --pill-bg: rgb(37 99 235 / .11); } /* 파랑 */
+.pd-list .pd-card:nth-child(8n+2) .pd-pill { --pill-fg: #0E7490; --pill-bg: rgb(8 145 178 / .11); } /* 청록 */
+.pd-list .pd-card:nth-child(8n+3) .pd-pill { --pill-fg: #4338CA; --pill-bg: rgb(99 102 241 / .12); } /* 인디고 */
+.pd-list .pd-card:nth-child(8n+4) .pd-pill { --pill-fg: #334155; --pill-bg: rgb(71 85 105 / .11); } /* 슬레이트 */
+.pd-list .pd-card:nth-child(8n+5) .pd-pill { --pill-fg: #0369A1; --pill-bg: rgb(2 132 199 / .10); } /* 하늘 */
+.pd-list .pd-card:nth-child(8n+6) .pd-pill { --pill-fg: #0F766E; --pill-bg: rgb(13 148 136 / .11); } /* 틸 */
+.pd-list .pd-card:nth-child(8n+7) .pd-pill { --pill-fg: #6D28D9; --pill-bg: rgb(124 58 237 / .11); } /* 보라 */
+.pd-list .pd-card:nth-child(8n+8) .pd-pill { --pill-fg: #BE123C; --pill-bg: rgb(244 63 94 / .10); } /* 로즈 */
+@media (prefers-color-scheme: dark) {
+  .pd-card { border-color: rgb(255 255 255 / .16); }
+  .pd-list .pd-card:nth-child(8n+1) .pd-pill { --pill-fg: #93C5FD; --pill-bg: rgb(96 165 250 / .16); }
+  .pd-list .pd-card:nth-child(8n+2) .pd-pill { --pill-fg: #67E8F9; --pill-bg: rgb(34 211 238 / .15); }
+  .pd-list .pd-card:nth-child(8n+3) .pd-pill { --pill-fg: #A5B4FC; --pill-bg: rgb(129 140 248 / .17); }
+  .pd-list .pd-card:nth-child(8n+4) .pd-pill { --pill-fg: #CBD5E1; --pill-bg: rgb(148 163 184 / .15); }
+  .pd-list .pd-card:nth-child(8n+5) .pd-pill { --pill-fg: #7DD3FC; --pill-bg: rgb(56 189 248 / .15); }
+  .pd-list .pd-card:nth-child(8n+6) .pd-pill { --pill-fg: #5EEAD4; --pill-bg: rgb(45 212 191 / .15); }
+  .pd-list .pd-card:nth-child(8n+7) .pd-pill { --pill-fg: #C4B5FD; --pill-bg: rgb(167 139 250 / .17); }
+  .pd-list .pd-card:nth-child(8n+8) .pd-pill { --pill-fg: #FDA4AF; --pill-bg: rgb(251 113 133 / .15); }
+}
+@media (max-width: 899px) {
+  .pd-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pd-list .pd-card,
+  .pd-list .pd-card:nth-child(3n+1):nth-last-child(2),
+  .pd-list .pd-card:last-child:nth-child(3n+2),
+  .pd-list .pd-card:first-child:nth-last-child(4),
+  .pd-list .pd-card:first-child:nth-last-child(4) ~ .pd-card { grid-column: auto; }
+  /* 2열일 때 항목이 홀수(예: 5개)면 마지막 1개가 두 열을 다 채워 빈 칸 없이 마무리 */
+  .pd-list .pd-card:last-child:nth-child(odd) { grid-column: span 2; }
+}
+@media (max-width: 519px) {
+  .pd-list { grid-template-columns: minmax(0, 1fr); }
+  .pd-list .pd-card:last-child:nth-child(odd) { grid-column: auto; }
+}
 .school-section { margin-top: 12px; }
 .ss-label {
   font-size: 12px;
@@ -2343,6 +2454,33 @@ main { min-width: 0; }
     }).join("") + '</div>';
   }
 
+  /* 미국 포닥 배출 대표 랩: 3열 박스 그리드 + 상단 교수/랩명 알약 배지. 그룹이 여러 개면(UNIST) 알약 옆 메타에 분야를 붙이고,
+     goto가 있으면 교수명 알약 자체가 상세 카드(lab 탭) 이동 버튼이 된다. */
+  function pdGridHtml(b) {
+    var groups = b.groups || [];
+    var multi = groups.length > 1;
+    var cards = [];
+    groups.forEach(function (g) {
+      (g.items || []).forEach(function (it) {
+        var meta = [];
+        if (multi && g.domain) meta.push(g.domain);
+        if (it.org) meta.push(it.org);
+        var pill;
+        if (it.goto) {
+          pill = '<button class="pd-pill pd-link" type="button" data-goto-tab="' + attr(it.goto.tab) + '" data-goto-sub="' + attr(it.goto.sub) +
+            '" aria-label="' + attr(it.name + " 교수 상세 보기") + '" title="' + attr(it.name + " 교수 상세 보기") + '">' +
+            it.name + '<span class="prof-arrow" aria-hidden="true">\u203A</span></button>';
+        } else {
+          pill = '<span class="pd-pill">' + it.name + '</span>';
+        }
+        cards.push('<div class="pd-card"><div class="pd-head">' + pill +
+          (meta.length ? '<span class="pd-org">' + meta.join(" · ") + '</span>' : '') + '</div>' +
+          '<p class="pd-why">' + it.why + '</p></div>');
+      });
+    });
+    return '<div class="pd-list">' + cards.join("") + '</div>';
+  }
+
   function facStatsHtml(items, opts) {
     var list = items || [];
     /* 전체 교수 카드 기본 = 3열×2줄 박스 + 9칸 알약 배지(강병헌 카드 스타일), CSS .fac-stats 기본값으로 통일 */
@@ -2653,6 +2791,7 @@ main { min-width: 0; }
           }).join("") + '</div>';
       }).join("") + '</div>';
     }
+    if (t === "pdgrid") return pdGridHtml(b);
     if (t === "fields") {
       return '<div class="field-list">' + b.items.map(function (f) {
         var h = '<div class="field"><div class="field-head"><span class="field-rank">' + f.rank + '</span>' +
