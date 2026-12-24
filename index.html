@@ -53,92 +53,280 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .wrap {
-  max-width: 920px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  padding: 20px 20px calc(44px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 14px;
   min-width: 0;
 }
-.topbar {
+
+/* ===== 사이트 상단 고정 헤더 (PC: 가로 텍스트 메뉴 / 모바일: ☰ 햄버거 드로어) ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgb(255 255 255 / .86);
+  -webkit-backdrop-filter: blur(10px) saturate(1.5);
+  backdrop-filter: blur(10px) saturate(1.5);
+  border-bottom: 1px solid rgb(15 23 42 / .08);
+}
+@media (prefers-color-scheme: dark) {
+  .site-header {
+    background: rgb(16 17 20 / .84);
+    border-bottom-color: rgb(255 255 255 / .1);
+  }
+}
+.nav-bar {
+  max-width: 1120px;
+  margin: 0 auto;
+  height: 60px;
+  padding: 0 20px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 2px 2px 0;
+  gap: 16px;
   min-width: 0;
 }
-.topbar h1 {
+.brand {
   margin: 0;
-  font-size: 20px;
+  flex-shrink: 0;
+  color: var(--text);
+  font-size: clamp(16px, 1.5vw, 18px);
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.2;
+  white-space: nowrap;
+}
+.topnav {
+  flex: 1 1 auto;
   min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0;
+}
+.tab-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-family: inherit;
+  font-size: clamp(11px, 1.18vw, 14px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  height: 100%;
+  padding: 0 clamp(5px, .85vw, 12px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+  border-radius: 0;
+  transition: color 140ms ease-out;
+}
+.tab-btn span { display: inline; }
+.tab-btn:hover { color: #0f172a; }
+.tab-btn:focus-visible { outline: 2px solid #2563eb; outline-offset: -5px; border-radius: 6px; }
+.tab-btn.active { color: #1e3a8a; font-weight: 700; }
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  left: clamp(4px, .7vw, 10px);
+  right: clamp(4px, .7vw, 10px);
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 2px 2px 0 0;
+  background: #2563eb;
+}
+@media (prefers-color-scheme: dark) {
+  .tab-btn { color: #9aa3b2; }
+  .tab-btn:hover { color: #ffffff; }
+  .tab-btn.active { color: #93c5fd; }
+  .tab-btn.active::after { background: #60a5fa; }
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
 }
 .road-toggle {
   appearance: none;
-  border: none;
-  background: var(--card);
+  border: 1px solid rgb(15 23 42 / .14);
+  background: transparent;
   color: var(--text);
   font-family: inherit;
-  font-size: 13px;
+  font-size: clamp(12px, 1.05vw, 13px);
   font-weight: 700;
-  min-height: 44px;
-  padding: 0 14px;
+  min-height: 38px;
+  padding: 0 clamp(9px, 1vw, 13px);
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
 }
+.nav-actions .road-toggle:hover { background: var(--fill); }
 .road-toggle:active { transform: scale(.97); }
-.road-toggle[aria-expanded="true"] { background: var(--key); color: var(--on-key); }
-.road-panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.road-panel[hidden] { display: none; }
-.tabs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-  min-width: 0;
-  padding: 4px;
-  background: var(--card);
-  border-radius: 18px;
-}
-.tab-btn {
+.nav-actions .road-toggle[aria-expanded="true"],
+.nav-actions .road-toggle[aria-expanded="true"]:hover { background: var(--key); color: var(--on-key); border-color: var(--key); }
+.rt-short { display: none; }
+.menu-toggle {
+  display: none;
   appearance: none;
   border: none;
   background: transparent;
-  color: var(--quiet);
+  color: var(--text);
   font-family: inherit;
-  font-size: clamp(10px, 2.9vw, 12.5px);
-  font-weight: 700;
-  line-height: 1.25;
-  padding: 3px 2px;
-  min-height: 46px;
-  border-radius: 12px;
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 10px;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  white-space: normal;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 120ms ease-out;
+}
+.menu-toggle:active { background: var(--fill); }
+.menu-toggle[aria-expanded="true"] { background: var(--fill); }
+.nav-scrim {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  background: rgb(15 23 42 / .36);
+  z-index: 1;
+}
+.nav-scrim[hidden] { display: none; }
+.mobile-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-bottom: 1px solid rgb(15 23 42 / .1);
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 20px 44px rgb(15 23 42 / .18);
+}
+.mobile-nav.open { display: flex; }
+.mobile-nav .tab-btn {
+  width: 100%;
+  height: auto;
+  min-height: 50px;
+  padding: 0 14px;
+  border-radius: 12px;
+  justify-content: flex-start;
+  gap: .35em;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.mobile-nav .tab-btn:hover { background: var(--fill); color: var(--text); }
+.mobile-nav .tab-btn.active {
+  background: rgb(37 99 235 / .09);
+  color: #1e3a8a;
+  font-weight: 700;
+  box-shadow: inset 3px 0 0 #2563eb;
+}
+.mobile-nav .tab-btn.active::after { display: none; }
+@media (prefers-color-scheme: dark) {
+  .mobile-nav .tab-btn.active { background: rgb(96 165 250 / .16); color: #bfdbfe; box-shadow: inset 3px 0 0 #60a5fa; }
+}
+/* 헤더 아래 얇은 서브 바: 기본정보 1줄 + 현재 위치 브레드크럼 */
+.sub-strip {
+  border-top: 1px solid rgb(15 23 42 / .06);
+  background: rgb(248 250 252 / .72);
+}
+@media (prefers-color-scheme: dark) {
+  .sub-strip { background: rgb(255 255 255 / .03); border-top-color: rgb(255 255 255 / .06); }
+}
+.sub-strip-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 6px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  min-width: 0;
+}
+.top-info {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--quiet);
   word-break: keep-all;
   overflow-wrap: anywhere;
-  width: 100%;
   min-width: 0;
-  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
 }
-.tab-btn:active { transform: scale(.97); }
-.tab-btn.active { background: var(--key); color: var(--on-key); }
-@media (min-width: 800px) {
-  .tabs { grid-template-columns: repeat(7, minmax(0, 1fr)); border-radius: 999px; }
-  .tab-btn { border-radius: 999px; min-height: 46px; padding: 4px 6px; font-size: 12.5px; }
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--quiet);
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+.breadcrumb .bc-sep { color: var(--faint); font-weight: 600; }
+.breadcrumb .bc-cur { color: #1e3a8a; }
+@media (prefers-color-scheme: dark) { .breadcrumb .bc-cur { color: #93c5fd; } }
+
+/* 모바일 (<900px): ☰ 햄버거 드로어 */
+@media (max-width: 899px) {
+  .nav-bar { height: 52px; padding: 0 12px 0 14px; gap: 6px; }
+  .brand { font-size: 17px; margin-right: auto; }
+  .topnav { display: none; }
+  .menu-toggle { display: inline-flex; }
+  .rt-full { display: none; }
+  .rt-short { display: inline; }
+  .nav-actions { gap: 4px; }
+  .nav-actions .road-toggle { border: none; min-height: 40px; padding: 0 8px; font-size: 12.5px; gap: 4px; }
+  .sub-strip-inner { padding: 5px 14px 6px; }
+  .top-info { font-size: 11.5px; line-height: 1.5; }
+  .breadcrumb { font-size: 11.5px; }
+  .wrap { padding: 14px 14px calc(36px + env(safe-area-inset-bottom)); }
+  .nav-scrim { display: block; }
+}
+@media (min-width: 900px) and (max-width: 1023px) {
+  .nav-bar { gap: 10px; padding: 0 16px; }
+  .brand { font-size: 16px; }
+  .tab-btn { font-size: 11px; padding: 0 5px; }
+  .road-toggle { font-size: 12px; padding: 0 9px; }
+  .sub-strip-inner { padding: 6px 16px; gap: 2px 8px; }
+  .top-info { font-size: 11px; }
+  .breadcrumb { font-size: 11px; }
+}
+@media (min-width: 900px) {
+  .mobile-nav, .nav-scrim { display: none !important; }
+}
+.road-panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.road-panel[hidden] { display: none; }
 main { min-width: 0; }
 .panel {
   display: none;
@@ -1398,25 +1586,10 @@ main { min-width: 0; }
   min-width: 0;
 }
 
-/* ===== 상단 기본정보 1줄 ===== */
-.topbar-left { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.top-info {
-  margin: 0;
-  font-size: 12px;
-  line-height: 1.5;
-  font-weight: 600;
-  color: var(--quiet);
-  word-break: keep-all;
-  overflow-wrap: anywhere;
-}
-
-/* ===== 1·2·3차 탭 선택 색상 구분 =====
-   1차 탭: 진한 다크 네이비(#0f172a) + 흰 글씨
+/* ===== 2·3차 선택 색상 구분 =====
+   1차(상단 메뉴): 진한 네이비/블루 텍스트 + 하단 2.5px 강조 밑줄 (위 .tab-btn)
    2차 탭: 선명한 블루(#2563eb) + 흰 글씨
    3차 탭: 진한 틸/에메랄드(#0f766e) + 흰 글씨 */
-.tab-btn { background: #f1f5f9; color: #475569; }
-.tab-btn.active, .tab-btn[aria-selected="true"] { background: #0f172a; color: #ffffff; font-weight: 700; }
-
 .sub-btn { background: #ffffff; color: #334155; border: 1px solid #cbd5e1; }
 .sub-btn.active, .sub-btn[aria-selected="true"] { background: #2563eb; color: #ffffff; border-color: #2563eb; font-weight: 700; }
 
@@ -1432,19 +1605,28 @@ main { min-width: 0; }
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="glyph-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></symbol></svg>
 
+<header class="site-header" id="siteHeader">
+  <div class="nav-bar">
+    <h1 class="brand" id="appTitle">🧬 바이오 진로</h1>
+    <nav class="topnav" id="tabNav" role="tablist" aria-label="바이오 진로 탭"></nav>
+    <div class="nav-actions">
+      <button class="road-toggle" type="button" id="roadBtn" aria-expanded="false" aria-controls="roadPanel">🗺️ 로드맵·체크</button>
+      <button class="menu-toggle" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기"><span aria-hidden="true">☰</span></button>
+    </div>
+  </div>
+  <div class="nav-scrim" id="navScrim" hidden></div>
+  <nav class="mobile-nav" id="mobileNav" role="tablist" aria-label="바이오 진로 메뉴" hidden></nav>
+  <div class="sub-strip">
+    <div class="sub-strip-inner">
+      <p class="top-info" id="appInfo"></p>
+      <nav class="breadcrumb" id="breadcrumb" aria-label="현재 위치"></nav>
+    </div>
+  </div>
+</header>
+
 <div class="wrap">
 
-  <header class="topbar">
-    <div class="topbar-left">
-      <h1 id="appTitle">🧬 바이오 진로</h1>
-      <p class="top-info" id="appInfo"></p>
-    </div>
-    <button class="road-toggle" type="button" id="roadBtn" aria-expanded="false" aria-controls="roadPanel">🗺️ 로드맵·체크</button>
-  </header>
-
   <section class="road-panel" id="roadPanel" hidden aria-label="2026~2029 준비 로드맵과 실행 체크리스트"></section>
-
-  <nav class="tabs" id="tabNav" role="tablist" aria-label="바이오 진로 탭"></nav>
 
   <main id="mainPanels"></main>
 
@@ -1887,16 +2069,34 @@ main { min-width: 0; }
     $("#appTitle").textContent = r.header.title;
     $("#appInfo").textContent = r.header.info;
     var roadBtn = $("#roadBtn");
-    roadBtn.textContent = r.header.toggle;
+    var toggleTxt = String(r.header.toggle || "🗺️ 로드맵·체크");
+    var toggleSp = toggleTxt.indexOf(" ");
+    var toggleIco = toggleSp > 0 ? toggleTxt.slice(0, toggleSp) : "";
+    var toggleLbl = toggleSp > 0 ? toggleTxt.slice(toggleSp + 1) : toggleTxt;
+    var toggleShort = toggleLbl.split("·")[0];
+    roadBtn.innerHTML = (toggleIco ? '<span class="rt-ico" aria-hidden="true">' + esc(toggleIco) + '</span>' : '') +
+      '<span class="rt-full">' + esc(toggleLbl) + '</span><span class="rt-short">' + esc(toggleShort) + '</span>';
     var roadPanel = $("#roadPanel");
     roadPanel.innerHTML = roadmapHtml(r);
 
-    // 1차 탭 + 패널
+    // 1차 탭 + 패널 (PC: 가로 텍스트 메뉴 / 모바일: ☰ 드로어)
+    function tabLabelText(t) {
+      return (t.label || []).reduce(function (acc, x, i) {
+        if (i === 0) return x;
+        return acc + (/^[\/·,:)]/.test(x) ? "" : " ") + x;
+      }, "");
+    }
     var nav = $("#tabNav");
     nav.innerHTML = r.tabs.map(function (t, i) {
       return '<button class="tab-btn' + (i === 0 ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') +
              '" aria-label="' + attr(t.ariaLabel) + '" data-tab="' + attr(t.id) + '" id="tab_' + attr(t.id) + '">' +
-             t.label.map(function (x) { return '<span>' + x + '</span>'; }).join("") + '</button>';
+             esc(tabLabelText(t)) + '</button>';
+    }).join("");
+    var mobileNav = $("#mobileNav");
+    mobileNav.innerHTML = r.tabs.map(function (t, i) {
+      return '<button class="tab-btn' + (i === 0 ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (i === 0 ? 'true' : 'false') +
+             '" aria-label="' + attr(t.ariaLabel) + '" data-tab="' + attr(t.id) + '">' +
+             esc(tabLabelText(t)) + '</button>';
     }).join("");
 
     var main = $("#mainPanels");
@@ -1921,6 +2121,25 @@ main { min-width: 0; }
     }
     setRoad(false, false);
 
+    /* ---------------- 모바일 ☰ 햄버거 드로어 ---------------- */
+    var menuBtn = $("#menuBtn");
+    var navScrim = $("#navScrim");
+    function setMenu(open, focusFirst) {
+      if (open) { mobileNav.removeAttribute("hidden"); mobileNav.classList.add("open"); }
+      else { mobileNav.setAttribute("hidden", ""); mobileNav.classList.remove("open"); }
+      if (navScrim) navScrim.hidden = !open;
+      if (menuBtn) {
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+        menuBtn.innerHTML = '<span aria-hidden="true">' + (open ? "✕" : "☰") + '</span>';
+      }
+      if (open && focusFirst) {
+        var first = mobileNav.querySelector(".tab-btn.active") || mobileNav.querySelector(".tab-btn");
+        if (first) first.focus();
+      }
+    }
+    setMenu(false, false);
+
     /* ---------------- 1차 탭 / 2차 탭 ---------------- */
     var panels = {};
     $$(".panel").forEach(function (p) { panels[p.dataset.panel] = p; });
@@ -1930,6 +2149,23 @@ main { min-width: 0; }
       var b = panels[k].querySelector(".sub-btn[data-sub]");
       defaultSub[k] = b ? b.dataset.sub : null;
     });
+
+    /* ---------------- 현재 위치 브레드크럼 ---------------- */
+    var bcEl = $("#breadcrumb");
+    var tabLabelMap = {};
+    r.tabs.forEach(function (t) { tabLabelMap[t.id] = t.ariaLabel || (t.label || []).join(" "); });
+    function setBreadcrumb(name) {
+      if (!bcEl) return;
+      var tabLbl = tabLabelMap[name] || "";
+      var subLbl = "";
+      var panel = panels[name];
+      if (panel) {
+        var act = panel.querySelector(".sub-btn[data-sub].active, .sub-chip[data-sub].active");
+        if (act) subLbl = (act.textContent || "").replace(/\s+/g, " ").trim();
+      }
+      bcEl.innerHTML = '<span class="bc-tab">' + esc(tabLbl) + '</span>' +
+        (subLbl ? '<span class="bc-sep" aria-hidden="true">&gt;</span><span class="bc-cur" aria-current="location">' + esc(subLbl) + '</span>' : "");
+    }
 
     function setSub(name, sub, save) {
       var panel = panels[name];
@@ -1947,6 +2183,7 @@ main { min-width: 0; }
         v.classList.toggle("active", v.dataset.sub === sub);
       });
       if (save) ssSet("bio_sub_v2_" + name, sub);
+      setBreadcrumb(name);
     }
 
     function setTab(name, save) {
@@ -1958,6 +2195,7 @@ main { min-width: 0; }
       });
       Object.keys(panels).forEach(function (k) { panels[k].classList.toggle("active", k === name); });
       setRoad(false, true);
+      setMenu(false, false);
       setSub(name, ssGet("bio_sub_v2_" + name) || defaultSub[name], false);
       if (save) ssSet("bio_tab_v2", name);
     }
@@ -2069,9 +2307,16 @@ main { min-width: 0; }
       if (!t || !t.closest) return;
 
       var tabBtn = t.closest(".tab-btn[data-tab]");
-      if (tabBtn) { setTab(tabBtn.dataset.tab, true); return; }
+      if (tabBtn) {
+        setTab(tabBtn.dataset.tab, true);
+        if (window.scrollTo) window.scrollTo(0, 0);
+        return;
+      }
 
-      if (t.closest("#roadBtn")) { setRoad(roadPanel.hidden, true); return; }
+      if (t.closest("#menuBtn")) { setMenu(!mobileNav.classList.contains("open"), true); return; }
+      if (t.closest("#navScrim")) { setMenu(false, false); return; }
+
+      if (t.closest("#roadBtn")) { setMenu(false, false); setRoad(roadPanel.hidden, true); return; }
 
       var subBtn = t.closest(".sub-btn[data-sub], .sub-chip[data-sub]");
       if (subBtn) {
@@ -2127,6 +2372,16 @@ main { min-width: 0; }
         if (ci2) toggleCheck(ci2);
         return;
       }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === "Escape" || e.key === "Esc") && mobileNav.classList.contains("open")) {
+        setMenu(false, false);
+        if (menuBtn) menuBtn.focus();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth >= 900 && mobileNav.classList.contains("open")) setMenu(false, false);
     });
 
     /* ---------------- 초기화 ---------------- */
