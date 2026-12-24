@@ -575,23 +575,21 @@ body {
   .page-header.ph-hero .ph-title { color: #bfdbfe; }
   .page-header.ph-hero .ph-sub { color: #cbd5e1; }
 }
-/* ===== 스크롤 시 Page Header까지 상단 고정(데스크톱·태블릿 ≥769px): 메뉴바+기본정보 바로 아래에 붙고 그 아래 본문만 스크롤 =====
+/* ===== 스크롤 시 Page Header(경로·제목·페이지 설명)까지 상단 고정(PC·모바일 전 해상도): 메뉴바+기본정보 바로 아래에 붙고 그 아래 본문만 스크롤 =====
    불투명 배경(--ground)으로 뒤로 지나가는 본문 글자가 비치지 않게 하며, z-index는 본문 카드보다 높고 상단 메뉴 드롭다운(.site-header:100)보다 낮다. */
-@media (min-width: 769px) {
+.ph-sticky {
+  position: sticky;
+  top: calc(var(--site-header-h, 0px) - 1px);
+  z-index: 50;
+  background: var(--ground);
+  margin: 0 -20px -14px;
+  padding: 6px 20px 14px;
+}
+@media (max-width: 899px) {
   .ph-sticky {
-    position: sticky;
-    top: calc(var(--site-header-h, 0px) - 1px);
-    z-index: 50;
-    background: var(--ground);
-    margin: 0 -20px -14px;
-    padding: 0 20px 14px;
+    margin: 0 -14px -10px;
+    padding: 4px 14px 10px;
   }
-}
-@media (min-width: 769px) and (max-width: 899px) {
-  .ph-sticky { margin: 0 -14px -14px; padding: 0 14px 14px; }
-}
-@media (max-width: 768px) {
-  .ph-sticky { position: static; }
 }
 .ph-top {
   display: flex;
