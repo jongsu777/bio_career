@@ -58,6 +58,14 @@
     "id": "p_bhakjh",
     "label": "박종화",
     "aria": "박종화 교수 상세"
+   },
+   {
+    "id": "p_chosw",
+    "label": "조승우"
+   },
+   {
+    "id": "p_parkte",
+    "label": "박태은"
    }
   ]
  },
@@ -66,17 +74,18 @@
    "blocks": [
     {
      "head": {
-      "title": "UNIST BME 순수 바이오 9개 랩 한눈에 보기",
+      "title": "UNIST BME 순수 바이오 11개 랩 한눈에 보기",
       "tag": {
        "kind": "count",
-       "html": "2026-12-24 공식 검증"
+       "html": "2026-12-24 공식 검증",
+       "text": "11명 · 순수 바이오"
       }
      },
      "blocks": [
       {
        "t": "p",
        "cls": "card-sub",
-       "html": "UNIST 바이오메디컬공학과(BME) 전체 31명 중 공학·기기·의료AI 분야를 제외하고, <b>생명과학과와 연구 결이 같은 순수 바이오(DNA 복구·유전자교정·줄기세포·면역·암·유전체) 9개 랩</b>만 추렸어요. *(기존 <b>조승우</b>·<b>박태은</b> 교수님은 생명과학랩실/추천랩실에서도 바로 연결됩니다.)*"
+       "html": "UNIST 바이오메디컬공학과(BME) 전체 교수진 중 공학·기기·의료AI 분야를 제외하고, 생명과학과와 연구 결이 같은 순수 바이오(DNA 복구·유전자교정·줄기세포·오가노이드·면역·암·유전체) 11개 랩을 모았어요."
       },
       {
        "t": "guide",
@@ -91,12 +100,12 @@
          ]
         },
         {
-         "num": "기존 반영 BME 2분",
+         "num": "11개 랩 구성",
          "numCls": "two",
-         "title": "조승우(CRISPR) · 박태은(장기모사칩)",
+         "title": "기존 반영 2분(조승우·박태은) 통합",
          "items": [
-          "<b>조승우</b> — 유전체교정·CRISPR · 추천서 영향력 최상위권(생명과학랩실·추천랩실 연계).",
-          "<b>박태은</b> — 장기모사칩·조직공학 · 오가노이드/약물전달(생명과학랩실·추천랩실 연계)."
+          "<b>조승우</b> — 유전체교정·CRISPR(CINDELA) · 추천서·임상번역(카스큐어) 최상위권.",
+          "<b>박태은</b> — 장기모사칩(BBB 칩)·오가노이드 · 하버드 Wyss 포닥 · 2026-09 교수 승진."
          ]
         }
        ]
@@ -184,6 +193,24 @@
           "한국인 표준게놈(Korea4K)·노화·액체생검(ctDNA)",
           "Harvard 의대(George Church) 포닥 · Cambridge 박사",
           "클리노믹스 공동대표 · 국가유전체/바이오벤처 네트워크 강점"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"bme\" data-goto-sub=\"p_chosw\">조승우<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "부교수 · 유전체 엔지니어링랩",
+          "CRISPR 유전자교정·항암 유전자 가위(CINDELA)·후생유전체",
+          "미국 Stanford HHMI 포닥(Howard Y. Chang 랩)",
+          "카스큐어테라퓨틱스 공동창업·CSO · 2026 임상 1상 목표"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"bme\" data-goto-sub=\"p_parkte\">박태은<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "교수 · 미세조직공학·나노의학(M-TEN)",
+          "오가노이드·장기모사칩(BBB 칩)·동물대체(NAMs)",
+          "미국 Harvard Wyss Institute 포닥(Don Ingber 랩)",
+          "2026-09 교수 승진 · 2028~2030 다층 과제 · Harvard 포닥 배출"
          ]
         }
        ],
@@ -863,6 +890,182 @@
         "contact": [
          "노화(Geromics) 또는 액체생검 메틸레이션 분석 분야 학부 인턴 가능 여부 문의."
         ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_chosw": {
+   "title": "조승우 부교수 · 유전체 엔지니어링랩(Genome Engineering Lab) · 바이오메디컬공학과 연구실",
+   "sub": "유전체 엔지니어링랩(Genome Engineering Lab) · 110동 801-7호",
+   "blocks": [
+    {
+     "head": null,
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "4",
+        "name": "조승우",
+        "pos": "부교수 · 유전체 엔지니어링랩(Genome Engineering Lab) · 바이오메디컬공학과",
+        "org": "110동 801-7호 · swcho@unist.ac.kr · 052-217-3250 · 2019~",
+        "rank": "교차 학과 · RNA·유전자편집",
+        "rankSub": false,
+        "tags": [
+         {
+          "text": "CRISPR 유전체 교정",
+          "rec": false
+         },
+         {
+          "text": "항암 유전자 가위(CINDELA)",
+          "rec": false
+         },
+         {
+          "text": "후생유전체·lncRNA",
+          "rec": false
+         },
+         {
+          "text": "CRISPR RNP 나노전달",
+          "rec": false
+         }
+        ],
+        "desc": "CRISPR 및 파생 기술로 질병 연관 발현 이상을 교정하는 전략을 개발. 암세포 DNA 돌연변이만 골라 자르는 유전자 가위 항암(CINDELA — 2022 PNAS, 2025 Cancer Research: 절반 가위 4개+PARP 억제제, 오가노이드·마우스 전임상)과 CRISPR RNP 나노전달·후생유전체 분석을 연구.",
+        "stats": [
+         [
+          "주 연구",
+          "CRISPR·dCas 기반 유전체 교정과 유전자 발현·후생유전체 조절(비암호화 영역) — 암세포 특이 InDel 돌연변이만 표적하는 유전자 가위 항암(CINDELA, Cas9-nickase+PARP 억제제), CRISPR RNP 전달, CML·골수형성이상증후군 약물반응 lncRNA·크로마틴 접근성"
+         ],
+         [
+          "핵심 기술·모델",
+          "Cas9/nCas9 다중(multiplex) CRISPR·CRISPRi/a, 전장 CRISPR 스크리닝, 환자 유래 대장암 오가노이드·마우스 이종이식 전임상, ATAC-seq·RNA-seq 후생유전체, 지질–실리카 하이브리드 나노입자(FAST-CRISPR), LNP 전달"
+         ],
+         [
+          "최근 3년 대표",
+          "Cancer Res 2025-05(다중 CRISPR/Cas9-nickase+PARP 억제제 항암, 교신) · Small 2026-01(FAST-CRISPR 지질–실리카 RNP 전달, 공동교신) · Bioact Mater 2027 온라인 2026-08(조직 유래 ECM 하이드로겔·전이 후생유전체, 박태은 공동교신) · iScience 2025-09(아자시티딘 반응 크로마틴 접근성) · Exp Mol Med 2025-07(다중 CRISPR 리뷰) · PNAS 2022(CINDELA 원개념)"
+         ],
+         [
+          "창업·연구비",
+          "카스큐어테라퓨틱스 공동창업·CSO(2020-06 UNIST 교원창업, 명경재·권태준·조승우·주진명·이환석 / 2025-10 포스트팁스 2차 선정, 2026-01 메디치바이오 MOU(HBV 간암), 2026 임상 1상 목표) · 다중장기칩 연구실(2024.05~2027.04, 15억, 주관) · 백혈병 lncRNA(2023.03~2027.02, 5.7억, 주관) · 합성치사 국제공동연구센터(2024.10~2026.12, 13.3억, 독일 IMB) · 메타 소프트오간(산업부 알키미스트, 포스텍 주관 공동, 2020~2026/27) → 2027년까지 다층 펀딩, 2026-12·2027-02·2027-04 잇단 종료로 이후 펀딩 불확실"
+         ],
+         [
+          "미국 네트워크",
+          "Stanford School of Medicine HHMI Center for Personal Dynamic Regulomes 포닥 2014~2018(Howard Y. Chang 랩 — Cell 2018 PVT1 1저자, Science 2018·Nat Methods 2017 공저) · PhD 서울대 생화학 2014(Jin-Soo Kim 랩 — Nat Biotechnol 2013 Cas9 1저자) · BS 중앙대 화학 2007 · 공동저자 M. Ryan Corces(Gladstone/UCSF) · 공개 Alumni 2명 모두 국내(정의환→카스큐어 CTO, 김지희→서울임상검사센터) — 해외 포닥·교수 배출 확인 안 됨"
+         ],
+         [
+          "학부 인턴·랩 규모",
+          "약 8명(2026-12 랩 Members: PI 1·박사후 1·석박통합 5·석사 1) · 학부 인턴: 랩 Contact에 'U-SURF/WURF 학부 인턴은 지원 전 먼저 연락' 명시 — 2025 Summer UIRP·U-SURF 인턴, 2025-01 U-WURF 인턴, 2023 UIRP팀 '우승조' U-Challenge 수상 확인 · 공개 Alumni 2명(정의환 박사→카스큐어 CTO, 김지희 석사→서울임상검사센터) · 학부 공저 사례는 확인 안 됨 · 생명과학과 학생 수용 여부 미확인"
+         ]
+        ],
+        "fit": [
+         "2035 한국 수요 최상 — 유전자편집 치료·CRISPR 항암(과기부 차세대바이오 1,066억·복지부 유전자치료제 확대), 국내 유전자 가위 기업·임상 확장",
+         "학생 관심(암·유전자편집 치료·오가노이드)에 가장 정면 — Cas9-nickase+PARPi 항암, 환자 유래 오가노이드·마우스 전임상, CRISPR RNP 나노전달",
+         "스탠퍼드 HHMI(Howard Y. Chang 랩) 포닥·서울대 Jin-Soo Kim 랩 PhD — Nat Biotechnol 2013(Cas9 원천) 1저자, Clarivate Highly Cited Researcher 2021~2024, Nat Biotechnol 25주년 landmark paper 선정",
+         "카스큐어테라퓨틱스 공동창업·CSO로 임상 번역 경로 보유 — 2025-10 포스트팁스, 2026-01 메디치바이오 MOU, 2026 임상 1상 목표 · 2027년까지 15억·5.7억 과제"
+        ],
+        "warn": [
+         "타학과(BME) 소속 — 생명과학과 전임 18명·구성원 명단에 미포함(겸임 표기도 없음). 생명과학과 주전공 학생의 학부연구생·UIRP 참여, 졸업논문 지도·학점 인정 여부를 학과·랩에 확인 필요",
+         "랩 규모 약 8명(소규모) · 공개 Alumni 2명 모두 국내 — 해외 포닥·미국 PhD 진출 실적 확인 안 됨",
+         "세포주·분자생물학(CRISPR 스크리닝·후생유전체) 중심 — 동물실험·조직병리·in vivo 질환모델 비중은 낮을 수 있어 박태은·박지영 랩과 병행 검토",
+         "2026-12 국제공동연구센터·2027-02 lncRNA·2027-04 다중장기칩 종료 후 펀딩 불확실 · 랩 Research 페이지 미완성 · 랩 분위기 공개 후기 없음",
+         "학부 인턴 공저 사례 확인 안 됨 · 카스큐어 CSO 겸직에 따른 지도 시간 제한 가능"
+        ],
+        "contact": [
+         "swcho@unist.ac.kr로 2027-1 학부 인턴(U-SURF/WURF)·UIRP 자리 문의 — 랩 Contact에 '지원 전 먼저 연락' 안내",
+         "생명과학과 주전공 학생을 BME 랩 학부연구생으로 받는지, 생명과학과 졸업요건·학점 인정이 되는지 학과에 먼저 확인",
+         "CV+1쪽 관심사(CRISPR 항암·오가노이드) 첨부, 카스큐어 임상 일정과 학부생이 맡을 수 있는 프로젝트(유전자 편집 스크리닝·오가노이드 전임상) 질문"
+        ],
+        "homepage": "https://gel.unist.ac.kr/"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_parkte": {
+   "title": "박태은 교수 · 미세조직공학 및 나노의학 연구실(M-TEN Lab) · 바이오메디컬공학과 연구실",
+   "sub": "미세조직공학 및 나노의학 연구실(M-TEN Lab) · 110동 801-11호",
+   "blocks": [
+    {
+     "head": null,
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "5",
+        "name": "박태은",
+        "pos": "교수 · 미세조직공학 및 나노의학 연구실(M-TEN Lab) · 바이오메디컬공학과",
+        "org": "110동 801-11호 · tepark@unist.ac.kr · 052-217-2614 · 2017~",
+        "rank": "교차 학과 · 오가노이드·장기모사칩",
+        "rankSub": false,
+        "tags": [
+         {
+          "text": "organ-on-a-chip",
+          "rec": false
+         },
+         {
+          "text": "organoid·오가노이드",
+          "rec": false
+         },
+         {
+          "text": "혈액뇌장벽(BBB) 칩",
+          "rec": false
+         },
+         {
+          "text": "동물대체(NAMs)·독성평가",
+          "rec": false
+         },
+         {
+          "text": "3D 바이오프린팅",
+          "rec": false
+         }
+        ],
+        "desc": "줄기세포·오가노이드와 organ-on-a-chip(미세생리계, MPS)으로 뇌혈관장벽·신장·장 점막·종양미세환경을 재현하고 약물전달·독성평가·동물대체(NAMs)를 연구. 하버드 Wyss Institute 포닥(2015~2017) 후 2017년 UNIST 부임, 2026-09 교수 승진.",
+        "stats": [
+         [
+          "주 연구",
+          "오가노이드·organ-on-a-chip(MPS)으로 인간 장기 미세환경 재현 — ① 노화 MPS ② 환자 유래 종양 오가노이드·암 전이·다중장기칩 ③ 면역독성·약물안전성 예측(NAMs) ④ 혈액뇌장벽(BBB) 등 조직 장벽과 약물 전달"
+         ],
+         [
+          "핵심 기술·모델",
+          "미세유체 장기칩·BBB 칩, iPSC 유래 신장·장·심장 오가노이드, UniMat 나노섬유 3D 멤브레인(균일·성숙 오가노이드 대량생산), 바이오프린팅 Eba-PDO, PDMS 약물흡착 방지 PreD 칩, CRISPR 다중장기칩 연계, 파지디스플레이·압타머 스크리닝"
+         ],
+         [
+          "최근 3년 대표",
+          "Nat Commun 2024(UniMat 신장 오가노이드 대량생산, 공동교신) · Adv Sci 2025(저산소 신장 오가노이드, 교신 / 바이오프린팅 Eba-PDO, 교신) · Adv Mater 2025(혈관화 심장칩, Imperial 공동) · ACS Nano 2024(BBB 칩 나노셔틀, 공동교신) · Cancer Res 2025(공동교신, 조승우) · Small 2026(FAST-CRISPR 공저) · Bioact Mater 2027 온라인 2026-08(조승우 공동교신) · Science Robotics 2026-11(BrainBot — 주진명 교수팀 공동연구, BBB칩 압타머 기반)"
+         ],
+         [
+          "창업·연구비",
+          "공개된 교원창업 없음 · 3D 바이오패브리케이션 핵심 소재·부품(2024.07~2028.12, 28.9억) · 인간 글림프계 모사칩(2025.03~2030.02, 4.9억) · 크리스퍼 기반 암전이 다중장기칩(2024.05~2027.04, 15억, 조승우 주관 공동) · KOBRA 글로벌 첨단바이오 네트워크(2024~2031, 151억, UNIST) · 대사성노화전이 연구센터 참여(2023~2027, 95억) · 한-일 생체모사칩 기술교류회(2025.04~2026.03) · 중견연구·우수신진·복지부 한국형 ARPA-H·산업부 알키미스트(2025 논문 사사) → 2028~2030년까지 다층 펀딩"
+         ],
+         [
+          "미국 네트워크",
+          "Harvard Wyss Institute(Don Ingber 랩) 포닥 2015~2017 — BBB 칩 Nat Commun 2019 1저자, Nat Biotechnol 2018·Nat Biomed Eng 2020 공저 · 2024.09~2025.06 스페인 IBEC 방문학자(Samuel Sánchez) · PhD 서울대 동물생명공학 2015 · Alumni: 최정원 PhD→Harvard 포닥, 정혜진 PhD→IBS 유전체항상성연구단 포닥, 서민욱 석사→Mepsgen(장기칩 기업), 김형규→POSTECH 박사, 유연경→고려대 박사"
+         ],
+         [
+          "학부 인턴·랩 규모",
+          "약 14명(2026-12 랩 Team: PI 1·박사후 1·박사 5·석사 1·석박통합 6) · 랩 Job opening에 포닥·석/박사(석박통합) 모집 명시(석사 월 100만·박사 월 130만·등록금 면제) · 학부 인턴 공개 명단·모집 공지 확인 안 됨 · Alumni 7명(최정원→Harvard 포닥, 정혜진→IBS 포닥, 서민욱→Mepsgen 등) · 특허 2024 BBB 칩 용도·2025 미세유체칩·종양 오가노이드"
+         ]
+        ],
+        "fit": [
+         "2035 한국 수요 상 — 동물대체시험법(NAMs) 제도 전환·세포·유전자치료 비임상, 오가노이드·장기칩 국내 기업과 제약 독성평가 수요 확대",
+         "학생 관심(오가노이드·질환모델)에 가장 가까운 UNIST 내 랩 — 신장·장 점막·BBB·종양 오가노이드, 바이오프린팅·다중장기칩",
+         "하버드 Wyss(Don Ingber) 포닥·BBB 칩 Nat Commun 2019 1저자, 2024~2026 Nat Commun·Adv Sci 2편·Adv Mater·ACS Nano·Cancer Res·Science Robotics 공동연구",
+         "졸업생 트랙 — 최정원 Harvard 포닥, 정혜진 IBS 포닥, 서민욱 Mepsgen(국내 장기칩 기업) · 2026-09 교수 승진, 2028~2030년까지 과제",
+         "조승우 랩과 다중장기칩·Bioactive Materials 공동교신 — CRISPR 항암과 오가노이드 검증을 두 랩에서 함께 연결 가능"
+        ],
+        "warn": [
+         "타학과(BME) 소속 — 생명과학과 전임 18명·구성원 명단에 미포함(생명과학과 페이지에는 대사성노화전이 연구센터 참여교수로만 표기). 생명과학과 학생 학부연구생·졸업요건 인정 확인 필요",
+         "랩 규모 약 14명 대형 — 학부 인턴 1:1 지도 시간 제한 가능, 공개 학부 인턴 사례 없음",
+         "공학(칩·바이오프린팅·소재) 비중 높음 — 분자·세포생물학·동물실험 파이프라인은 조승우·박지영 랩과 병행 검토",
+         "공개된 교원창업 없음 · 일부 과제는 참여·컨소시엄(역할 구분은 NTIS 등재 기준) · 랩 분위기 공개 후기 없음"
+        ],
+        "contact": [
+         "tepark@unist.ac.kr로 2027-1 학부연구생·UIRP 가능 여부 문의(랩 Job opening은 대학원·포닥만 공지 — 학부는 직접 문의)",
+         "생명과학과 주전공 학생 수용 여부와 졸업논문·학점 인정을 학과에 함께 확인",
+         "CV+1쪽 관심사(오가노이드·BBB 칩·동물대체) 첨부, 학부생이 맡을 프로젝트(신장·종양 오가노이드, 장기칩) 질문"
+        ],
+        "homepage": "https://www.mtenlab.net/"
        }
       }
      ]
