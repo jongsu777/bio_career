@@ -530,6 +530,106 @@ body {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+/* ===== 브레드크럼 단계별 호버/탭 드롭다운 (대학 홈페이지 스타일) ===== */
+.ph-dd-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+}
+.ph-crumb .ph-caret {
+  flex: 0 0 auto;
+  font-size: 10px;
+  line-height: 1;
+  margin-left: 1px;
+  opacity: .72;
+  transition: transform 140ms ease-out;
+}
+.ph-dd-wrap.open > .ph-crumb .ph-caret { transform: rotate(180deg); }
+.ph-crumb-dd[aria-expanded="true"] { background: rgb(37 99 235 / .12); }
+/* 바로 아래에 붙는 1열 세로 목록 + 버튼과 패널 사이 6px 호버 브리지 */
+.ph-dd {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 70;
+  padding-top: 6px;
+  display: none;
+}
+.ph-dd-wrap.open > .ph-dd { display: block; }
+.ph-dd-wrap.flip > .ph-dd { left: auto; right: 0; }
+.ph-dd-panel {
+  background: var(--card);
+  border: 1px solid rgb(15 23 42 / .12);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgb(15 23 42 / .18), 0 2px 6px rgb(15 23 42 / .06);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  min-width: 196px;
+  max-width: min(320px, calc(100vw - 28px));
+  max-height: 60vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.ph-dd-item {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  min-height: 38px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  transition: background 120ms ease-out, color 120ms ease-out;
+}
+.ph-dd-item:hover { background: var(--fill); }
+.ph-dd-item:focus-visible { outline: 2px solid #2563eb; outline-offset: -2px; }
+.ph-dd-check {
+  flex: 0 0 auto;
+  width: 13px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: transparent;
+}
+.ph-dd-txt { flex: 1 1 auto; min-width: 0; }
+.ph-dd-sub {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--faint);
+  margin-left: 4px;
+}
+.ph-dd-item.active { background: rgb(37 99 235 / .10); color: #1e3a8a; font-weight: 800; }
+.ph-dd-item.active .ph-dd-check { color: #2563eb; }
+@media (prefers-color-scheme: dark) {
+  .ph-crumb-dd[aria-expanded="true"] { background: rgb(96 165 250 / .18); }
+  .ph-dd-panel { border-color: rgb(255 255 255 / .14); box-shadow: 0 18px 40px rgb(0 0 0 / .5); }
+  .ph-dd-item.active { background: rgb(96 165 250 / .16); color: #93c5fd; }
+  .ph-dd-item.active .ph-dd-check { color: #93c5fd; }
+}
+@media (max-width: 899px) {
+  .ph-dd-panel { min-width: 184px; padding: 5px; }
+  .ph-dd-item { min-height: 40px; padding: 8px 10px; font-size: 12.5px; }
+}
 .ph-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; }
 .ph-btn {
   appearance: none;
@@ -2965,6 +3065,127 @@ main { min-width: 0; }
       phActionsEl.innerHTML = h;
     }
 
+    /* ---------------- 브레드크럼 단계별 호버/탭 드롭다운 ---------------- */
+    var phDdSeq = 0;
+    var phDdOpenWrap = null;
+    var phDdTimer = null;
+
+    function phCanHover() {
+      try {
+        return !window.matchMedia || window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      } catch (e) { return true; }
+    }
+    function phDdClose() {
+      if (phDdTimer) { clearTimeout(phDdTimer); phDdTimer = null; }
+      if (!phDdOpenWrap) return;
+      var w = phDdOpenWrap;
+      phDdOpenWrap = null;
+      w.classList.remove("open", "flip");
+      var b = w.querySelector(".ph-crumb-dd");
+      if (b) b.setAttribute("aria-expanded", "false");
+      var ddx = w.querySelector(".ph-dd");
+      if (ddx) ddx.style.left = "";
+    }
+    function phDdPosition(wrap) {
+      var ddx = wrap.querySelector(".ph-dd");
+      var panel = wrap.querySelector(".ph-dd-panel");
+      if (!ddx || !panel) return;
+      wrap.classList.remove("flip");
+      ddx.style.left = "";
+      var wr = wrap.getBoundingClientRect();
+      var pw = panel.offsetWidth;
+      var vw = document.documentElement.clientWidth || window.innerWidth;
+      if (wr.left + pw > vw - 8) {
+        if (wr.right - pw >= 8) wrap.classList.add("flip");
+        else {
+          var shift = (vw - 8 - pw) - wr.left;
+          if (shift < 0) ddx.style.left = shift + "px";
+        }
+      }
+    }
+    function phDdOpen(wrap) {
+      if (!wrap) return;
+      if (phDdTimer) { clearTimeout(phDdTimer); phDdTimer = null; }
+      if (phDdOpenWrap === wrap) return;
+      if (phDdOpenWrap) phDdClose();
+      phDdOpenWrap = wrap;
+      wrap.classList.add("open");
+      var b = wrap.querySelector(".ph-crumb-dd");
+      if (b) b.setAttribute("aria-expanded", "true");
+      phDdPosition(wrap);
+    }
+    function phDdScheduleClose() {
+      if (phDdTimer) clearTimeout(phDdTimer);
+      phDdTimer = setTimeout(phDdClose, 180);
+    }
+    function currentS3Key() {
+      var s3 = activeSub3Info();
+      return (s3 && s3.key) ? s3.key : null;
+    }
+    function tabDdItems(tabId) {
+      var tab = menu.map[tabId];
+      if (!tab) return [];
+      var cur3 = (curTab === tabId) ? currentS3Key() : null;
+      return tab.nodes.map(function (n) {
+        var targetS3 = n.type === "group" ? (n.sub3 || null) : null;
+        var active;
+        if (n.type === "link") {
+          active = curTab === tabId && curSub === n.sub && !cur3;
+        } else {
+          var childHit = (n.children || []).some(function (c) {
+            return c.sub === curSub && (c.sub3 ? c.sub3 === cur3 : true);
+          });
+          active = curTab === tabId && (childHit || (curSub === n.sub && (!n.sub3 || n.sub3 === cur3)));
+        }
+        return {
+          label: n.label, tab: tabId, sub: n.sub, s3: targetS3, active: active,
+          hint: (n.type === "group" && n.children && n.children.length) ? n.children.length + "개" : ""
+        };
+      });
+    }
+    function l2DdItems(tabId, p) {
+      var tab = menu.map[tabId];
+      if (!tab || !p || !p.l2) return null;
+      var cur3 = currentS3Key();
+      var node = null;
+      var i, j;
+      if (p.groupName) {
+        for (i = 0; i < tab.nodes.length; i++) {
+          if (tab.nodes[i].type === "group" && tab.nodes[i].groupName === p.groupName) { node = tab.nodes[i]; break; }
+        }
+      }
+      if (!node) {
+        for (j = 0; j < tab.nodes.length; j++) {
+          if (tab.nodes[j].type === "group" && tab.nodes[j].label === p.l2 && !tab.nodes[j].groupName) { node = tab.nodes[j]; break; }
+        }
+      }
+      if (!node || !node.children || !node.children.length) return null;
+      return node.children.map(function (c) {
+        var active = c.sub3 ? (curSub === c.sub && cur3 === c.sub3) : (curSub === c.sub);
+        return { label: c.label, tab: tabId, sub: c.sub, s3: c.sub3 || null, active: active };
+      });
+    }
+    function phDdHtml(o) {
+      var id = "phdd_" + (++phDdSeq);
+      var h = '<span class="ph-dd-wrap">' +
+        '<button class="ph-crumb ph-crumb-dd" type="button" ' + o.navAttrs +
+          ' aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '" title="' + attr(o.title || "") + '">' +
+          esc(o.label) + '<span class="ph-caret" aria-hidden="true">▾</span></button>' +
+        '<div class="ph-dd" id="' + id + '"><div class="ph-dd-panel" role="menu" aria-label="' + attr(o.aria || (o.label + " 하위 메뉴")) + '">';
+      o.items.forEach(function (it) {
+        var a = 'data-ph-dd-tab="' + attr(it.tab) + '" data-ph-dd-sub="' + attr(it.sub) + '"';
+        if (it.s3) a += ' data-ph-dd-s3="' + attr(it.s3) + '"';
+        h += '<button class="ph-dd-item' + (it.active ? ' active' : '') + '" type="button" role="menuitem"' +
+          (it.active ? ' aria-current="true"' : '') + ' ' + a + '>' +
+          '<span class="ph-dd-check" aria-hidden="true">' + (it.active ? '✓' : '') + '</span>' +
+          '<span class="ph-dd-txt">' + esc(it.label) + '</span>' +
+          (it.hint ? '<span class="ph-dd-sub">' + esc(it.hint) + '</span>' : '') +
+          '</button>';
+      });
+      h += '</div></div></span>';
+      return h;
+    }
+
     function renderPageHeader() {
       if (!phCrumbsEl || !phTitleEl) return;
       var roadOpen = roadPanel && !roadPanel.hidden;
@@ -2988,29 +3209,74 @@ main { min-width: 0; }
 
         crumbs = homeBtn;
         if (tabLbl) {
+          var tabItems = tabDdItems(curTab);
           var tabOnly = !p.l2;
-          crumbs += '<span class="ph-sep" aria-hidden="true">›</span>' +
-            (tabOnly
-              ? '<span class="ph-cur" aria-current="location">' + esc(tabLbl) + '</span>'
-              : '<button class="ph-crumb" type="button" data-ph-tab="' + attr(curTab) + '" data-ph-sub="' + attr(defaultSub[curTab] || "") +
-                '" title="' + attr(tabLbl + " 기본 화면으로") + '">' + esc(tabLbl) + '</button>');
+          crumbs += '<span class="ph-sep" aria-hidden="true">›</span>';
+          if (tabItems.length) {
+            crumbs += phDdHtml({
+              label: tabLbl, items: tabItems,
+              navAttrs: 'data-ph-tab="' + attr(curTab) + '" data-ph-sub="' + attr(defaultSub[curTab] || "") + '"',
+              title: tabLbl + " 기본 화면으로", aria: tabLbl + " 하위 메뉴"
+            });
+          } else if (tabOnly) {
+            crumbs += '<span class="ph-cur" aria-current="location">' + esc(tabLbl) + '</span>';
+          } else {
+            crumbs += '<button class="ph-crumb" type="button" data-ph-tab="' + attr(curTab) + '" data-ph-sub="' + attr(defaultSub[curTab] || "") +
+              '" title="' + attr(tabLbl + " 기본 화면으로") + '">' + esc(tabLbl) + '</button>';
+          }
         }
         if (p.l2) {
-          var l2Cur = !l3;
-          crumbs += '<span class="ph-sep" aria-hidden="true">›</span>' +
-            (l2Cur
-              ? '<span class="ph-cur" aria-current="location">' + esc(p.l2) + '</span>'
-              : '<button class="ph-crumb" type="button" data-ph-tab="' + attr(curTab) + '" data-ph-sub="' + attr(p.sub2 || curSub) +
-                '" data-ph-s3="' + attr(p.sub3 || "") + '" title="' + attr(p.l2 + " 기본 화면으로") + '">' + esc(p.l2) + '</button>');
+          var l2Items = l2DdItems(curTab, p);
+          crumbs += '<span class="ph-sep" aria-hidden="true">›</span>';
+          if (l2Items && l2Items.length) {
+            crumbs += phDdHtml({
+              label: p.l2, items: l2Items,
+              navAttrs: 'data-ph-tab="' + attr(curTab) + '" data-ph-sub="' + attr(p.sub2 || curSub) + '" data-ph-s3="' + attr(p.sub3 || "") + '"',
+              title: p.l2 + " 기본 화면으로", aria: p.l2 + " 하위 메뉴"
+            });
+          } else if (!l3) {
+            crumbs += '<span class="ph-cur" aria-current="location">' + esc(p.l2) + '</span>';
+          } else {
+            crumbs += '<button class="ph-crumb" type="button" data-ph-tab="' + attr(curTab) + '" data-ph-sub="' + attr(p.sub2 || curSub) +
+              '" data-ph-s3="' + attr(p.sub3 || "") + '" title="' + attr(p.l2 + " 기본 화면으로") + '">' + esc(p.l2) + '</button>';
+          }
         }
         if (l3) {
           crumbs += '<span class="ph-sep" aria-hidden="true">›</span><span class="ph-cur" aria-current="location">' + esc(l3) + '</span>';
         }
       }
+      phDdClose();
       phCrumbsEl.innerHTML = crumbs;
       phTitleEl.textContent = decodeEnt(title);
       phSubEl.textContent = decodeEnt(sub || "");
       renderPageActions();
+    }
+
+    /* 브레드크럼 드롭다운: 호버(마우스)·탭(터치) 이벤트 */
+    if (phCrumbsEl) {
+      phCrumbsEl.addEventListener("mouseover", function (e) {
+        if (!phCanHover()) return;
+        var w = e.target && e.target.closest ? e.target.closest(".ph-dd-wrap") : null;
+        if (w) phDdOpen(w);
+      });
+      phCrumbsEl.addEventListener("mouseout", function (e) {
+        if (!phCanHover()) return;
+        var w = e.target && e.target.closest ? e.target.closest(".ph-dd-wrap") : null;
+        if (!w) return;
+        var to = e.relatedTarget;
+        if (to && w.contains(to)) return;
+        phDdScheduleClose();
+      });
+      phCrumbsEl.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowDown") return;
+        var b = e.target && e.target.closest ? e.target.closest(".ph-crumb-dd") : null;
+        if (!b) return;
+        e.preventDefault();
+        var w = b.closest(".ph-dd-wrap");
+        phDdOpen(w);
+        var first = w ? w.querySelector(".ph-dd-item") : null;
+        if (first) first.focus();
+      });
     }
 
     function activeSub3Key(groupName) {
@@ -3117,6 +3383,7 @@ main { min-width: 0; }
       setRoad(false, true);
       setMenu(false, false);
       closeDropdown();
+      phDdClose();
       applyState(tab, sub, s3Key || null, true);
       var now = stateOf();
       if (!before || !stateEquals(before, now)) {
@@ -3382,6 +3649,27 @@ main { min-width: 0; }
         return;
       }
 
+      // Page Header 브레드크럼 드롭다운 항목 클릭 → 해당 뷰로 즉시 이동
+      var phDdItem = t.closest("[data-ph-dd-tab]");
+      if (phDdItem) {
+        e.preventDefault();
+        var ddTab = phDdItem.dataset.phDdTab, ddSub = phDdItem.dataset.phDdSub, ddS3 = phDdItem.dataset.phDdS3 || null;
+        phDdClose();
+        navigateTo(ddTab, ddSub, ddS3);
+        return;
+      }
+      // 브레드크럼 단계 버튼: 터치 기기에서는 첫 탭=드롭다운 열기, 열린 뒤 탭=기본 화면 이동
+      var phDdCrumb = t.closest(".ph-crumb-dd");
+      if (phDdCrumb) {
+        var phWrap = phDdCrumb.closest(".ph-dd-wrap");
+        if (!phCanHover() && phWrap && !phWrap.classList.contains("open")) {
+          e.preventDefault();
+          phDdOpen(phWrap);
+          return;
+        }
+        phDdClose();
+      }
+
       // 드롭다운/드로어의 2·3차 메뉴 항목 클릭 → 해당 뷰로 이동
       var mi = t.closest("[data-menu-sub]");
       if (mi) {
@@ -3399,6 +3687,7 @@ main { min-width: 0; }
       }
 
       if (!t.closest("#tabNav") && !t.closest("#navDropdown")) closeDropdown();
+      if (!t.closest(".ph-dd-wrap")) phDdClose();
 
       // Page Header 브레드크럼 · 뒤로/목록 버튼 · 로고 클릭
       if (t.closest("[data-ph-home]")) { goHome(); return; }
@@ -3472,6 +3761,7 @@ main { min-width: 0; }
       }
       if (e.key === "Escape" || e.key === "Esc") {
         if (dd && !dd.hidden) closeDropdown();
+        if (phDdOpenWrap) phDdClose();
         if (mobileNav.classList.contains("open")) {
           setMenu(false, false);
           if (menuBtn) menuBtn.focus();
@@ -3482,9 +3772,13 @@ main { min-width: 0; }
       if (!dd || dd.hidden) return;
       if (!nav.contains(e.target) && !dd.contains(e.target)) closeDropdown();
     });
+    document.addEventListener("focusin", function (e) {
+      if (phDdOpenWrap && !phDdOpenWrap.contains(e.target)) phDdClose();
+    });
     window.addEventListener("resize", function () {
       if (window.innerWidth >= 900 && mobileNav.classList.contains("open")) setMenu(false, false);
       if (dd && !dd.hidden) closeDropdown();
+      phDdClose();
     });
 
     /* ---------------- 초기화 ---------------- */
