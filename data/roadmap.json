@@ -68,7 +68,59 @@
    ],
    "ariaLabel": "수의학편입",
    "panelId": "panelVet",
-   "file": "tab7_vet"
+   "file": "tab7_vet",
+   "subs": [
+    {
+     "id": "overview",
+     "label": "수의학편입"
+    },
+    {
+     "id": "schools",
+     "label": "수의학 10개교",
+     "s3": [
+      {
+       "id": "kangwon",
+       "label": "강원대"
+      },
+      {
+       "id": "konkuk",
+       "label": "건국대"
+      },
+      {
+       "id": "knu",
+       "label": "경북대"
+      },
+      {
+       "id": "gnu",
+       "label": "경상국립대"
+      },
+      {
+       "id": "snu",
+       "label": "서울대"
+      },
+      {
+       "id": "jnu",
+       "label": "전남대"
+      },
+      {
+       "id": "jbnu",
+       "label": "전북대"
+      },
+      {
+       "id": "jeju",
+       "label": "제주대"
+      },
+      {
+       "id": "cnu",
+       "label": "충남대"
+      },
+      {
+       "id": "cbnu",
+       "label": "충북대"
+      }
+     ]
+    }
+   ]
   }
  ],
  "home": {
