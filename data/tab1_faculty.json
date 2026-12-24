@@ -56,8 +56,8 @@
    },
    {
     "id": "p_mitchell",
-    "label": "미첼",
-    "aria": "로버트 미첼 교수 상세"
+    "label": "Robert Mitchell",
+    "aria": "Robert Mitchell 교수 상세"
    },
    {
     "id": "p_parksh",
@@ -218,7 +218,7 @@
         {
          "h": false,
          "cells": [
-          "로버트 미첼 교수",
+          "Robert Mitchell 교수",
           "AEML(응용환경미생물)",
           "포식성 세균·항생제 내성·우주 미생물",
           "Harvard Med 포닥, Illinois BSc",
@@ -1178,7 +1178,7 @@
        "t": "fac",
        "data": {
         "cats": "6",
-        "name": "로버트 미첼",
+        "name": "Robert Mitchell",
         "pos": "교수 · 응용환경미생물 연구실(AEML)",
         "org": "110동 601-9호 · esgott@unist.ac.kr · 2008~",
         "rank": "감염·미생물",

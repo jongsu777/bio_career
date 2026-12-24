@@ -3492,7 +3492,7 @@
       {
        "t": "p",
        "cls": "card-sub",
-       "html": "2026-12-24 기준 · 뇌신경·퇴행성뇌질환(김재익·김정석)·응용미생물(로버트 미첼) 축이에요. 앞선 5개 분야(대사·면역·모달리티·RNA·AI)와 함께 이 3분까지 더해 생명과학과 전임교수 18명 전원이 추천랩실에 포함돼요."
+       "html": "2026-12-24 기준 · 뇌신경·퇴행성뇌질환(김재익·김정석)·응용미생물(Robert Mitchell) 축이에요. 앞선 5개 분야(대사·면역·모달리티·RNA·AI)와 함께 이 3분까지 더해 생명과학과 전임교수 18명 전원이 추천랩실에 포함돼요."
       },
       {
        "t": "cats",
@@ -3521,13 +3521,13 @@
         },
         {
          "rank": "감염·미생물",
-         "name": "로버트 미첼",
+         "name": "Robert Mitchell",
          "org": "응용환경미생물 연구실(AEML) · 2008~",
          "desc": "포식성 세균(Bdellovibrio)·박테리오파지·콜리신으로 다제내성 그람음성균 제어 · 장내 마이크로바이옴·미세중력(우주) 미생물 · Harvard Med/Forsyth 포닥 · ISME J·npj Antimicrob Resist 2026 · 졸업생 미국 교수 2명(Cleveland Clinic·Marshall Univ.)",
          "goto": {
           "tab": "lab",
           "sub": "p_mitchell",
-          "label": "로버트 미첼 상세 카드 보기 →"
+          "label": "Robert Mitchell 상세 카드 보기 →"
          }
         }
        ]
@@ -3691,7 +3691,7 @@
        "data": {
         "id": "labMitchell_neuro",
         "cats": "6",
-        "name": "로버트 미첼",
+        "name": "Robert Mitchell",
         "pos": "교수 · 응용환경미생물 연구실(AEML)",
         "org": "110동 601-9호 · esgott@unist.ac.kr · 2008~",
         "rank": "감염·미생물",
