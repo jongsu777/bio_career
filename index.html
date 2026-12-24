@@ -2381,7 +2381,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
        <script type="application/json" data-bio="..."> 블록을 읽는다.
      - 개인 웹호스팅(src/index.html + data/*.json): 없으면 data/*.json을 fetch.
      ===================================================================== */
-  var DATA_NAMES = ["roadmap", "tab1_faculty", "tab_bme", "tab2_recommend", "tab3_domestic", "tab4_us", "tab5_postdoc", "tab6_return", "tab7_vet"];
+  var DATA_NAMES = ["roadmap", "tab1_faculty", "tab2_recommend", "tab3_domestic", "tab4_us", "tab5_postdoc", "tab6_return", "tab7_vet"];
 
   function readEmbedded() {
     var out = {};
@@ -2882,8 +2882,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
        - lab > summary      : '18명 요약'        → '생명과학랩실'
        - lab > 교수 18명 그룹 : '교수별 상세 18명' → '생명과학교수님' */
     var SUB_LABEL_OVERRIDE = {
-      lab: { summary: "생명과학랩실", profGroup: "생명과학교수님" },
-      bme: { summary: "BME랩실", profGroup: "BME교수님" }
+      lab: { summary: "생명과학랩실", profGroup: "생명과학교수님" }
     };
     function subLabel(tabId, it) {
       var ov = SUB_LABEL_OVERRIDE[tabId];
@@ -3045,6 +3044,8 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
        data/*.json은 고치지 않고, 이 JS에서 교수명 → p_* 뷰 ID를 매핑해 링크를 입힌다. */
     var PROF_ID_BY_NAME = {};
     (function buildProfMap() {
+      var f1 = D.tab1_faculty || {};
+      var fviews = f1.views || {};
       function firstFacName(blocks) {
         if (!blocks) return null;
         for (var i = 0; i < blocks.length; i++) {
@@ -3055,16 +3056,13 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
         }
         return null;
       }
-      [{ tab: "lab", d: D.tab1_faculty || {} }, { tab: "bme", d: D.tab_bme || {} }].forEach(function (src) {
-        var fviews = src.d.views || {};
-        Object.keys(fviews).forEach(function (vid) {
-          if (!/^p_/.test(vid)) return;
-          var nm = firstFacName(fviews[vid].blocks);
-          if (nm) PROF_ID_BY_NAME[nm] = { tab: src.tab, id: vid };
-        });
-        ((src.d.chips && src.d.chips.items) || []).forEach(function (c) {
-          if (c && c.label && /^p_/.test(c.id)) PROF_ID_BY_NAME[c.label] = { tab: src.tab, id: c.id };
-        });
+      Object.keys(fviews).forEach(function (vid) {
+        if (!/^p_/.test(vid)) return;
+        var nm = firstFacName(fviews[vid].blocks);
+        if (nm) PROF_ID_BY_NAME[nm] = vid;
+      });
+      ((f1.chips && f1.chips.items) || []).forEach(function (c) {
+        if (c && c.label && /^p_/.test(c.id)) PROF_ID_BY_NAME[c.label] = c.id;
       });
     })();
     function normProfName(s) {
@@ -3076,9 +3074,9 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
       if (!cell || cell.querySelector(".prof-link")) return;
       var raw = (cell.textContent || "").replace(/\s+/g, " ").trim();
       var name = normProfName(raw);
-      var hit = PROF_ID_BY_NAME[name];
-      if (!hit) return;
-      cell.innerHTML = '<button class="prof-link" type="button" data-goto-tab="' + attr(hit.tab) + '" data-goto-sub="' + attr(hit.id) +
+      var pid = PROF_ID_BY_NAME[name];
+      if (!pid) return;
+      cell.innerHTML = '<button class="prof-link" type="button" data-goto-tab="lab" data-goto-sub="' + attr(pid) +
         '" aria-label="' + attr(name + " 교수 상세 보기") + '" title="' + attr(name + " 교수 상세 보기") + '">' +
         esc(raw || name) + '<span class="prof-arrow" aria-hidden="true">\u203A</span></button>';
     });
@@ -3217,11 +3215,8 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     }
 
     function findFacData(vid) {
-      var sources = [D.tab1_faculty || {}, D.tab_bme || {}];
-      var v = null;
-      for (var s = 0; s < sources.length; s++) {
-        if ((sources[s].views || {})[vid]) { v = sources[s].views[vid]; break; }
-      }
+      var f1 = D.tab1_faculty || {};
+      var v = (f1.views || {})[vid];
       if (!v) return null;
       var out = null;
       (function walk(bs) {
@@ -3268,8 +3263,8 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     }
 
     function pageHeading(tabLbl, p, s3) {
-      // 1) 교수 상세(lab/bme > p_*): "○○ 교수 연구실" + 랩·호실
-      if ((curTab === "lab" || curTab === "bme") && curSub && /^p_/.test(curSub)) {
+      // 1) 교수 상세(lab > p_*): "○○ 교수 연구실" + 랩·호실
+      if (curTab === "lab" && curSub && /^p_/.test(curSub)) {
         var fac = findFacData(curSub);
         if (fac) {
           var posParts = String(fac.pos || "").split("·");
@@ -3282,12 +3277,9 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
           };
         }
       }
-      // 2) 생명과학랩실 / BME랩실 요약
+      // 2) 생명과학랩실 (교수 18명 요약)
       if (curTab === "lab" && curSub === "summary") {
         return { title: SUB_LABEL_OVERRIDE.lab.summary, sub: "UNIST 생명과학과 교수 18명 · 랩·분야·미국 네트워크 한눈 요약" };
-      }
-      if (curTab === "bme" && curSub === "summary") {
-        return { title: SUB_LABEL_OVERRIDE.bme.summary, sub: "UNIST BME 순수 바이오 교수 9명 · 랩·분야·미국 네트워크 한눈 요약" };
       }
       // 3) 3차 뷰(대학 상세·수의대 상세 등)
       if (s3 && s3.key) {
@@ -3312,8 +3304,8 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     }
 
     function listTargetForPage() {
-      if ((curTab === "lab" || curTab === "bme") && curSub && /^p_/.test(curSub)) {
-        return { tab: curTab, sub: "summary", s3: null, name: SUB_LABEL_OVERRIDE[curTab].summary };
+      if (curTab === "lab" && curSub && /^p_/.test(curSub)) {
+        return { tab: "lab", sub: "summary", s3: null, name: SUB_LABEL_OVERRIDE.lab.summary };
       }
       var s3 = activeSub3Info();
       if (s3 && s3.key) {
