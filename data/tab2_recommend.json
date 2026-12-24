@@ -19,7 +19,7 @@
    },
    {
     "id": "rna",
-    "label": "RNA"
+    "label": "유전자편집·RNA"
    },
    {
     "id": "ai",
@@ -2246,7 +2246,7 @@
    "blocks": [
     {
      "head": {
-      "title": "RNA·유전자편집·전달체 추천 랩",
+      "title": "유전자편집 · RNA · 유전체 추천 랩",
       "tag": {
        "kind": "count",
        "html": "4곳"
@@ -2256,7 +2256,7 @@
       {
        "t": "p",
        "cls": "card-sub",
-       "html": "2026-12-24 기준 · CRISPR 스크리닝·DNA 복구·유전체 안정성·전달체 축. 생명과학과에 CRISPR 유전자편집 '치료' 전담 랩은 없고, 도구·기초유전체·전달체 랩이에요."
+       "html": "2026-12-24 기준 · <b>CRISPR 유전자편집(조승우·권태준·이상준)</b>, <b>DNA 손상복구·CRISPR(명경재·김홍태·이자일·Anton Gartner)</b>, RNA·후생유전체 조절을 연구하는 UNIST BSC·BME 핵심 랩이에요."
       },
       {
        "t": "cats",
@@ -2295,10 +2295,14 @@
          }
         },
         {
-         "rank": "교차 학과",
+         "rank": "BME · CRISPR 1순위",
          "name": "조승우",
          "org": "바이오메디컬공학과(BME)",
-         "desc": "CRISPR 유전체 교정·항암 유전자 가위 · Stanford HHMI 포닥 · 카스큐어 공동창업(CSO) · 생명과학과 전임 18명에 미포함(학과 확인 필요)"
+         "desc": "CRISPR 유전체 교정·항암 유전자 가위 · Stanford HHMI 포닥 · 카스큐어 공동창업(CSO) · 생명과학과 전임 18명에 미포함(학과 확인 필요)",
+         "goto": {
+          "tab": "bme",
+          "sub": "p_chosw"
+         }
         },
         {
          "rank": "BME 인접 · CRISPR/모델",
@@ -2318,6 +2322,16 @@
          "goto": {
           "tab": "bme",
           "sub": "p_gartner"
+         }
+        },
+        {
+         "rank": "BME · DNA복구 1순위",
+         "name": "명경재",
+         "org": "바이오메디컬공학과 · IBS 유전체항상성연구단장",
+         "desc": "DNA 복제·손상복구(RAD51·CHK1), PARP 내성 극복 화합물(UNI418), CRISPR 기반 DNA 병변 삽입. 전 미국 NIH NHGRI 종신연구원(12년)으로 미국 유전체 학계 추천서 최상급.",
+         "goto": {
+          "tab": "bme",
+          "sub": "p_myungkj"
          }
         }
        ]
@@ -2762,6 +2776,81 @@
           "contact": [
            "영문 CV와 함께 C. elegans 유전학 또는 WGS 돌연변이 분석 인턴 참여 여부 이메일 문의.",
            "이세민 교수님 랩과의 공동 연구(WGS 돌연변이 시그니처) 접점도 함께 확인."
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "blocks": [
+        {
+         "t": "fac",
+         "data": {
+          "cats": "1 2",
+          "name": "명경재",
+          "pos": "특훈교수 · IBS 유전체항상성연구단장",
+          "org": "103동 214호 · kjmyung@unist.ac.kr · 2014~",
+          "rank": "DNA 복구·항암 1순위",
+          "rankSub": false,
+          "tags": [
+           {
+            "text": "미국 박사 추천서 최상급",
+            "rec": true
+           },
+           {
+            "text": "DNA 복제·손상복구",
+            "rec": false
+           },
+           {
+            "text": "PARP 내성 극복(UNI418)",
+            "rec": false
+           },
+           {
+            "text": "전 NIH 종신연구원",
+            "rec": false
+           }
+          ],
+          "desc": "DNA 손상 복구 및 유전체 항상성 분야의 세계적 석학. 암세포의 DNA 복구 단백질(RAD51·CHK1 등) 안정성을 조절해 PARP 억제제 내성을 극복하는 화합물(UNI418) 등 기초~중개연구를 선도.",
+          "stats": [
+           [
+            "주 연구",
+            "DNA 복제·손상 복구 기전(상동재조합·전사연관복구), 유전체 항상성 조절 저분자 화합물(UNI418) 발굴, 암 내성·노화 기전"
+           ],
+           [
+            "핵심 기술·모델",
+            "인간 암세포주·마우스 종양 이식 모델, CRISPR 유전자교정 세포은행, DNA 손상복구·단백질 분해(Cul4A/IP6) 분석"
+           ],
+           [
+            "최근 3년 대표",
+            "Nat Commun 2026-04(UNI418-IP6 PARP 내성 극복) · NAR 2026(CRISPR gap-based lesion insertion) · Adv Sci 2026(CRIP2 폐섬유화) · Cell 2024(STK19) · PNAS 2025"
+           ],
+           [
+            "창업·연구비",
+            "기초과학연구원(IBS) 유전체항상성연구단장(2014~현재) · IBS 다학제연구소장(2024~) — 국가 최상위 장기 안정 연구비, 논문 240+편(NSC 166+편)"
+           ],
+           [
+            "미국 네트워크",
+            "미국 NIH 인간유전체연구소(NHGRI) 종신 책임연구원(2002~2014, 12년) · UCSD 루드윅암연구소 포닥 · Brown Univ. 박사 — 미국 유전체·DNA복구 학계 핵심 인맥"
+           ],
+           [
+            "학부·랩 규모·졸업생",
+            "IBS 대규모 연구단 체제(Section Head·Research Fellow·박사·포닥 다수) · 세부 섹션/공동지도 구조 · 국내외 대학·연구소 임용 다수 배출"
+           ]
+          ],
+          "homepage": "https://ibscgikorea.wixsite.com/my-site",
+          "statsCols": 3,
+          "fit": [
+           "전 NIH NHGRI 종신연구원 출신으로 미국 유전체·DNA복구 학계에서 추천서 무게감이 최상급.",
+           "2026년 Nature Communications·NAR·Cell(2024) 등 최상위 저널 실적이 매년 꾸준히 배출.",
+           "대형 IBS 연구단이라 연구 인프라·시약·장비·협업 규모가 국내 최고 수준."
+          ],
+          "warn": [
+           "단장급 대형 IBS 연구단이라 교수님과 1:1 밀착 면담보다는 섹션 리더/포닥을 통한 도제식 지도 비중이 클 수 있음.",
+           "실험 강도와 기대 수준이 높은 편이라 학부 인턴 시 사전 기초 학습 필요."
+          ],
+          "contact": [
+           "IBS 유전체항상성연구단 내 세부 연구팀(암 DNA 복구/CRISPR) 학부 인턴 가능 여부 문의.",
+           "단순 견학보다 1년 이상 장기 프로젝트 참여 의사를 밝히는 것이 유리."
           ]
          }
         }
