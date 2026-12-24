@@ -67,13 +67,13 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: linear-gradient(90deg, #dbeafe 0%, #eff6ff 52%, #f8fafc 100%);
-  border-bottom: 1px solid rgb(37 99 235 / .14);
+  background: linear-gradient(90deg, #dcfce7 0%, #f0fdf4 52%, #ffffff 100%);
+  border-bottom: 1px solid rgb(22 163 74 / .14);
   box-shadow: 0 2px 10px rgb(15 23 42 / .04);
 }
 @media (prefers-color-scheme: dark) {
   .site-header {
-    background: linear-gradient(90deg, #1e3a8a 0%, #172554 55%, #111318 100%);
+    background: linear-gradient(90deg, #14532d 0%, #052e16 55%, #111318 100%);
     border-bottom-color: rgb(255 255 255 / .12);
     box-shadow: 0 4px 16px rgb(0 0 0 / .4);
   }
@@ -91,7 +91,7 @@ body {
 .brand {
   margin: 0;
   flex-shrink: 0;
-  color: #1e3a8a;
+  color: #14532d;
   font-size: clamp(16px, 1.5vw, 18px);
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -101,9 +101,9 @@ body {
   border-radius: 8px;
   transition: color 120ms ease-out;
 }
-.brand:hover { color: #1d4ed8; }
-.brand:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-@media (prefers-color-scheme: dark) { .brand { color: #f8fafc; } .brand:hover { color: #93c5fd; } }
+.brand:hover { color: #15803d; }
+.brand:focus-visible { outline: 2px solid #16a34a; outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { .brand { color: #f8fafc; } .brand:hover { color: #86efac; } }
 .topnav {
   flex: 1 1 auto;
   min-width: 0;
@@ -466,12 +466,12 @@ body {
 }
 /* 헤더 아래 얇은 서브 바: 기본정보 1줄 */
 .sub-strip {
-  border-top: 1px solid rgb(255 255 255 / .22);
-  background: linear-gradient(90deg, #eff6ff 0%, #e0f2fe 50%, #eef2ff 100%);
-  color: #1e3a8a;
+  border-top: 1px solid rgb(22 163 74 / .10);
+  background: linear-gradient(90deg, #f0fdf4 0%, #ecfdf5 55%, #f8fafc 100%);
+  color: #1e293b;
 }
 @media (prefers-color-scheme: dark) {
-  .sub-strip { background: linear-gradient(90deg, #172554 0%, #1e1b4b 100%); border-top-color: rgb(255 255 255 / .1); color: #bfdbfe; }
+  .sub-strip { background: linear-gradient(90deg, #052e16 0%, #0f172a 100%); border-top-color: rgb(255 255 255 / .08); color: #d1fae5; }
 }
 .sub-strip-inner {
   max-width: 1120px;
