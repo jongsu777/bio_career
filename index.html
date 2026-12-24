@@ -1548,6 +1548,34 @@ main { min-width: 0; }
 .fac-pos { font-size: 12px; font-weight: 600; color: var(--quiet); margin-left: 4px; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .fac-org { font-size: 12px; color: var(--quiet); margin-top: 2px; line-height: 1.4; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .fac-rank { font-size: 12px; font-weight: 800; line-height: 1.4; background: var(--key); color: var(--on-key); padding: 5px 12px; border-radius: 999px; max-width: 100%; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+/* 교수 카드 헤더 우측 액션 영역(배지 + 랩 홈페이지 버튼) */
+.fac-head-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; max-width: 100%; min-width: 0; }
+.fac-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  padding: 5px 11px;
+  border-radius: 999px;
+  color: #1d4ed8;
+  background: var(--card);
+  border: 1.5px solid rgb(37 99 235 / .35);
+  text-decoration: none;
+  cursor: pointer;
+  max-width: 100%;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  transition: background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out;
+}
+.fac-link-btn:hover, .fac-link-btn:focus-visible { background: #1d4ed8; border-color: #1d4ed8; color: #FFFFFF; text-decoration: none; }
+.fac-link-btn:active { transform: scale(.97); }
+@media (prefers-color-scheme: dark) {
+  .fac-link-btn { color: #93C5FD; background: var(--card); border-color: rgb(147 197 253 / .4); }
+  .fac-link-btn:hover, .fac-link-btn:focus-visible { background: #93C5FD; border-color: #93C5FD; color: #111214; }
+}
 .fac-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .fac-tag { font-size: 12px; font-weight: 600; line-height: 1.35; color: var(--text); background: var(--card); padding: 4px 10px; border-radius: 999px; max-width: 100%; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .fac-desc { font-size: 13px; line-height: 1.5; margin: 8px 0 0; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
@@ -2060,7 +2088,12 @@ main { min-width: 0; }
     h += '<div class="fac-head"><div class="fac-who">' +
          '<div class="fac-name">' + f.name + (f.pos ? '<span class="fac-pos">' + f.pos + '</span>' : '') + '</div>' +
          '<div class="fac-org">' + f.org + '</div></div>';
-    if (f.rank) h += '<span class="fac-rank">' + f.rank + '</span>';
+    if (f.rank || f.homepage) {
+      h += '<div class="fac-head-actions">';
+      if (f.rank) h += '<span class="fac-rank">' + f.rank + '</span>';
+      if (f.homepage) h += '<a class="fac-link-btn" href="' + attr(f.homepage) + '" target="_blank" rel="noopener noreferrer">🌐 랩 홈페이지 ↗</a>';
+      h += '</div>';
+    }
     h += '</div>';
     if (f.tags && f.tags.length) {
       h += '<div class="fac-tags">' + f.tags.map(function (t) {
