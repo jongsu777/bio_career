@@ -272,29 +272,6 @@ body {
   gap: 8px;
   flex-shrink: 0;
 }
-.road-toggle {
-  appearance: none;
-  border: 1px solid rgb(15 23 42 / .14);
-  background: transparent;
-  color: var(--text);
-  font-family: inherit;
-  font-size: clamp(12px, 1.05vw, 13px);
-  font-weight: 700;
-  min-height: 38px;
-  padding: 0 clamp(9px, 1vw, 13px);
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out, border-color 120ms ease-out;
-}
-.nav-actions .road-toggle:hover { background: var(--fill); }
-.road-toggle:active { transform: scale(.97); }
-.nav-actions .road-toggle[aria-expanded="true"],
-.nav-actions .road-toggle[aria-expanded="true"]:hover { background: var(--key); color: var(--on-key); border-color: var(--key); }
-.rt-short { display: none; }
 .menu-toggle {
   display: none;
   appearance: none;
@@ -709,10 +686,6 @@ body {
   .brand { font-size: 17px; margin-right: auto; }
   .topnav { display: none; }
   .menu-toggle { display: inline-flex; }
-  .rt-full { display: none; }
-  .rt-short { display: inline; }
-  .nav-actions { gap: 4px; }
-  .nav-actions .road-toggle { border: none; min-height: 40px; padding: 0 8px; font-size: 12.5px; gap: 4px; }
   .sub-strip-inner { padding: 5px 14px 6px; }
   .top-info { font-size: 11.5px; line-height: 1.5; }
   .page-header { padding: 11px 13px 13px; border-radius: 16px; }
@@ -727,7 +700,6 @@ body {
   .nav-bar { gap: 10px; padding: 0 16px; }
   .brand { font-size: 16px; }
   .tab-btn { font-size: 11px; padding: 0 5px; }
-  .road-toggle { font-size: 12px; padding: 0 9px; }
   .sub-strip-inner { padding: 6px 16px; gap: 2px 8px; }
   .top-info { font-size: 11px; }
   .ph-crumbs { font-size: 11.5px; }
@@ -735,8 +707,6 @@ body {
 @media (min-width: 900px) {
   .mobile-nav, .nav-scrim { display: none !important; }
 }
-.road-panel { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.road-panel[hidden] { display: none; }
 main { min-width: 0; }
 .panel {
   display: none;
@@ -899,174 +869,6 @@ main { min-width: 0; }
   line-height: 1.5;
 }
 .fit-box li::marker { color: var(--faint); }
-/* roadmap */
-.diverge {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  margin-top: 14px;
-}
-@media (min-width: 520px) {
-  .diverge { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-.diverge-cell {
-  background: var(--fill);
-  border-radius: 12px;
-  padding: 12px 14px;
-  min-width: 0;
-}
-.dv-lbl { font-size: 12px; color: var(--quiet); font-weight: 600; }
-.dv-val { font-size: 16px; font-weight: 700; margin-top: 3px; letter-spacing: -0.01em; }
-.dv-cap { font-size: 12px; color: var(--quiet); margin-top: 3px; }
-.roadmap {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 12px;
-}
-.year {
-  background: var(--fill);
-  border-radius: 12px;
-  padding: 12px 14px;
-  min-width: 0;
-}
-.year-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.year-name { font-size: 14.5px; font-weight: 700; }
-.year-sub { font-size: 12px; color: var(--quiet); }
-.year ul {
-  margin: 8px 0 0;
-  padding-left: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  font-size: 13.5px;
-  line-height: 1.5;
-}
-.year li::marker { color: var(--quiet); }
-/* checklist */
-.check-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-top: 10px;
-}
-.chk-item {
-  background: var(--fill);
-  border-radius: 14px;
-  padding: 2px 4px 2px 0;
-  min-width: 0;
-}
-.chk-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 2px;
-  min-height: 48px;
-}
-.chk-toggle {
-  appearance: none;
-  border: none;
-  background: transparent;
-  padding: 0;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  cursor: pointer;
-  transition: transform 120ms ease-out;
-}
-.chk-toggle:active { transform: scale(.94); }
-.check-box {
-  width: 22px;
-  height: 22px;
-  border-radius: 7px;
-  border: 1.5px solid var(--quiet);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 120ms ease-out, border-color 120ms ease-out;
-}
-.chk-item.done .check-box {
-  background: var(--key);
-  border-color: var(--key);
-}
-.check-mark {
-  width: 12px;
-  height: 12px;
-  stroke: var(--on-key);
-  stroke-width: 2.5;
-  fill: none;
-  opacity: 0;
-}
-.chk-item.done .check-mark { opacity: 1; }
-.chk-body {
-  flex: 1;
-  min-width: 0;
-  padding: 10px 0;
-  cursor: pointer;
-}
-.chk-text {
-  font-size: 14.5px;
-  font-weight: 600;
-  line-height: 1.45;
-}
-.chk-item.done .chk-text { color: var(--quiet); }
-.chk-cap {
-  font-size: 12px;
-  color: var(--quiet);
-  line-height: 1.45;
-  margin-top: 3px;
-}
-.memo-btn {
-  appearance: none;
-  border: none;
-  background: transparent;
-  color: var(--quiet);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  min-height: 44px;
-  padding: 0 10px;
-  border-radius: 10px;
-  cursor: pointer;
-  flex-shrink: 0;
-  white-space: nowrap;
-  transition: transform 120ms ease-out;
-}
-.memo-btn:active { transform: scale(.96); }
-.memo-btn.has-memo { color: var(--text); }
-.memo-wrap { padding: 0 10px 10px 48px; }
-.memo-input {
-  appearance: none;
-  width: 100%;
-  border: none;
-  background: var(--card);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 1.5;
-  border-radius: 10px;
-  padding: 10px 12px;
-  resize: vertical;
-  min-height: 60px;
-  outline: none;
-}
-.memo-input:focus { box-shadow: 0 0 0 2px var(--key); }
-.memo-input::placeholder { color: var(--faint); }
-.memo-status {
-  font-size: 11.5px;
-  color: var(--quiet);
-  text-align: right;
-  margin-top: 4px;
-  min-height: 14px;
-}
 .prompt-link {
   display: flex;
   align-items: center;
@@ -2369,10 +2171,9 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
 
 <header class="site-header" id="siteHeader">
   <div class="nav-bar">
-    <h1 class="brand" id="appTitle" role="link" tabindex="0" title="홈 · 생명과학랩실로 이동" aria-label="바이오 진로 홈 — 생명과학랩실로 이동">🧬 바이오 진로</h1>
+    <h1 class="brand" id="appTitle" role="link" tabindex="0" title="홈 · 바이오진로 로드맵으로 이동" aria-label="바이오 진로 홈 — 바이오진로 로드맵으로 이동">🧬 바이오 진로</h1>
     <nav class="topnav" id="tabNav" role="navigation" aria-label="바이오 진로 메뉴"></nav>
     <div class="nav-actions">
-      <button class="road-toggle" type="button" id="roadBtn" aria-expanded="false" aria-controls="roadPanel">🗺️ 로드맵·체크</button>
       <button class="menu-toggle" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기"><span aria-hidden="true">☰</span></button>
     </div>
   </div>
@@ -2398,8 +2199,6 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
       <p class="ph-sub" id="phSub"></p>
     </section>
   </div>
-
-  <section class="road-panel" id="roadPanel" hidden aria-label="2026~2029 준비 로드맵과 실행 체크리스트"></section>
 
   <main id="mainPanels"></main>
 
@@ -2669,6 +2468,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
       return '<' + t + ' class="' + attr(b.cls) + '"' + (b.style ? ' style="' + attr(b.style) + '"' : '') + '>' + b.html + '</' + t + '>';
     }
     if (t === "stats") return statsHtml(b.items, b);
+    if (t === "analysis") return schoolAnalysisHtml(b.groups || []);
     if (t === "list") {
       var cls = b.cls || ("dots" + (b.warn ? " warn" : ""));
       return '<ul class="' + attr(cls) + '"' + (b.style ? ' style="' + attr(b.style) + '"' : '') + '>' +
@@ -2882,24 +2682,12 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     return '<section class="panel" data-panel="' + attr(data.id) + '" id="' + attr(def.panelId) + '" role="tabpanel" aria-label="' + attr(data.ariaLabel) + '">' + h + '</section>';
   }
 
-  function roadmapHtml(r) {
-    var rm = r.roadmap, ck = r.checklist, tb = r.twoBranch;
-    var h = '<div class="card"><h2 class="card-title">' + rm.title + '</h2><p class="card-sub">' + rm.sub + '</p>';
-    h += '<div class="diverge">' + rm.diverge.map(function (d) {
-      return '<div class="diverge-cell"><div class="dv-lbl">' + d.label + '</div><div class="dv-val">' + d.value + '</div><div class="dv-cap">' + d.cap + '</div></div>';
-    }).join("") + '</div>';
-    h += '<div class="roadmap">' + rm.years.map(function (y) {
-      return '<div class="year"><div class="year-head"><span class="year-name">' + y.name + '</span><span class="year-sub">' + y.sub + '</span></div>' +
-             '<ul>' + y.items.map(function (i) { return '<li>' + i + '</li>'; }).join("") + '</ul></div>';
-    }).join("") + '</div></div>';
-    h += '<div class="card"><div class="card-head"><h2 class="card-title">' + ck.title + '</h2><span class="count-tag" id="checkCount">0/0</span></div>' +
-         '<p class="card-sub">' + ck.sub + '</p><div class="check-list" id="checkList"></div></div>';
-    h += '<div class="card" id="twoBranchSummary"><h2 class="card-title">' + tb.title + '</h2><p class="card-sub">' + tb.sub + '</p>' +
-         '<div class="duel-summary">' + tb.routes.map(function (rt) {
-           return '<div class="route"><div class="route-name">' + rt.name + '</div><div class="route-desc">' + rt.desc + '</div></div>';
-         }).join("") + '</div>' +
-         '<button class="tab-link" type="button" data-goto-tab="' + attr(tb.link.tab) + '" data-goto-sub="' + attr(tb.link.sub) + '">' + tb.link.label + '</button></div>';
-    return h;
+  /* 메인(홈) = 🗺️ 바이오진로 로드맵 패널 — data/roadmap.json의 home.blocks를 다른 페이지와 같은 카드/블록 렌더러로 그린다. */
+  function homePanelHtml(r) {
+    var d = r.home || {};
+    var h = '<section class="panel" data-panel="' + attr(d.id || "home") + '" id="' + attr(d.panelId || "panelHome") + '" role="tabpanel" aria-label="' + attr(d.ariaLabel || d.title || "바이오진로 로드맵") + '">';
+    h += '<div class="subview" data-sub="main">' + (d.blocks || []).map(function (b) { return isCard(b) ? cardHtml(b, d) : blockHtml(b, d); }).join("") + '</div>';
+    return h + '</section>';
   }
 
   /* =====================================================================
@@ -2911,16 +2699,6 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     // 상단(Header)
     $("#appTitle").textContent = r.header.title;
     $("#appInfo").textContent = r.header.info;
-    var roadBtn = $("#roadBtn");
-    var toggleTxt = String(r.header.toggle || "🗺️ 로드맵·체크");
-    var toggleSp = toggleTxt.indexOf(" ");
-    var toggleIco = toggleSp > 0 ? toggleTxt.slice(0, toggleSp) : "";
-    var toggleLbl = toggleSp > 0 ? toggleTxt.slice(toggleSp + 1) : toggleTxt;
-    var toggleShort = toggleLbl.split("·")[0];
-    roadBtn.innerHTML = (toggleIco ? '<span class="rt-ico" aria-hidden="true">' + esc(toggleIco) + '</span>' : '') +
-      '<span class="rt-full">' + esc(toggleLbl) + '</span><span class="rt-short">' + esc(toggleShort) + '</span>';
-    var roadPanel = $("#roadPanel");
-    roadPanel.innerHTML = roadmapHtml(r);
 
     // 1차 탭 라벨 합치기 (예: ['UNIST','생명과학랩실'] → 'UNIST 생명과학랩실')
     function tabLabelText(t) {
@@ -3094,7 +2872,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     }).join("");
 
     var main = $("#mainPanels");
-    main.innerHTML = r.tabs.map(function (t) { return panelHtml(t, D[t.file]); }).join("");
+    main.innerHTML = homePanelHtml(r) + r.tabs.map(function (t) { return panelHtml(t, D[t.file]); }).join("");
 
     // 약어(uni-chip) title 풀어쓰기
     var ABBR = (D.tab2_recommend && D.tab2_recommend.abbr) || [];
@@ -3147,15 +2925,6 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
         '" aria-label="' + attr(name + " 교수 상세 보기") + '" title="' + attr(name + " 교수 상세 보기") + '">' +
         esc(raw || name) + '<span class="prof-arrow" aria-hidden="true">\u203A</span></button>';
     });
-
-    /* ---------------- 상단 🗺️ 로드맵·체크 토글 ---------------- */
-    function setRoad(open, save) {
-      roadPanel.hidden = !open;
-      roadBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      if (save) ssSet("bio_road_v2", open ? "1" : "0");
-      if (typeof renderPageHeader === "function") renderPageHeader();
-    }
-    setRoad(false, false);
 
     /* ---------------- 모바일 ☰ 햄버거 드로어 (아코디언) ---------------- */
     var menuBtn = $("#menuBtn");
@@ -3380,7 +3149,6 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     }
 
     function listTargetForPage() {
-      if (roadPanel && !roadPanel.hidden) return null;
       if (curTab === "lab" && curSub && /^p_/.test(curSub)) {
         return { tab: "lab", sub: "summary", s3: null, name: SUB_LABEL_OVERRIDE.lab.summary };
       }
@@ -3396,14 +3164,13 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     }
 
     function backFallback() {
-      if (roadPanel && !roadPanel.hidden) return null; // 로드맵은 닫기로 처리
       var lt = listTargetForPage();
       if (lt) return lt;
       if (curSub !== defaultSub[curTab]) {
         return { tab: curTab, sub: defaultSub[curTab], s3: firstSub3KeyInSub(curTab, defaultSub[curTab]) };
       }
-      if (curTab !== "lab") {
-        return { tab: "lab", sub: "summary", s3: null };
+      if (curTab !== "home") {
+        return { tab: "home", sub: "main", s3: null };
       }
       return null;
     }
@@ -3414,8 +3181,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
 
     function renderPageActions() {
       if (!phActionsEl) return;
-      var roadOpen = roadPanel && !roadPanel.hidden;
-      var backDisabled = !roadOpen && !historyCanBack() && !backFallback();
+      var backDisabled = !historyCanBack() && !backFallback();
       var lt = listTargetForPage();
       var h = '<button class="ph-btn" type="button" data-ph-back="1"' + (backDisabled ? ' disabled' : '') +
         ' aria-label="이전 화면으로 돌아가기" title="이전 화면">← 이전 화면</button>';
@@ -3549,15 +3315,15 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
 
     function renderPageHeader() {
       if (!phCrumbsEl || !phTitleEl) return;
-      var roadOpen = roadPanel && !roadPanel.hidden;
       var crumbs = "";
       var title = "", sub = "";
-      var homeBtn = '<button class="ph-crumb" type="button" data-ph-home="1" aria-label="홈 — 생명과학랩실로 이동" title="홈 — 생명과학랩실로 이동"><span class="ph-home-ico" aria-hidden="true">🏠</span>홈</button>';
-      if (roadOpen) {
-        crumbs = homeBtn + '<span class="ph-sep" aria-hidden="true">›</span><span class="ph-cur" aria-current="location">🗺️ 로드맵·체크</span>';
-        title = r.roadmap.title || "로드맵·체크";
-        var rsub = String(r.roadmap.sub || "");
-        sub = rsub.split(". ")[0] + (rsub.indexOf(". ") >= 0 ? "." : "");
+      var homeBtn = '<button class="ph-crumb" type="button" data-ph-home="1" aria-label="홈 — 바이오진로 로드맵으로 이동" title="홈 — 바이오진로 로드맵으로 이동"><span class="ph-home-ico" aria-hidden="true">🏠</span>홈</button>';
+      if (curTab === "home") {
+        var homeDef = r.home || {};
+        var homeLbl = homeDef.crumb || homeDef.title || "🗺️ 바이오진로 로드맵";
+        crumbs = homeBtn + '<span class="ph-sep" aria-hidden="true">›</span><span class="ph-cur" aria-current="location">' + esc(homeLbl) + '</span>';
+        title = homeLbl;
+        sub = homeDef.sub || "";
       } else {
         var tabLbl = tabLabelMap[curTab] || "";
         var p = (menu.path[curTab] || {})[curSub] || {};
@@ -3678,6 +3444,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
       return !!a && !!b && a.tab === b.tab && a.sub === b.sub && (a.s3 || null) === (b.s3 || null);
     }
     function hashFor(st) {
+      if (st.tab === "home") return "#tab=home";
       var h = "#tab=" + encodeURIComponent(st.tab) + "&sub=" + encodeURIComponent(st.sub || "");
       if (st.s3) h += "&s3=" + encodeURIComponent(st.s3);
       return h;
@@ -3741,7 +3508,6 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
       if (!panels[tab]) tab = "lab";
       if (sub == null) sub = defaultSub[tab];
       var before = curTab ? stateOf() : null;
-      setRoad(false, true);
       setMenu(false, false);
       closeDropdown();
       phDdClose();
@@ -3759,13 +3525,12 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
       if (window.scrollTo) window.scrollTo(0, 0);
     }
 
-    // 홈 = 임시 메인: UNIST 생명과학랩실 > 18명 요약
+    // 홈 = 메인 인덱스: 🗺️ 바이오진로 로드맵
     function goHome() {
-      navigateTo("lab", "summary", null);
+      navigateTo("home", "main", null);
     }
 
     function phGoBack() {
-      if (roadPanel && !roadPanel.hidden) { setRoad(false, true); return; }
       if (historyCanBack()) { history.back(); return; }
       var fb = backFallback();
       if (fb) navigateTo(fb.tab, fb.sub, fb.s3 || null);
@@ -3774,9 +3539,9 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     // URL 해시 → 화면 상태 (초기 로드 길과 브라우저 뒤로/앞으로 popstate·hashchange에서)
     function routeFromLocation() {
       var st = parseHash(location.hash);
-      if (!st || !panels[st.tab]) st = { tab: "lab", sub: defaultSub["lab"], s3: null };
+      if (!st || !panels[st.tab]) st = { tab: "home", sub: "main", s3: null };
+      if (st.tab === "home") st.sub = "main";
       if (!hasSubView(st.tab, st.sub)) st.sub = defaultSub[st.tab];
-      if (roadPanel && !roadPanel.hidden) setRoad(false, true);
       var before = curTab ? stateOf() : null;
       applyState(st.tab, st.sub, st.s3, true);
       var now = stateOf();
@@ -3912,83 +3677,18 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
       });
     }
 
-    /* ---------------- 체크리스트 (기존 저장 키 유지) ---------------- */
-    var CHECKLIST = r.checklist.items;
-    var checkListEl = $("#checkList");
-    checkListEl.innerHTML = CHECKLIST.map(function (it) {
-      return '<div class="chk-item" data-id="' + attr(it.id) + '">' +
-        '<div class="chk-row">' +
-          '<button class="chk-toggle" type="button" role="checkbox" aria-checked="false" aria-label="' + esc(it.title) + ' 체크">' +
-            '<span class="check-box"><svg class="check-mark" viewBox="0 0 16 16" aria-hidden="true"><polyline points="3 8.5 6.5 12 13 4.5"></polyline></svg></span>' +
-          '</button>' +
-          '<div class="chk-body"><div class="chk-text">' + esc(it.title) + '</div><div class="chk-cap">' + esc(it.cap) + '</div></div>' +
-          '<button class="memo-btn" type="button" aria-expanded="false">메모</button>' +
-        '</div>' +
-        '<div class="memo-wrap" hidden><textarea class="memo-input" rows="2" placeholder="진행 상황·할 일 메모"></textarea><div class="memo-status"></div></div>' +
-      '</div>';
-    }).join("");
-
-    function updateStats() {
-      var done = CHECKLIST.filter(function (it) { return lsGet("bio_chk_v1_" + it.id) === "1"; }).length;
-      var cc = $("#checkCount");
-      if (cc) cc.textContent = done + "/" + CHECKLIST.length;
-      var stars = $$(".star-btn").filter(function (b) { return lsGet("bio_star_v1_" + b.dataset.star) === "1"; }).length;
-      var ss = $("#statStar");
-      if (ss) ss.textContent = String(stars);
-    }
-
+    /* ---------------- 별표(관심 대학) 저장 ---------------- */
     function applyStar(btn) {
       var on = lsGet("bio_star_v1_" + btn.dataset.star) === "1";
       btn.classList.toggle("starred", on);
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     }
 
-    function applyChecked(item) {
-      var on = lsGet("bio_chk_v1_" + item.dataset.id) === "1";
-      item.classList.toggle("done", on);
-      var tg = $(".chk-toggle", item);
-      if (tg) tg.setAttribute("aria-checked", on ? "true" : "false");
+    function updateStarCount() {
+      var stars = $$(".star-btn").filter(function (b) { return lsGet("bio_star_v1_" + b.dataset.star) === "1"; }).length;
+      var ss = $("#statStar");
+      if (ss) ss.textContent = String(stars);
     }
-
-    function toggleCheck(item) {
-      var id = item.dataset.id;
-      var on = lsGet("bio_chk_v1_" + id) === "1";
-      lsSet("bio_chk_v1_" + id, on ? "0" : "1");
-      applyChecked(item);
-      updateStats();
-    }
-
-    // 체크리스트 메모 초기값·입력 저장
-    $$(".chk-item", checkListEl).forEach(function (item) {
-      var id = item.dataset.id;
-      var memoBtn = $(".memo-btn", item);
-      var input = $(".memo-input", item);
-      var status = $(".memo-status", item);
-      var savedMemo = lsGet("bio_memo_v1_" + id);
-      if (savedMemo !== null) input.value = savedMemo;
-      function refreshMemoBtn() {
-        var has = input.value.trim().length > 0;
-        memoBtn.classList.toggle("has-memo", has);
-        memoBtn.textContent = has ? "메모 · 기록됨" : "메모";
-      }
-      refreshMemoBtn();
-      var timer = null;
-      function flush() {
-        lsSet("bio_memo_v1_" + id, input.value);
-        status.textContent = "저장됨";
-        refreshMemoBtn();
-      }
-      input.addEventListener("input", function () {
-        status.textContent = "저장 중...";
-        clearTimeout(timer);
-        timer = setTimeout(flush, 350);
-      });
-      input.addEventListener("blur", function () {
-        clearTimeout(timer);
-        if (status.textContent === "저장 중...") flush();
-      });
-      applyChecked(item);
-    });
 
     /* ---------------- 위임 클릭 ---------------- */
     document.body.addEventListener("click", function (e) {
@@ -4070,8 +3770,6 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
       if (t.closest("#menuBtn")) { setMenu(!mobileNav.classList.contains("open"), true); return; }
       if (t.closest("#navScrim")) { setMenu(false, false); return; }
 
-      if (t.closest("#roadBtn")) { setMenu(false, false); setRoad(roadPanel.hidden, true); return; }
-
       var go = t.closest("[data-goto-tab]");
       if (go) {
         var target = go.dataset.gotoTab;
@@ -4083,33 +3781,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
         var on = lsGet("bio_star_v1_" + star.dataset.star) === "1";
         lsSet("bio_star_v1_" + star.dataset.star, on ? "0" : "1");
         applyStar(star);
-        updateStats();
-        return;
-      }
-      var memoBtn = t.closest(".memo-btn");
-      if (memoBtn) {
-        var item = memoBtn.closest(".chk-item");
-        if (item) {
-          var wrap = $(".memo-wrap", item);
-          var input = $(".memo-input", item);
-          var open = wrap.hasAttribute("hidden");
-          if (open) { wrap.removeAttribute("hidden"); } else { wrap.setAttribute("hidden", ""); }
-          memoBtn.setAttribute("aria-expanded", open ? "true" : "false");
-          if (open) input.focus();
-        }
-        return;
-      }
-      if (t.closest(".memo-wrap")) return;
-      var chkBody = t.closest(".chk-body");
-      if (chkBody) {
-        var ci = chkBody.closest(".chk-item");
-        if (ci) toggleCheck(ci);
-        return;
-      }
-      var chkToggle = t.closest(".chk-toggle");
-      if (chkToggle) {
-        var ci2 = chkToggle.closest(".chk-item");
-        if (ci2) toggleCheck(ci2);
+        updateStarCount();
         return;
       }
     });
@@ -4158,8 +3830,8 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     /* ---------------- 초기화 ---------------- */
     $$(".star-btn").forEach(applyStar);
     initSub3();
-    updateStats();
-    // URL 해시가 있으면 그 페이지로, 없으면 기본값(UNIST 생명과학랩실 > 18명 요약)으로 시작
+    updateStarCount();
+    // URL 해시가 있으면 그 페이지로, 없으면 메인 인덱스(🗺️ 바이오진로 로드맵)로 시작
     routeFromLocation();
     window.addEventListener("popstate", function () { routeFromLocation(); });
     window.addEventListener("hashchange", function () { routeFromLocation(); });
