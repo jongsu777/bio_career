@@ -1,13 +1,13 @@
 {
  "id": "bme",
  "panelId": "panelBme",
- "ariaLabel": "UNIST BME랩실",
+ "ariaLabel": "UNIST BME Lab",
  "subbar": {
   "aria": "UNIST BME랩실 보기",
   "items": [
    {
     "id": "summary",
-    "label": "BME랩실"
+    "label": "BME Lab"
    }
   ]
  },

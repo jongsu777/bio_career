@@ -2882,8 +2882,8 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
        - lab > summary      : '18명 요약'        → '생명과학랩실'
        - lab > 교수 18명 그룹 : '교수별 상세 18명' → '생명과학교수님' */
     var SUB_LABEL_OVERRIDE = {
-      lab: { summary: "생명과학랩실", profGroup: "생명과학교수님" },
-      bme: { summary: "BME랩실", profGroup: "BME교수님" }
+      lab: { summary: "BSC Lab", profGroup: "BSC Professors" },
+      bme: { summary: "BME Lab", profGroup: "BME Professors" }
     };
     function subLabel(tabId, it) {
       var ov = SUB_LABEL_OVERRIDE[tabId];
@@ -4033,7 +4033,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     boot(emb);
   } else if (typeof fetch === "function") {
     Promise.all(missing.map(function (n) {
-      return fetch("./data/" + n + ".json?v=20261224bme1").then(function (res) { return res.json(); });
+      return fetch("./data/" + n + ".json?v=20261224bme2").then(function (res) { return res.json(); });
     })).then(function (arr) {
       missing.forEach(function (n, i) { emb[n] = arr[i]; });
       boot(emb);

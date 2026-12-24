@@ -8,9 +8,9 @@
    "id": "lab",
    "label": [
     "UNIST",
-    "생명과학랩실"
+    "BSC Lab"
    ],
-   "ariaLabel": "UNIST 생명과학랩실",
+   "ariaLabel": "UNIST BSC Lab",
    "panelId": "panelLab",
    "file": "tab1_faculty"
   },
@@ -18,9 +18,9 @@
    "id": "bme",
    "label": [
     "UNIST",
-    "BME랩실"
+    "BME Lab"
    ],
-   "ariaLabel": "UNIST BME랩실",
+   "ariaLabel": "UNIST BME Lab",
    "panelId": "panelBme",
    "file": "tab_bme"
   },

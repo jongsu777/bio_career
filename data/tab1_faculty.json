@@ -1,13 +1,13 @@
 {
  "id": "lab",
  "panelId": "panelLab",
- "ariaLabel": "UNIST 생명과학랩실",
+ "ariaLabel": "UNIST BSC Lab",
  "subbar": {
   "aria": "UNIST 생명과학랩실 보기",
   "items": [
    {
     "id": "summary",
-    "label": "18명 요약"
+    "label": "BSC Lab"
    }
   ]
  },
