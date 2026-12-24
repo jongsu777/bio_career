@@ -2072,7 +2072,7 @@ main { min-width: 0; }
 
 <header class="site-header" id="siteHeader">
   <div class="nav-bar">
-    <h1 class="brand" id="appTitle" role="link" tabindex="0" title="홈 · 18명 요약으로 이동" aria-label="바이오 진로 홈 — 18명 요약으로 이동">🧬 바이오 진로</h1>
+    <h1 class="brand" id="appTitle" role="link" tabindex="0" title="홈 · 생명과학랩실로 이동" aria-label="바이오 진로 홈 — 생명과학랩실로 이동">🧬 바이오 진로</h1>
     <nav class="topnav" id="tabNav" role="navigation" aria-label="바이오 진로 메뉴"></nav>
     <div class="nav-actions">
       <button class="road-toggle" type="button" id="roadBtn" aria-expanded="false" aria-controls="roadPanel">🗺️ 로드맵·체크</button>
@@ -2596,6 +2596,17 @@ main { min-width: 0; }
       if (node.blocks) collectSub3(node.blocks, out);
     }
 
+    /* 2차 하위 메뉴 표시 이름 (사용자 요청 반영: data/*.json은 그대로 두고 표시 라벨만 덮어쓴다)
+       - lab > summary      : '18명 요약'        → '생명과학랩실'
+       - lab > 교수 18명 그룹 : '교수별 상세 18명' → '생명과학교수님' */
+    var SUB_LABEL_OVERRIDE = {
+      lab: { summary: "생명과학랩실", profGroup: "생명과학교수님" }
+    };
+    function subLabel(tabId, it) {
+      var ov = SUB_LABEL_OVERRIDE[tabId];
+      return (ov && it && ov[it.id]) ? ov[it.id] : (it ? it.label : "");
+    }
+
     function buildMenu(D, r) {
       var menu = { tabs: [], map: {}, path: {}, sub3Labels: {} };
       r.tabs.forEach(function (t) {
@@ -2614,13 +2625,14 @@ main { min-width: 0; }
         });
 
         if (hasSubbar && hasChips) {
-          // 예: UNIST 생명과학랩실 — '18명 요약'(2차 링크) + 교수 이름 칩 18명(그룹)
+          // 예: UNIST 생명과학랩실 — '생명과학랩실'(2차 링크) + 교수 이름 칩 18명(그룹)
           d.subbar.items.forEach(function (it) {
-            nodes.push({ type: "link", sub: it.id, label: it.label });
+            nodes.push({ type: "link", sub: it.id, label: subLabel(t.id, it) });
           });
           var cItems = d.chips.items;
           var allProf = cItems.every(function (c) { return /^p_/.test(c.id); });
-          var groupLabel = allProf ? "교수별 상세 " + cItems.length + "명" : (d.chips.aria || "상세 보기");
+          var profOv = SUB_LABEL_OVERRIDE[t.id] && SUB_LABEL_OVERRIDE[t.id].profGroup;
+          var groupLabel = allProf ? (profOv || ("교수별 상세 " + cItems.length + "명")) : (d.chips.aria || "상세 보기");
           nodes.push({
             type: "group",
             label: groupLabel,
@@ -2646,14 +2658,14 @@ main { min-width: 0; }
               });
               nodes.push({
                 type: "group",
-                label: it.label,
+                label: subLabel(t.id, it),
                 sub: it.id,
                 sub3: g.chips[0].id,
                 groupName: gname,
                 children: children
               });
             } else {
-              nodes.push({ type: "link", sub: it.id, label: it.label });
+              nodes.push({ type: "link", sub: it.id, label: subLabel(t.id, it) });
             }
           });
         }
@@ -2992,9 +3004,9 @@ main { min-width: 0; }
           };
         }
       }
-      // 2) 18명 요약
+      // 2) 생명과학랩실 (교수 18명 요약)
       if (curTab === "lab" && curSub === "summary") {
-        return { title: "18명 요약", sub: "UNIST 생명과학과 교수 18명 · 랩·분야·미국 네트워크 한눈 요약" };
+        return { title: SUB_LABEL_OVERRIDE.lab.summary, sub: "UNIST 생명과학과 교수 18명 · 랩·분야·미국 네트워크 한눈 요약" };
       }
       // 3) 3차 뷰(대학 상세·수의대 상세 등)
       if (s3 && s3.key) {
@@ -3021,7 +3033,7 @@ main { min-width: 0; }
     function listTargetForPage() {
       if (roadPanel && !roadPanel.hidden) return null;
       if (curTab === "lab" && curSub && /^p_/.test(curSub)) {
-        return { tab: "lab", sub: "summary", s3: null, name: "18명 요약" };
+        return { tab: "lab", sub: "summary", s3: null, name: SUB_LABEL_OVERRIDE.lab.summary };
       }
       var s3 = activeSub3Info();
       if (s3 && s3.key) {
@@ -3191,7 +3203,7 @@ main { min-width: 0; }
       var roadOpen = roadPanel && !roadPanel.hidden;
       var crumbs = "";
       var title = "", sub = "";
-      var homeBtn = '<button class="ph-crumb" type="button" data-ph-home="1" aria-label="홈 — 18명 요약으로 이동" title="홈 — 18명 요약으로 이동"><span class="ph-home-ico" aria-hidden="true">🏠</span>홈</button>';
+      var homeBtn = '<button class="ph-crumb" type="button" data-ph-home="1" aria-label="홈 — 생명과학랩실로 이동" title="홈 — 생명과학랩실로 이동"><span class="ph-home-ico" aria-hidden="true">🏠</span>홈</button>';
       if (roadOpen) {
         crumbs = homeBtn + '<span class="ph-sep" aria-hidden="true">›</span><span class="ph-cur" aria-current="location">🗺️ 로드맵·체크</span>';
         title = r.roadmap.title || "로드맵·체크";
