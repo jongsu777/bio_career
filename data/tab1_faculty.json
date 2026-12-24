@@ -1,0 +1,1624 @@
+{
+ "id": "lab",
+ "panelId": "panelLab",
+ "ariaLabel": "UNIST 생명과학랩실",
+ "subbar": {
+  "aria": "UNIST 생명과학랩실 보기",
+  "items": [
+   {
+    "id": "summary",
+    "label": "18명 요약"
+   }
+  ]
+ },
+ "chips": {
+  "aria": "18명 교수 이름 칩",
+  "items": [
+   {
+    "id": "p_kangbh",
+    "label": "강병헌",
+    "aria": "강병헌 교수 상세"
+   },
+   {
+    "id": "p_kangsb",
+    "label": "강세병",
+    "aria": "강세병 교수 상세"
+   },
+   {
+    "id": "p_komg",
+    "label": "고명곤",
+    "aria": "고명곤 교수 상세"
+   },
+   {
+    "id": "p_kimeh",
+    "label": "김은희",
+    "aria": "김은희 교수 상세"
+   },
+   {
+    "id": "p_kimjs",
+    "label": "김정석",
+    "aria": "김정석 교수 상세"
+   },
+   {
+    "id": "p_kimjy",
+    "label": "김재익",
+    "aria": "김재익 교수 상세"
+   },
+   {
+    "id": "p_kimht",
+    "label": "김홍태",
+    "aria": "김홍태 교수 상세"
+   },
+   {
+    "id": "p_namdw",
+    "label": "남덕우",
+    "aria": "남덕우 교수 상세"
+   },
+   {
+    "id": "p_mitchell",
+    "label": "미첼",
+    "aria": "로버트 미첼 교수 상세"
+   },
+   {
+    "id": "p_parksh",
+    "label": "박성호",
+    "aria": "박성호 교수 상세"
+   },
+   {
+    "id": "p_parkjy",
+    "label": "박지영",
+    "aria": "박지영 교수 상세"
+   },
+   {
+    "id": "p_parktj",
+    "label": "박태주",
+    "aria": "박태주 교수 상세"
+   },
+   {
+    "id": "p_yoonhj",
+    "label": "윤혜진",
+    "aria": "윤혜진 교수 상세"
+   },
+   {
+    "id": "p_leesj",
+    "label": "이상준",
+    "aria": "이상준 교수 상세"
+   },
+   {
+    "id": "p_leeji",
+    "label": "이자일",
+    "aria": "이자일 교수 상세"
+   },
+   {
+    "id": "p_choi",
+    "label": "최장현",
+    "aria": "최장현 교수 상세"
+   },
+   {
+    "id": "p_chaeyc",
+    "label": "채영찬",
+    "aria": "채영찬 교수 상세"
+   },
+   {
+    "id": "p_hwang",
+    "label": "황성민",
+    "aria": "황성민 교수 상세"
+   }
+  ]
+ },
+ "views": {
+  "summary": {
+   "blocks": [
+    {
+     "id": "choiceGuide",
+     "head": {
+      "title": "2026 겨울방학 인턴 · 2027-1 랩 선택 가이드",
+      "tag": {
+       "kind": "count",
+       "html": "결정 가이드"
+      }
+     },
+     "blocks": [
+      {
+       "t": "p",
+       "cls": "card-sub",
+       "html": "2026-12-24 기준 · 2026 겨울방학 최장현 랩 인턴 기간에 확인할 것과 2027-1 이동 후보 추천 랩 TOP 5(+참고 이상준)를 한 장에 정리했어요."
+      },
+      {
+       "t": "guide",
+       "boxes": [
+        {
+         "num": "2026 겨울방학 · 최장현 랩 인턴",
+         "numCls": "one",
+         "title": "인턴 기간에 확인할 것",
+         "items": [
+          "<b>적성</b> — 마우스 해부·조직병리·대사표현형을 직접 해보고 \"이 실험이 나에게 맞는가\". 동물실험을 좋아한다면 큰 강점이에요.",
+          "<b>대사 비전</b> — 비만·MASH·신약개발(2035년 1,500억~1,900억 달러 시장)을 평생 주 축으로 삼고 싶은가.",
+          "<b>남을지 vs 3학년 이동할지</b> — 적성·비전이 맞으면 최장현 랩 잔류, 면역항암·차세대 모달리티가 더 끌리면 2027-1학기 이동을 준비해요.",
+          "<b>방학 중 꼭 챙길 것</b> — 교수 신뢰·추천서, 같은 110동 5층 황성민 랩(502호) 세미나·랩 투어, 3학년 랩 선택·미국 박사 조언."
+         ]
+        },
+        {
+         "num": "2027-1 이동 후보 · 추천 랩 TOP 5",
+         "numCls": "two",
+         "title": "UNIST 핵심 랩 다섯 곳 (+참고 이상준)",
+         "top5": [
+          {
+           "rank": "1순위",
+           "html": "<b>황성민</b> — 면역항암·CAR-T/TCR-T · Weill Cornell 2020~2025 · 학부 인턴 공동1저자 기회 ↔ 신생 랩 리스크"
+          },
+          {
+           "rank": "대사",
+           "html": "<b>박지영</b> — 대사·비만·항노화 · 95억 센터장 · UTSW/Scherer · Cancer Res·EMM ↔ 랩 규모·학부 수용 미확인"
+          },
+          {
+           "rank": "현재",
+           "html": "<b>최장현</b> — 현재 인턴 · 대사·MASH · Metadium 창업 · Harvard/DFCI · 동물해부 1:1 기본기 ↔ 학부→미국 PhD 실적 미확인"
+          },
+          {
+           "rank": "모달리티",
+           "html": "<b>강세병</b> — 차세대 모달리티 단백질 나노입자·나노바디 · 중점연구소 59억 · UAB PhD ↔ 고전적 ADC는 아님"
+          },
+          {
+           "rank": "면역노화",
+           "html": "<b>박성호</b> — 대식세포·면역노화·CAR-M · Weill Cornell PhD·한국연구재단 기초연구실(BRL) 센터장 · 인턴·대학원 문 열려 있음 ↔ T세포·CAR-T는 아님"
+          },
+          {
+           "rank": "참고",
+           "html": "<b>이상준</b> — PANoptosis·전장 CRISPR KO 스크리닝 · St. Jude 포닥 · 2026 차세대한림원 ↔ 감염·세포사멸 중심"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "facultySummary",
+     "head": {
+      "title": "UNIST 생명과학과 교수 18명 요약",
+      "tag": {
+       "kind": "count",
+       "html": "18명 전수"
+      }
+     },
+     "blocks": [
+      {
+       "t": "p",
+       "cls": "card-sub",
+       "html": "2026-12-24 기준 · 위 이름 칩에서 교수를 고르면 그 교수 1명의 상세 카드만 보여요. 아래 표는 18명의 랩·분야·미국 네트워크 한눈 요약이에요."
+      },
+      {
+       "t": "table",
+       "cls": "fac-table",
+       "head": [
+        "성명·직위",
+        "랩",
+        "주 분야",
+        "미국 네트워크",
+        "추천"
+       ],
+       "rows": [
+        {
+         "h": false,
+         "cells": [
+          "강병헌 교수",
+          "암생물학실험실",
+          "TRAP1·미토콘드리아·종양미세환경·신약",
+          "UMass Medical School 포닥, UCSF 방문",
+          "모달리티 2순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "강세병 교수",
+          "단백질 나노바이오 연구실",
+          "단백질공학·나노입자 전달·나노바디·NK engager",
+          "UAB PhD·포닥, Montana State 포닥",
+          "모달리티 1순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "고명곤 부교수",
+          "종양후생유전학연구실",
+          "TET 후생유전학·혈액암·비만·노화",
+          "Harvard Med, La Jolla Institute",
+          "대사 2순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "김은희 부교수",
+          "분자종양학 연구실",
+          "암 선택적 세포사멸·소기관 스트레스·RNA splicing",
+          "Cleveland Clinic, MSKCC",
+          "모달리티 3순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "김정석 조교수",
+          "신경면역 연구실",
+          "미세아교세포·BAM·신경퇴행·자가면역",
+          "없음 (Weizmann MSc·PhD)",
+          "뇌신경 2순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "김재익 교수",
+          "신경회로 및 퇴행성뇌질환 연구실",
+          "도파민 회로·파킨슨·알츠하이머·노화",
+          "Stanford Neurosurgery 포닥",
+          "뇌신경 1순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "김홍태 교수",
+          "암/유전자 손상 반응 실험실",
+          "DNA 손상 반응·R-loop·CML",
+          "Mayo Clinic, Yale",
+          "기초유전체 1순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "남덕우 교수",
+          "생물정보학 연구실",
+          "단일세포·전사체·GWAS·머신러닝",
+          "없음 (KAIST PhD)",
+          "AI·멀티오믹스 1순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "로버트 미첼 교수",
+          "AEML(응용환경미생물)",
+          "포식성 세균·항생제 내성·우주 미생물",
+          "Harvard Med 포닥, Illinois BSc",
+          "감염·미생물"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "박성호 부교수",
+          "S.PARK IDEA LAB(선천면역)",
+          "대식세포·후생유전학·면역노화·CAR-M",
+          "Weill Cornell PhD·포닥, HSS, Rockefeller",
+          "면역항암 2순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "박지영 교수",
+          "분자대사학연구실",
+          "지방세포·비만·엔도트로핀·비만 연관 암",
+          "UT Southwestern 포닥·Instructor",
+          "대사 1순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "박태주 교수",
+          "발생학연구실",
+          "Xenopus·연골 발생·섬모·형태형성",
+          "UT Austin PhD, UC Berkeley 포닥",
+          "재생 2순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "윤혜진 조교수",
+          "세포 에너지 대사 실험실",
+          "PHD3·지질 대사·골격근·대사체",
+          "Harvard Medical School 포닥",
+          "대사 2순위·대사체"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "이상준 부교수",
+          "바이러스 면역학 연구실",
+          "PANoptosis·인플라마좀·전장 CRISPR 스크리닝",
+          "St. Jude 포닥",
+          "CRISPR 스크리닝 1순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "이자일 교수",
+          "생화학 및 분자생물물리 연구실",
+          "DNA curtain·DNA 복구·크로마틴",
+          "Columbia 8년",
+          "기초유전체 2순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "최장현 교수",
+          "LDM(당뇨 및 대사질환)",
+          "비만·MASLD/MASH·PPARγ·Thrap3·miR-93",
+          "DFCI/Harvard Med 포닥",
+          "대사 1순위·현재 인턴"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "채영찬 부교수",
+          "암 중개 연구실",
+          "암 대사·종양미세환경·엑소좀·전이",
+          "Wistar Institute 6년",
+          "면역항암 3순위"
+         ]
+        },
+        {
+         "h": false,
+         "cells": [
+          "황성민 조교수",
+          "HWANG LAB(T세포 면역치료)",
+          "T세포 탈진·면역대사·CAR-T/TCR-T",
+          "Weill Cornell Medicine 포닥",
+          "면역항암 1순위"
+         ]
+        }
+       ],
+       "wrap": "tbl-wrap"
+      },
+      {
+       "t": "h2",
+       "cls": "sec-title",
+       "html": "추천 조합 — 2026 겨울 최장현 인턴 이후 2027-1",
+       "style": "margin-top:14px"
+      },
+      {
+       "t": "combos",
+       "items": [
+        {
+         "title": "A · 1순위 (암 면역치료·미국 네트워크)",
+         "name": "황성민 · HWANG LAB",
+         "desc": "최장현 랩 지질·대사 경험 → T세포 지질대사(TAGLN2–FABP5)·ER stress → 종양미세환경 T세포 대사로 연구계획서(SOP)·추천서 연결. 같은 110동 5층(508↔502호). 2027-01 인턴 4명 합류·신생 랩 리스크 확인."
+        },
+        {
+         "title": "B · 1순위 (대사·비만·MASH 유지)",
+         "name": "최장현 · LDM 잔류 또는 박지영 · 분자대사학",
+         "desc": "최장현: 현재 인턴·소규모 1:1·Metadium·Harvard/DFCI. 박지영: 95억 대사성노화전이 센터장·2026 Cancer Res/EMM·UTSW/Scherer. 박지영 랩 학부생 합류 가능성은 미확인 → 이메일 문의."
+        },
+        {
+         "title": "C · 2순위 (면역노화·대식세포/CAR-M)",
+         "name": "박성호 · S.PARK IDEA LAB",
+         "desc": "Weill Cornell 의대 박사·포닥 + 뉴욕 특수외과학병원(HSS) 12년, 2026 한국연구재단 기초연구실(BRL) 센터장(15억, 연구단 이상준·김정석), 랩 홈페이지 '인턴 및 대학원 지원'. T세포·CAR-T가 아닌 대식세포·선천면역 중심."
+        },
+        {
+         "title": "D · 2순위 (차세대 모달리티·단백질공학)",
+         "name": "강세병 · 단백질 나노바이오 연구실",
+         "desc": "나노바디·애피바디·단백질 나노입자(NK nanoengager·TRAIL/DR5), 대학중점연구소 59억 센터장, UAB PhD+미국 포닥. 고전적 ADC가 아닌 단백질 플랫폼 → 진로 방향 확인 필요."
+        }
+       ]
+      },
+      {
+       "t": "faclist",
+       "note": "교차 학과 참고 — 바이오메디컬공학과(BME, 110동 801호) 소속으로 생명과학과 전임 18명에 미포함",
+       "items": [
+        {
+         "cats": "4",
+         "name": "조승우",
+         "pos": "부교수 · 유전체 엔지니어링랩 · 바이오메디컬공학과",
+         "org": "110동 801-7호 · swcho@unist.ac.kr · 2019~",
+         "rank": "교차 학과 · RNA·유전자편집",
+         "rankSub": true,
+         "tags": [
+          {
+           "text": "CRISPR 유전체 교정",
+           "rec": false
+          },
+          {
+           "text": "유전자 발현·후생유전체 교정",
+           "rec": false
+          },
+          {
+           "text": "항암 유전자 가위",
+           "rec": false
+          }
+         ],
+         "desc": "CRISPR 및 파생 기술로 질병 연관 발현 이상을 교정하는 전략을 개발. 암세포 DNA 돌연변이만 골라 자르는 유전자 가위 항암 기술(2022 PNAS, 2025 Cancer Research — 절반 가위 4개+PARP 억제제, 오가노이드·마우스 전임상).",
+         "stats": [
+          [
+           "미국 네트워크",
+           "Stanford School of Medicine HHMI Postdoctoral Associate 2014~2018"
+          ],
+          [
+           "학부생·랩",
+           "미확인 · 생명과학과 학생도 바이오메디컬공학과(BME) 랩 학부연구생으로 받는지 확인 필요"
+          ]
+         ],
+         "fit": "",
+         "warn": "<b>주의</b> — 생명과학과 전임 18명에 미포함(바이오메디컬공학과). 내 CRISPR 치료 관심에 가장 정면으로 맞지만 학과·지도 자격 확인 필요."
+        },
+        {
+         "cats": "5",
+         "name": "박태은",
+         "pos": "교수 · 미세조직공학 및 나노의학 연구실 · 바이오메디컬공학과",
+         "org": "110동 801-11호 · tepark@unist.ac.kr · 2017~",
+         "rank": "교차 학과 · 오가노이드·장기모사칩",
+         "rankSub": true,
+         "tags": [
+          {
+           "text": "organ-on-a-chip",
+           "rec": false
+          },
+          {
+           "text": "organoid·조직공학",
+           "rec": false
+          },
+          {
+           "text": "약물전달·약물 스크리닝",
+           "rec": false
+          }
+         ],
+         "desc": "줄기세포·오가노이드 기반 organ-on-a-chip으로 인체 장기 미세환경을 모사하고 약물 스크리닝·표적 전달을 연구. 대사성노화전이 연구센터 참여교수(생명과학과 페이지 표기).",
+         "stats": [
+          [
+           "미국 네트워크",
+           "Harvard Wyss Institute Postdoctoral Researcher 2015~2017"
+          ],
+          [
+           "학부생·랩",
+           "미확인 · 생명과학과 학생도 받는지 확인 필요"
+          ]
+         ],
+         "fit": "",
+         "warn": "<b>주의</b> — 생명과학과 전임 18명에 미포함(바이오메디컬공학과). 오가노이드·동물대체(NAMs) 관심에 가장 가까운 UNIST 내 랩."
+        }
+       ]
+      },
+      {
+       "t": "p",
+       "cls": "card-sub",
+       "html": "출처: 2026-12-24 UNIST 생명과학과 교원소개·각 랩 홈페이지·연구 프로필·OpenAlex. 랩 구성원 수·학부생 모집 여부·랩 분위기는 공개 자료로 확인되지 않은 항목이 있어요.",
+       "style": "margin-top:14px"
+      }
+     ]
+    },
+    {
+     "t": "prompt",
+     "href": "prompt:UNIST 생명과학과 곧 3학년인 내 랩 컨택 전략 자세히 짜줘",
+     "label": "UNIST 생명과학과 곧 3학년인 내 랩 컨택 전략 자세히 짜줘"
+    }
+   ]
+  },
+  "p_kangbh": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "3 2 1",
+        "name": "강병헌",
+        "pos": "교수 · 암생물학실험실",
+        "org": "110동 401-8호 · kangbh@unist.ac.kr · 2010~",
+        "rank": "차세대 모달리티 2순위 · 신약개발",
+        "rankSub": true,
+        "tags": [
+         {
+          "text": "차세대 모달리티",
+          "rec": false
+         },
+         {
+          "text": "미토콘드리아 샤페론 TRAP1",
+          "rec": false
+         },
+         {
+          "text": "종양미세환경·종양면역",
+          "rec": false
+         },
+         {
+          "text": "교원창업",
+          "rec": false
+         }
+        ],
+        "desc": "미토콘드리아 분자샤페론 TRAP1 중심으로 질병 발생·악화 기전을 규명하고, TRAP1 억제제 등 미토콘드리아 표적 first-in-class 신약을 개발. 종양미세환경 대사 크로스토크·암줄기세포·치료저항성.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "TRAP1 억제제(소분자)·미토콘드리아 표적 약물, 미토콘드리아 기능·열생성·HIF1α, 흑색종·허혈성 망막병증·암연관 지방세포 모델"
+         ],
+         [
+          "최근 3년 대표",
+          "STTT 2025(사이클로필린D/HIF1α 흑색종 전이) · Adv Sci 2023(허혈성 망막병증 TRAP1) · STTT 2026(암연관 지방세포 TRAP1) · ACS Cent Sci 2024(미토콘드리아 발열-열충격) · J Med Chem 2024(TRAP1 알로스테릭 억제제 프로브)"
+         ],
+         [
+          "창업·연구비",
+          "SmartinBio 창업·대표(2019, TRAP1 억제제, 창업지원사업(TIPS)·국가신약개발사업단(KDDF) 비임상 과제) · 2026 한국연구재단(NRF) BRL 센터장(15억, 연구단 강세병·채영찬·황성민) · InnoCORE"
+         ],
+         [
+          "미국 네트워크",
+          "UMass Medical School 포닥 2004~2009 · UCSF 방문학자 2017~2018"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (공개 모집 공지·구성원 수 확인 안 됨)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 표적 검증→억제제→동물효능→창업까지 신약개발 전 과정을 가까이서 볼 수 있음. 2026 BRL 연구단(강세병·채영찬·황성민)으로 종양면역·대사와 연결.",
+        "warn": "<b>주의·미확인</b> — 소분자 신약 중심(항체·세포치료·CRISPR·오가노이드 아님). 학부생 지도 여건 미확인."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_kangsb": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "3 4 2",
+        "name": "강세병",
+        "pos": "교수 · 단백질 나노바이오 연구실(Protein Nanobio Lab)",
+        "org": "110동 401-7호 · sabsab7@unist.ac.kr · 2010~",
+        "rank": "차세대 모달리티 1순위 · 전달체 1순위",
+        "rankSub": false,
+        "tags": [
+         {
+          "text": "미국 박사 추천서 영향력 3위",
+          "rec": true
+         },
+         {
+          "text": "차세대 모달리티",
+          "rec": false
+         },
+         {
+          "text": "단백질 나노입자·나노바디·애피바디",
+          "rec": false
+         },
+         {
+          "text": "NK engager·TRAIL/DR5",
+          "rec": false
+         },
+         {
+          "text": "전달체",
+          "rec": false
+         }
+        ],
+        "desc": "단백질 공학·분자 엔지니어링으로 암·난치질환의 표적 진단·치료 기술을 개발. 단백질 케이지·바이러스 캡시드 나노입자에 나노바디·애피바디·표적 펩타이드, 세포사멸 유도 단백질, 면역조절 분자를 디스플레이.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "단백질 나노입자·케이지, 나노바디/애피바디 디스플레이, NK cell nanoengager, TRAIL/DR5 클러스터링, 자가가교 단백질 하이드로젤, 세포질 단백질 전달, 쥐 종양 모델"
+         ],
+         [
+          "최근 3년 대표",
+          "J Nanobiotech 2026(AML 표적 NK cell nanoengager) · Nano Today 2026(anti-DR5 나노바디 클러스터) · J Control Release 2025(단백질 하이드로젤, 언론) · Nano Today 2024(NKeNDs) · J Nanobiotech 2023(락테이트 산화효소 나노입자) · 2026 AACR-KCA 발표"
+         ],
+         [
+          "연구비",
+          "세포간 신호교신에 의한 암제어 연구센터(대학중점연구소) 센터장(2018~2027, 59억) · 2026 BRL(강병헌 연구단) · 2023 UNIST 우수교원상"
+         ],
+         [
+          "미국 네트워크",
+          "Univ. of Alabama at Birmingham PhD 2001~2006 · UAB 포닥 2007 · Montana State Univ 포닥 2007~2009 · Indiana Univ 방문 2017~2018"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (공개 모집 공지·구성원 수 확인 안 됨)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 항체·단백질공학 기반 차세대 모달리티(한국 기술수출 1위 영역)에 가장 근접. 미국 네트워크·연구비·최신 성과 모두 강함. 세포배양(단백질 발현·정제)+쥐 종양 효능.",
+        "warn": "<b>주의·미확인</b> — 고전적 IgG 항체·ADC·TPD 랩은 아님(단백질 나노입자·나노바디 플랫폼). RNA·유전자편집 자체는 없음. 학부생 지도 여건 미확인."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_komg": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "1 2 3",
+        "name": "고명곤",
+        "pos": "부교수 · 종양후생유전학연구실(Cancer Epigenetics Lab)",
+        "org": "110동 401-6호 · mgko@unist.ac.kr · 2015~",
+        "rank": "대사 2순위 · 후생유전학",
+        "rankSub": true,
+        "tags": [
+         {
+          "text": "미국 박사 추천서 영향력 5위",
+          "rec": true
+         },
+         {
+          "text": "대사·비만·항노화",
+          "rec": false
+         },
+         {
+          "text": "TET·5hmC 후생유전학",
+          "rec": false
+         },
+         {
+          "text": "혈액암·고형암",
+          "rec": false
+         },
+         {
+          "text": "노화·염증",
+          "rec": false
+         }
+        ],
+        "desc": "TET 효소·DNA 메틸화(5hmC) 조절을 중심으로 암 발생 원리, 세포 분화, 지방·대사·염증·노화의 후생유전학적 기전과 표적 항암치료제를 연구.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "TET 결손 마우스(지방세포·조혈), 5hmC 분석, 후생유전학적 항암제, DNA 메틸화 조절"
+         ],
+         [
+          "최근 3년 대표",
+          "Metabolism 2026(TET–Parkin 축, 지방세포 미토콘드리아 품질관리·열생성, 언론 2026-08) · Annu Rev Immunol 2024(TET 효소 면역계) · PNAS 2023(Tet 유도 결손 골수성 악성종양) · PNAS 2022(지방세포 TET 결손 항비만) · Leukemia 2023(비타민C TET2 회복+GLUT3) · Nature 2010/2013(TET2)"
+         ],
+         [
+          "연구비",
+          "대사성노화전이 연구센터·세포간 신호교신 연구센터 참여 (랩 귀속액 미확인)"
+         ],
+         [
+          "미국 네트워크",
+          "Harvard Medical School 포닥 2009~2010 · La Jolla Institute for Allergy &amp; Immunology 2010~2015(Instructor)"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (공개 모집 공지·구성원 수 확인 안 됨)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 후생유전학(TET)이라는 차별화된 각도로 비만·면역·노화·혈액암을 연결. 마우스·분석 중심. 미국 네트워크 강함.",
+        "warn": "<b>주의·미확인</b> — 해부·조직병리 비중은 최장현·박지영보다 낮을 가능성. 학부생 지도·랩 규모 미확인."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_kimeh": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "3 2",
+        "name": "김은희",
+        "pos": "부교수 · 분자종양학 연구실(Molecular Oncology Lab)",
+        "org": "110동 501-6호 · ehkim@unist.ac.kr · 2016~",
+        "rank": "모달리티 3순위 · 암 선택적 세포사멸",
+        "rankSub": true,
+        "tags": [
+         {
+          "text": "차세대 모달리티",
+          "rec": false
+         },
+         {
+          "text": "암 선택적 세포사멸(paraptosis)",
+          "rec": false
+         },
+         {
+          "text": "소기관 스트레스·RNA splicing",
+          "rec": false
+         }
+        ],
+        "desc": "정상세포와 구별되는 암세포의 분자·세포적 특성과 치료 취약점을 규명하고, 암세포 선택적 사멸(paraptosis 등) 치료 전략을 개발.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "암특이 변이·신호전달, VCP/p97·Akt paraptosis, TRAIL/CD13 단백질나노입자(강세병·박성호 공동), RNA splicing"
+         ],
+         [
+          "최근 3년 대표",
+          "Cell Death Dis 2024(Akt–VCP/p97 paraptosis 취약성) · Cell Death Discov 2025(p21·독소루비신) · Nano Today 2024(CD13 표적 TRAIL 나노입자 AML) · Cell Death Dis 2024"
+         ],
+         [
+          "연구비",
+          "세포간 신호교신 연구센터 참여 (랩 귀속액 미확인)"
+         ],
+         [
+          "미국 네트워크",
+          "Cleveland Clinic 포닥 2009~2013 · Memorial Sloan Kettering Cancer Center Research Associate 2013~2016"
+         ],
+         [
+          "학부생·랩 규모",
+          "랩 홈페이지에 \"연구 인턴십을 희망하는 학부생 언제든 열려 있음\" 명시 · 구성원 수 미확인"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 암세포 선택적 사멸·단백질 나노입자 기반 항암 모달리티. MSKCC·Cleveland Clinic 네트워크. 학부 인턴에 열려 있다고 공지.",
+        "warn": "<b>주의·미확인</b> — 랩 규모·지도 방식 미확인. CRISPR·오가노이드·동물 대사 아님."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_kimjs": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "6 2",
+        "name": "김정석",
+        "pos": "조교수 · 신경면역 연구실(Lab. of Neuroimmunology)",
+        "org": "110동 501-4호 · js.kim@unist.ac.kr · 2025~",
+        "rank": "뇌신경 2순위 · 신경면역",
+        "rankSub": true,
+        "tags": [
+         {
+          "text": "뇌신경·퇴행성질환",
+          "rec": false
+         },
+         {
+          "text": "미세아교세포·BAM",
+          "rec": false
+         },
+         {
+          "text": "선천면역·항원제시세포",
+          "rec": false
+         }
+        ],
+        "desc": "중추신경계의 미세아교세포·경계연관대식세포(BAM)·항원제시세포를 중심으로 뇌의 면역체계와 알츠하이머·파킨슨·중추신경계(CNS) 자가면역 질환 기전을 연구.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "이진 Cre 마우스(BAM/미세아교세포 분리), 마우스 뇌혈관·면역세포 침투, 유세포·단일세포 분석"
+         ],
+         [
+          "최근 3년 대표",
+          "Immunity 2021(Binary Cre로 미세아교세포/BAM 분해) · Cell Reports 2025(클론 조혈-단핵구 유래 미세아교세포 노화 운동장애) · Nat Neurosci 2023 공저(SPP1 시냅스 포식) · Glia 2024"
+         ],
+         [
+          "연구비",
+          "2026 BRL(박성호 센터) 연구단원 · InnoCORE 참여"
+         ],
+         [
+          "미국 네트워크",
+          "없음 — Weizmann Institute(이스라엘) MSc·PhD 2013~2021, Research Associate 2022~2025"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (2025년 개원, 공개 모집 공지·구성원 수 확인 안 됨)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 뇌 면역·미세아교세포. 2025년 신임 조교수로 신생 랩에서 함께 성장 가능. 박성호 BRL 연구단과 협업.",
+        "warn": "<b>주의·미확인</b> — 미국 네트워크 없음(이스라엘). 개원 초기로 실적 축적 단계. 학부생 지도 여건 미확인."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_kimjy": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "6",
+        "name": "김재익",
+        "pos": "교수 · 신경회로 및 퇴행성뇌질환 연구실",
+        "org": "110동 601-5호 · jikim220@unist.ac.kr · 2017~",
+        "rank": "뇌신경 1순위",
+        "rankSub": false,
+        "tags": [
+         {
+          "text": "뇌신경·퇴행성질환",
+          "rec": false
+         },
+         {
+          "text": "파킨슨·알츠하이머",
+          "rec": false
+         },
+         {
+          "text": "도파민·세로토닌 회로",
+          "rec": false
+         },
+         {
+          "text": "노화",
+          "rec": false
+         }
+        ],
+        "desc": "도파민·세로토닌 등 조절성 신경세포 시스템의 시냅스-신경회로-동물행동 수준 기능과 분자 기전을 규명. 기저핵 미세회로, 파킨슨·알츠하이머, 조기 진단·치료 기술.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "패치클램프, 이광자 현미경, 광유전학, 초고해상도 이미징, 동물행동분석"
+         ],
+         [
+          "최근 3년 대표",
+          "Nature 2026(흥분성 뉴런 ERBB4–알츠하이머, 공저, 2026-08) · Cell Reports 2023(GABA성 도파민 시냅스) · J Neuroinflammation 2024(CA140 알츠하이머) · Exp Mol Med 2023 · eLife 2024"
+         ],
+         [
+          "연구비",
+          "대사성노화전이 연구센터·InnoCORE 참여 · POSCO TJ Park Young Professor Fellowship(2018)"
+         ],
+         [
+          "미국 네트워크",
+          "Stanford Univ Neurosurgery 포닥 2013~2017"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (공개 모집 공지·구성원 수 확인 안 됨)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 2035 뇌·신경(초고령사회) 축. 2026 Nature 공저로 최근 성과 강함. Stanford 네트워크.",
+        "warn": "<b>주의·미확인</b> — 동물 행동·전기생리 중심으로 세포배양·해부·분자생물학과 결이 다름. 암·면역 아님. 직위 표기는 LinkedIn 기준 교수 승진(2026-09)으로 공식 페이지와 차이 가능."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_kimht": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "6 4 2",
+        "name": "김홍태",
+        "pos": "교수 · 암/유전자 손상 반응 실험실(Cancer/DNA damage Lab)",
+        "org": "첨단소재연구관 103동 412호 · khtcat@unist.ac.kr · 2018~",
+        "rank": "기초유전체 1순위 · 혈액암",
+        "rankSub": false,
+        "tags": [
+         {
+          "text": "기초유전체·DNA 복구",
+          "rec": false
+         },
+         {
+          "text": "R-loop·유전체 안정성",
+          "rec": false
+         },
+         {
+          "text": "만성골수성백혈병(CML)",
+          "rec": false
+         },
+         {
+          "text": "InnoCORE",
+          "rec": false
+         }
+        ],
+        "desc": "DNA 손상 반응 경로(ATM·ATR·RAP80-BRCA1·TRAIP·R-loop)와 만성골수성백혈병(CML) 발생·진행, TKI 내성·급성기 전환 기전을 연구.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "CML 환자 검체 유전체·단일세포 분석, CRISPR KO 세포주, R-loop·DNA 복구 분석, 마이크로어레이·WGS/WES"
+         ],
+         [
+          "최근 3년 대표",
+          "Leukemia 2024(REXO5–R-loop, 언론 2024-09) · Leukemia 2024(DDX41/YTHDC1) · NAR 2023(MSH2-MSH3) · NAR 2023(R-loop 충돌 시각화, 이자일 공동) · Mol Cancer 2023(FLT3-TAZ)"
+         ],
+         [
+          "연구비",
+          "InnoCORE 연구단장(2026~2030, 30억, AI 기반 혈액암 제어) · 혈액암 연구센터 센터장(2020~2024, 28.5억)"
+         ],
+         [
+          "미국 네트워크",
+          "Mayo Clinic 포닥 2004~2006 · Yale School of Medicine 포닥 2006~2008"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (랩 사이트에 Members·Alumni 메뉴는 있으나 학부 인턴 모집 공지 확인 안 됨)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — DNA 손상 복구·R-loop·혈액암 → 유전체 안정성·정밀의학. 30억 InnoCORE 연구단장으로 생명과학과 다수 교수(강병헌·강세병·최장현·이자일·김재익·채영찬·박성호·윤혜진·이상준·김정석·황성민)와 연결.",
+        "warn": "<b>주의·미확인</b> — CRISPR 편집 치료·동물 모델 중심 랩은 아님(세포주·환자 검체 중심). OpenAlex 일부 동명이인 혼재."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_namdw": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "5 3",
+        "name": "남덕우",
+        "pos": "교수 · 생물정보학 연구실(Bioinformatics Lab)",
+        "org": "110동 601-7호 · dougnam@unist.ac.kr",
+        "rank": "AI·멀티오믹스 1순위",
+        "rankSub": false,
+        "tags": [
+         {
+          "text": "AI·멀티오믹스",
+          "rec": false
+         },
+         {
+          "text": "단일세포·전사체",
+          "rec": false
+         },
+         {
+          "text": "GWAS·miRNA·머신러닝",
+          "rec": false
+         }
+        ],
+        "desc": "전사체·유전체·단일세포 데이터를 통합 분석해 질병 분자마커·기능 네트워크를 찾고, 계산 모델·알고리즘을 개발. 단일세포 클러스터링·분류, biclustering, GWAS 경로 분석.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "scRNA-seq 통합·차등발현 벤치마크, biclustering, GSA-SNP2, 머신러닝·딥러닝"
+         ],
+         [
+          "최근 3년 대표",
+          "Nat Commun 2023(단일세포 차등발현 통합 벤치마크) · Brief Bioinform 2024(feature selection) · STTT 2025 공저(강병헌) · Metabolism 2025 공저(최장현 miR-93) · BBRC 2026"
+         ],
+         [
+          "연구비",
+          "랩 사이트에 \"대학원생 모집 open\" · 개별 과제 금액 미확인"
+         ],
+         [
+          "미국 네트워크",
+          "없음 (KAIST 응용수학 MS·PhD, KRIBB·NIMS 출신)"
+         ],
+         [
+          "학부생·랩 규모",
+          "대학원생 모집 open 명시 · 학부생 트랙·구성원 수 미확인"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 황성민(공간오믹스)·최장현/박지영(전사체)·강병헌(미토콘드리아) 데이터 분석 파트너. 2035 AI 기반 바이오(AI-native Bio) 축과 실험실 연구(wet-lab)를 연결하는 보완재.",
+        "warn": "<b>주의·미확인</b> — dry lab 전담 → 세포배양·동물실험 강점은 살리기 어려움. 주 랩보다 공동연구·이중 지도 형태가 적합."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_mitchell": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "6",
+        "name": "로버트 미첼",
+        "pos": "교수 · 응용환경미생물 연구실(AEML)",
+        "org": "110동 601-9호 · esgott@unist.ac.kr · 2008~",
+        "rank": "감염·미생물",
+        "rankSub": true,
+        "tags": [
+         {
+          "text": "감염·미생물",
+          "rec": false
+         },
+         {
+          "text": "포식성 세균(BALOs)",
+          "rec": false
+         },
+         {
+          "text": "항생제 내성",
+          "rec": false
+         },
+         {
+          "text": "우주 미생물·마이크로바이옴",
+          "rec": false
+         }
+        ],
+        "desc": "포식성 세균(Bdellovibrio)·박테리오파지·콜리신으로 다제내성 병원균을 제어. 인체 장내 마이크로바이옴과 미세중력(우주) 환경으로 확장. 바이올라세인 등 미생물 생리활성 물질.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "Bdellovibrio 포식, 콜리신 조합, 미세중력(우주) 실험, 마이크로바이옴"
+         ],
+         [
+          "최근 3년 대표",
+          "Food Sci Biotechnol 2023 · Microbiol Spectr 2023(콜리신+bdellovibrio) · Cells 2023(미세중력) · Int J Syst Evol Microbiol 2024(신종 Bdellovibrio svalbardensis) · PRL 2025 공저"
+         ],
+         [
+          "연구비",
+          "개별 과제 금액 미확인"
+         ],
+         [
+          "미국 네트워크",
+          "Harvard Medical School 포닥 2004 · BSc Univ of Illinois Urbana-Champaign 1995"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (랩 사이트 People 메뉴 있음, 모집 공지·구성원 수 미확인)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 항생제 내성·마이크로바이옴·우주생물학(차별화). 2035 감염질환 대비 축.",
+        "warn": "<b>주의·미확인</b> — 내 6대 관심 축(대사·면역항암·모달리티·유전자치료·오가노이드·뇌신경)과 거리. 우선순위 낮음."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_parksh": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "2 1 5 3",
+        "name": "박성호",
+        "pos": "부교수 · 선천면역 기능조절 연구실(S.PARK IDEA LAB)",
+        "org": "110동 401-4호 · parksu@unist.ac.kr · 2019~",
+        "rank": "면역항암 2순위 · 면역노화",
+        "rankSub": true,
+        "tags": [
+         {
+          "text": "면역항암·세포치료",
+          "rec": false
+         },
+         {
+          "text": "대식세포·후생유전학",
+          "rec": false
+         },
+         {
+          "text": "면역노화",
+          "rec": false
+         },
+         {
+          "text": "CAR-M",
+          "rec": false
+         }
+        ],
+        "desc": "염증성 스트레스와 면역노화가 조직 대식세포 기능을 어떻게 바꾸는지, 후생유전적 정체성 재편에 따른 선천면역기억·식세포작용 변화를 연구. 후생유전학적 재프로그래밍·CAR-M/스마트 대식세포 세포치료를 목표.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "조직 대식세포 scATAC-seq·scCUT&amp;Tag-Pro, 마우스 면역노화 모델, AI 빅데이터, 합성회로·CAR-M"
+         ],
+         [
+          "최근 3년 대표",
+          "PNAS 2024(NRF2·Th2 다기능성) · Nat Commun 2025(Th1-skewed naive CD4) · STTT 2025(Piezo1) · Kidney Int 2023(TonEBP 루푸스) · Nano Today 2024/2025·J Nanobiotech 2026(강세병 공동) · Immunity 2019, Nat Immunol 2017/2011"
+         ],
+         [
+          "연구비",
+          "2026 한국연구재단(NRF) BRL 센터장(15억, 조직상주 대식세포 항상성, 연구단 이상준·김정석) · InnoCORE·혈액암 연구센터 참여"
+         ],
+         [
+          "미국 네트워크",
+          "Weill Cornell Medical School PhD 2007~2012·포닥 2012~2015 · Hospital for Special Surgery(NY) 2015~2019 · Rockefeller Univ 2005~2007"
+         ],
+         [
+          "학부생·랩 규모",
+          "랩 홈페이지에 '인턴 및 대학원 지원' 메뉴 확인 · 실제 학부생 합류 사례·랩 규모는 미확인"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 면역항암(대식세포·세포치료)+면역노화(항노화) 두 축. BRL 연구단(이상준·김정석)과 협업 구조. Weill Cornell 네트워크로 미국 박사 추천서·포닥에 유리.",
+        "warn": "<b>주의·미확인</b> — T세포·CAR-T 랩은 아님(대식세포·선천면역). 유세포·오믹스·후생유전체 분석 비중 큼. 학부생 지도 방식·모집 일정 미확인."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_parkjy": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "1 2",
+        "name": "박지영",
+        "pos": "교수 · 분자대사학연구실(Molecular Metabolism Laboratory)",
+        "org": "110동 501-7호 · jpark@unist.ac.kr · 2014~",
+        "rank": "대사·비만·항노화 1순위",
+        "rankSub": false,
+        "tags": [
+         {
+          "text": "미국 박사 추천서 영향력 4위",
+          "rec": true
+         },
+         {
+          "text": "대사·비만·항노화",
+          "rec": false
+         },
+         {
+          "text": "지방조직 리모델링·엔도트로핀",
+          "rec": false
+         },
+         {
+          "text": "비만 연관 암",
+          "rec": false
+         }
+        ],
+        "desc": "비만이 대사질환과 종양의 핵심 원인이라는 관점에서 지방조직 리모델링·지방세포 분비체(엔도트로핀·ECM·EV)를 연구. 비만의 근원 병인(지방조직 섬유화·만성 염증)을 타깃하는 치료제를 지향.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "마우스 비만·대사질환 모델, 지방조직 ECM·섬유화, 종양-지방세포 상호신호, 천연물·저해제, 지방세포 분비체"
+         ],
+         [
+          "최근 3년 대표",
+          "Cancer Research 2026(엔도트로핀-CD44 간암, 언론) · EMM 2026(니제리신으로 엔도트로핀 생성 차단, 언론) · Cancer Research 2024(FAM3C 암연관 지방세포 유방암) · Metabolism 2023(엔도트로핀 COPII-자가포식) · Nat Commun 2023(NRG1 고혈당 유방암)"
+         ],
+         [
+          "연구비",
+          "대사성노화전이 연구센터 연구단장(2023~2027, 95억, 백색지방 Senofibrosis) · 2023 UNIST 우수교원상"
+         ],
+         [
+          "미국 네트워크",
+          "UT Southwestern Medical Center 포닥 2007~2011(Philipp Scherer 랩, 엔도트로핀 원천) · Instructor 2011~2013"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (공개 학부 인턴 모집 공지·구성원 수 확인 안 됨)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 2035 차세대 비만·대사·심혈관 시장(1,500억~1,900억 달러)에 직결. 비만·대사 유지를 택한다면 최장현 랩과 비교할 대안 1순위. 대사성노화전이 센터 참여교수(최장현·고명곤·박태주·윤혜진·김재익)와 연결.",
+        "warn": "<b>주의·미확인</b> — 95억 대형 센터 → 랩 규모가 크고 1:1 지도 시간이 제한될 수 있음(미확인). 학부생 합류 가능성·랩 분위기 미확인 → jpark@unist.ac.kr에 1쪽 문의. OpenAlex 지표에 동명이인 일부 혼재."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_parktj": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "5 1",
+        "name": "박태주",
+        "pos": "교수 · 발생학연구실(Developmental Morphogenesis Lab)",
+        "org": "110동 701-4호 · parktj@unist.ac.kr · 2011~",
+        "rank": "재생·발생 2순위",
+        "rankSub": true,
+        "tags": [
+         {
+          "text": "오가노이드·재생",
+          "rec": false
+         },
+         {
+          "text": "Xenopus·마우스 발생",
+          "rec": false
+         },
+         {
+          "text": "연골 발생·노화",
+          "rec": false
+         },
+         {
+          "text": "섬모·점액섬모 상피",
+          "rec": false
+         }
+        ],
+        "desc": "Xenopus laevis와 마우스 모델로 발생과정의 형태형성을 연구. 연골 형성·파괴, 점액섬모 상피의 발생·병리, 섬모 형성.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "Xenopus·마우스 발생 모델, 이미징, 분자·세포생물학"
+         ],
+         [
+          "최근 3년 대표",
+          "Science Advances 2023(Xenopus 점액섬모 상피 단일세포 시간분해) · Nat Commun 2025(운동섬모 원위 팁 복합체) · Adv Sci 2025(ZMIZ1–GATA4 차단 노화 연골 회춘) · Mol Cells 2024 · Biomed Pharmacother 2024(메벤다졸 섬모)"
+         ],
+         [
+          "연구비",
+          "대사성노화전이 연구센터 참여 (랩 귀속액 미확인)"
+         ],
+         [
+          "미국 네트워크",
+          "UT Austin PhD 2003~2008·포닥 2008~2009 · UC Berkeley Miller 포닥 2009~2011(Richard Harland)"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (공개 모집 공지·구성원 수 확인 안 됨)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 재생·발생·노화 연골 축. 마우스·Xenopus 모델, 이미징. 2035 재생의료·퇴행성질환과 맞닿음.",
+        "warn": "<b>주의·미확인</b> — 오가노이드·바이오파운드리·AI 랩 아님. 암·질환 치료 중심 아님. 학부생 지도·랩 규모 미확인."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_yoonhj": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "1 5",
+        "name": "윤혜진",
+        "pos": "조교수 · 세포 에너지 대사 실험실(Cellular Energy Metabolism Lab)",
+        "org": "110동 401-11호 · haejinyoon@unist.ac.kr · 2022~",
+        "rank": "대사 2순위 · 대사체",
+        "rankSub": true,
+        "tags": [
+         {
+          "text": "대사·비만·항노화",
+          "rec": false
+         },
+         {
+          "text": "PHD3·지질 대사·골격근",
+          "rec": false
+         },
+         {
+          "text": "대사체·지질체(LC-MS)",
+          "rec": false
+         },
+         {
+          "text": "암 대사",
+          "rec": false
+         }
+        ],
+        "desc": "미토콘드리아 대사와 PHD3 같은 스트레스 감지 효소가 영양소 이용·bioenergetics·신호전달에 미치는 영향을 연구. LC-MS 대사체·지질체로 암 바이오마커·표적과 대사질환(골격근·간) 기전을 탐색.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "LC-MS 대사체·지질체, 세포·마우스 대사 모델(HFD 등), PHD3 결손 마우스, 암 대사·골격근 지질"
+         ],
+         [
+          "최근 3년 대표",
+          "Cell Metab 2020(PHD3 결손 → 지방산 산화·운동능력 증가, 박사후 연구) · Mol Cell 2021 공동1저(지질독성 리뷰) · Cell Metab 2023(FALCON 자유지방산) · Mol Cells 2024 · Metabolism 2025 공저(최장현 miR-93) · Sci Rep 2025(미토콘드리아 분할 딥러닝) · Adv Sci 2025 공저(신장 오가노이드 산소)"
+         ],
+         [
+          "연구비",
+          "대사성노화전이 연구센터·InnoCORE 참여 (랩 귀속액 미확인)"
+         ],
+         [
+          "미국 네트워크",
+          "Harvard Medical School 포닥 2015~2022(Marcia Haigis 랩)"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (공개 모집 공지·구성원 수 확인 안 됨)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 대사체·지질체 멀티오믹스를 실험실 연구(wet-lab)에서 직접. 2022년 신임 조교수로 성장 단계. 오가노이드 협업 공저(2025).",
+        "warn": "<b>주의·미확인</b> — 교신 논문 수가 적고 리뷰·공저 비중. 랩 규모·학부생 지도 미확인."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_leesj": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "6 4 2",
+        "name": "이상준",
+        "pos": "부교수 · 바이러스 면역학 연구실(Viral Immunology Lab)",
+        "org": "110동 301-4호 · sangjoon.lee@unist.ac.kr · 2022~",
+        "rank": "CRISPR 스크리닝 1순위 · 감염·면역 1순위",
+        "rankSub": false,
+        "tags": [
+         {
+          "text": "RNA·유전자편집·전달체",
+          "rec": false
+         },
+         {
+          "text": "전장 CRISPR KO 스크리닝",
+          "rec": false
+         },
+         {
+          "text": "PANoptosis·인플라마좀",
+          "rec": false
+         },
+         {
+          "text": "감염·선천면역",
+          "rec": false
+         }
+        ],
+        "desc": "바이러스 감염을 숙주 선천면역이 감지하고 염증성 세포사멸(PANoptosis)로 숙주 운명을 결정하는 기전을 연구. 전장 CRISPR KO 스크리닝과 선천면역 센서 KO/Tg 마우스 라이브러리를 활용.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "전장(genome-wide) CRISPR KO 스크리닝, 선천면역 센서 KO/Tg 마우스, PANoptosis·인플라마좀(NLRP3·AIM2·ZBP1)"
+         ],
+         [
+          "최근 3년 대표",
+          "Nature 2021(AIM2–Pyrin–ZBP1 PANoptosis) · Sci Immunol 2022(ZBP1 PANoptosis) · Cell Mol Immunol 2023(PANoptosis 통합, 피인용 210) · Trends Immunol 2024 · Sci Adv 2026(알코올–ZBP1 간손상, SNU 공동) · Cell Mol Immunol 2025/2026(원숭이두창·HSV-1 AIM2) · 2026 차세대과학기술한림원 회원 · 2025 KDDF·질병청 과제"
+         ],
+         [
+          "연구비",
+          "2026 BRL(박성호 센터) 연구단원 · InnoCORE 참여"
+         ],
+         [
+          "미국 네트워크",
+          "St. Jude Children's Research Hospital 포닥 2020~2022 · Univ of Tsukuba 포닥 2018~2020"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (공개 모집 공지·구성원 수 확인 안 됨)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 생명과학과에서 CRISPR를 가장 본격적으로 쓰는 랩(유전자 발견 도구). 유전자 발견→마우스 검증→치료 타깃. 2026 차세대 리더·St. Jude 네트워크.",
+        "warn": "<b>주의·미확인</b> — CRISPR 유전자편집 '치료제' 자체는 아님. 감염·염증·세포사멸 중심. T세포 치료는 아님. 랩 규모·학부생 지도 미확인."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_leeji": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "6 4",
+        "name": "이자일",
+        "pos": "교수 · 생화학 및 분자생물물리 연구실",
+        "org": "110동 601-6호 · biojayil@unist.ac.kr · 2016~",
+        "rank": "기초유전체 2순위 · 단분자 이미징",
+        "rankSub": true,
+        "tags": [
+         {
+          "text": "기초유전체·DNA 복구",
+          "rec": false
+         },
+         {
+          "text": "DNA curtain 단분자 이미징",
+          "rec": false
+         },
+         {
+          "text": "크로마틴 역학",
+          "rec": false
+         }
+        ],
+        "desc": "DNA 커튼(DNA curtain) 단분자 이미징과 생화학으로 DNA 복제·전사·재조합·손상복구와 크로마틴 역학의 분자 기전을 규명.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "DNA curtain 단분자 이미징, 생화학·단일분자 분석, 크로마틴 재구성"
+         ],
+         [
+          "최근 3년 대표",
+          "NAR 2023(MSH2-MSH3 말단 절제) · NAR 2023(복제–R-loop 충돌 직접 시각화) · Leukemia 2024(김홍태 공동) · NAR 2025(XPC-RAD23B) · Mol Cells 2025(DNA curtain 리뷰)"
+         ],
+         [
+          "연구비",
+          "2026 NRF BRL 센터장(15억, 크로마틴 위상구조 기반 유전자 발현 동역학) · InnoCORE · 삼성미래기술육성·POSCO TJ Park 펠로우십"
+         ],
+         [
+          "미국 네트워크",
+          "Columbia University Associate Research Scientist 2008~2016(Eric C. Greene 랩)"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (공개 모집 공지·구성원 수 확인 안 됨)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — DNA 복구·크로마틴을 깊이 이해(CRISPR 편집 정확도·안전성의 기초). Columbia 8년 네트워크, 2026 BRL 센터장.",
+        "warn": "<b>주의·미확인</b> — 단분자·생화학 in vitro 중심으로 동물·세포배양 비중 낮음. 편집 도구 개발 랩 아님."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_choi": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "1 4 3",
+        "name": "최장현",
+        "pos": "교수 · 당뇨 및 대사질환 연구실(LDM)",
+        "org": "110동 501-8호(실험실 508호) · janghchoi@unist.ac.kr · 2012~",
+        "rank": "대사 1순위(MASH) · 현재 인턴",
+        "rankSub": false,
+        "tags": [
+         {
+          "text": "미국 박사 추천서 영향력 1위",
+          "rec": true
+         },
+         {
+          "text": "대사·비만·항노화",
+          "rec": false
+         },
+         {
+          "text": "MASLD/MASH",
+          "rec": false
+         },
+         {
+          "text": "PPARγ·Thrap3·miR-93",
+          "rec": false
+         },
+         {
+          "text": "약물 재창출",
+          "rec": false
+         }
+        ],
+        "desc": "지방조직·간 대사 조절 기전(PPARγ 인산화·Thrap3·PPM1A·miR-20b/93), 지방세포 열생성, MASLD/MASH, 대장암·CML 부축 연구, 저분자·ASO·miRNA·AAV 표적 치료.",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "마우스 식이(HFD·CDAHFD 등)·유전자조작 모델, AAV/렌티바이러스, CRISPR KO 마우스, 조직병리(H&amp;E·Oil Red O·Sirius Red), GTT/ITT·열량계"
+         ],
+         [
+          "최근 3년 대표",
+          "Metabolism 2025(간 miR-93–SIRT1, CRISPR miR-93 KO 마우스, 언론) · EMM 2023(Thrap3 NAFLD) · EMM 2026(N-TSP1·DUSP4) · Nat Commun 2026(IP6·PARP 저항성) · NAR 2026(NSMF 대장암)"
+         ],
+         [
+          "창업·연구비",
+          "Metadium Therapeutics 창업·대표(2025-01-07) · 대사성노화전이·InnoCORE·혈액암센터 참여 · 국가신약개발사업단(KDDF) 협업"
+         ],
+         [
+          "미국 네트워크",
+          "Dana-Farber Cancer Institute/Harvard Medical School 포닥 2007~2012(Bruce M. Spiegelman 랩, Nature 2010/2011)"
+         ],
+         [
+          "학부생·랩 규모",
+          "약 8명 소규모 · UIRP(학부생 융합연구 프로젝트)·U-Surf·U-Wurf(하계·동계 연구인턴) 학부 인턴 다수(2018~2026) · 2026 겨울 인턴 진행 중"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 마우스 해부·조직병리·대사표현형·신약 스크리닝 기본기를 학부생이 직접 쌓기 좋은 소규모 랩. 대사가 맞으면 잔류(B안), 아니면 황성민(A안)으로 분기.",
+        "warn": "<b>주의·미확인</b> — 랩 중심축은 비만·당뇨·MASLD(암·CRISPR 치료·오가노이드 아님). 2024년 논문 0편 편차, 2026년 논문 다수는 협업 포함. 졸업생 미국 PhD 공개 실적 없음. 랩 분위기 미확인."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_chaeyc": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "2 1 3 5",
+        "name": "채영찬",
+        "pos": "부교수 · 암 중개 연구실(Cancer Translational Research Lab)",
+        "org": "110동 401-5호 · ychae@unist.ac.kr · 2017~",
+        "rank": "면역항암 3순위 · 종양미세환경",
+        "rankSub": true,
+        "tags": [
+         {
+          "text": "면역항암·세포치료",
+          "rec": false
+         },
+         {
+          "text": "암 대사·스트레스",
+          "rec": false
+         },
+         {
+          "text": "종양미세환경(CAF·지방세포·면역)",
+          "rec": false
+         },
+         {
+          "text": "엑소좀",
+          "rec": false
+         }
+        ],
+        "desc": "암의 발생→성장·진화→전이→치료저항성 전 주기를 연구. 세포노화·염증·종양미세환경의 상호작용, 암세포 대사 재프로그래밍, 미토콘드리아, 엑소좀 생합성(GPR143–ESCRT).",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "암 대사 재프로그래밍·미토콘드리아 역학, 엑소좀 생합성, CAF–지방세포–면역세포 대사 크로스토크, 단백질체·대사체, 마우스 전이 모델"
+         ],
+         [
+          "최근 3년 대표",
+          "Developmental Cell 2023(GPR143 엑소좀 선택·암 전이, 언론) · EMM 2024(엑소좀 cargo 선택 리뷰, 피인용 528) · EMM 2023(세포사멸 리뷰, 피인용 466) · EMM 2026(CAF–지방세포–면역세포 대사 크로스토크)"
+         ],
+         [
+          "연구비",
+          "세포간 신호교신 연구센터·InnoCORE·2026 BRL(강병헌 연구단)·혈액암 연구센터 참여"
+         ],
+         [
+          "미국 네트워크",
+          "The Wistar Institute(Philadelphia) Associate Staff Scientist 2010~2016(Dario Altieri 랩)"
+         ],
+         [
+          "학부생·랩 규모",
+          "미확인 (공개 모집 공지·구성원 수 확인 안 됨)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 면역항암+대사+엑소좀(액체생검 진단) 융합. 마우스 전이 모델·암세포 배양. 2026년 종양미세환경 면역억제 리뷰로 최신 축 정리.",
+        "warn": "<b>주의·미확인</b> — T세포·CAR-T 치료 랩 아님. 학부생 지도·랩 규모 미확인."
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "p_hwang": {
+   "blocks": [
+    {
+     "blocks": [
+      {
+       "t": "fac",
+       "data": {
+        "cats": "2 5 4",
+        "name": "황성민",
+        "pos": "조교수 · HWANG LAB(T세포 면역학 및 면역치료 연구실)",
+        "org": "110동 502호 · sungmin.hwang@unist.ac.kr · 2025-09 개원",
+        "rank": "면역항암 1순위 · 2027-1 후보",
+        "rankSub": false,
+        "tags": [
+         {
+          "text": "미국 박사 추천서 영향력 2위",
+          "rec": true
+         },
+         {
+          "text": "면역항암·세포치료",
+          "rec": false
+         },
+         {
+          "text": "T세포 탈진·면역대사",
+          "rec": false
+         },
+         {
+          "text": "CAR-T/TCR-T",
+          "rec": false
+         },
+         {
+          "text": "종양미세환경",
+          "rec": false
+         }
+        ],
+        "desc": "종양미세환경에서 T세포가 기능을 잃고 탈진하는 원리(세포골격·면역대사·소포체 스트레스)와 고형암 T세포 면역치료(CAR-T/TCR-T).",
+        "stats": [
+         [
+          "핵심 기술·모델",
+          "마우스 난소암(ID8·PPNM)·T세포 FACS·scRNA-seq·Phenocycler Fusion 공간이미징·CAR-T 과발현·Cre-lox KO 마우스"
+         ],
+         [
+          "최근 3년 대표",
+          "Nature 2024(TAGLN2–FABP5, 제1저자) · Nat Rev Cancer 2025(공동1저자·표지) · Cell Metab accepted·Nat Metab 2026 공저 · 2026 대한면역학회 신진과학자상(UNIST 최초)"
+         ],
+         [
+          "연구비",
+          "2026 우수신진 7.5억(5년)+한국기초과학지원연구원(KBSI) 인프라 5억(Phenocycler Fusion) · BRL 공동연구단·InnoCORE(과기정통부 박사후연구원 연구사업) 참여"
+         ],
+         [
+          "미국 네트워크",
+          "Weill Cornell Medicine 포닥 2020~2025(Cubillos-Ruiz 랩, Meyer Cancer Center)"
+         ],
+         [
+          "학부생·랩 규모",
+          "2026 리뷰 3편 공동1저자 6명 모두 학부 인턴 출신 · 2027-01-02 인턴 4명 합류 · 약 14~15명(2027-01)"
+         ]
+        ],
+        "fit": "<b>나와의 연결</b> — 랩 중심축이 '암 연구', 미국 네트워크 최강(최근 2년 협업 지속), 학부생 논문 기회 확인. 최장현 랩(508호)과 같은 층 502호. 2027년 1~2월 이메일 컨택(CV+1쪽 연구관심사).",
+        "warn": "<b>주의·미확인</b> — 신생 랩(대학원 졸업생·미국 PhD 진학 실적·랩 독자 원저 0), 14~15명 급팽창·인턴 경쟁, 해부·조직병리 비중은 낮을 가능성, CRISPR 직접 실험·오가노이드 없음. 랩 분위기·지도 스타일은 공개 후기 없음."
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

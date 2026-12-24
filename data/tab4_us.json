@@ -1,0 +1,765 @@
+{
+ "id": "usphd",
+ "panelId": "panelUs",
+ "ariaLabel": "미국석박과정",
+ "subbar": {
+  "aria": "미국석박과정 지원군",
+  "items": [
+   {
+    "id": "top",
+    "label": "상위지원"
+   },
+   {
+    "id": "mid",
+    "label": "적절지원"
+   },
+   {
+    "id": "safe",
+    "label": "보험지원"
+   },
+   {
+    "id": "strategy",
+    "label": "전략·추가·함정"
+   }
+  ]
+ },
+ "views": {
+  "top": {
+   "blocks": [
+    {
+     "t": "sub3",
+     "group": "us_top",
+     "chips": [
+      {
+       "id": "cornell",
+       "label": "Cornell"
+      },
+      {
+       "id": "utsw",
+       "label": "UTSW"
+      }
+     ],
+     "views": {
+      "cornell": {
+       "school": "cornell"
+      },
+      "utsw": {
+       "school": "utsw"
+      }
+     },
+     "chipCls": "k2"
+    }
+   ]
+  },
+  "mid": {
+   "blocks": [
+    {
+     "t": "sub3",
+     "group": "us_mid",
+     "chips": [
+      {
+       "id": "ucsd",
+       "label": "UCSD"
+      },
+      {
+       "id": "baylor",
+       "label": "Baylor"
+      },
+      {
+       "id": "washu",
+       "label": "WashU"
+      }
+     ],
+     "views": {
+      "ucsd": {
+       "school": "ucsd"
+      },
+      "baylor": {
+       "school": "baylor"
+      },
+      "washu": {
+       "school": "washu"
+      }
+     },
+     "chipCls": "k3"
+    }
+   ]
+  },
+  "safe": {
+   "blocks": [
+    {
+     "t": "sub3",
+     "group": "us_safe",
+     "chips": [
+      {
+       "id": "gatech",
+       "label": "Georgia Tech"
+      },
+      {
+       "id": "mdanderson",
+       "label": "MD Anderson"
+      },
+      {
+       "id": "emory",
+       "label": "Emory"
+      }
+     ],
+     "views": {
+      "gatech": {
+       "school": "gatech"
+      },
+      "mdanderson": {
+       "school": "mdanderson"
+      },
+      "emory": {
+       "school": "emory"
+      }
+     },
+     "chipCls": "k3"
+    }
+   ]
+  },
+  "strategy": {
+   "blocks": [
+    {
+     "t": "sub3",
+     "group": "us_strategy",
+     "chips": [
+      {
+       "id": "plan",
+       "label": "8곳 전략"
+      },
+      {
+       "id": "abbr",
+       "label": "약어·정식명"
+      },
+      {
+       "id": "extra",
+       "label": "도전·신규·Top20"
+      },
+      {
+       "id": "traps",
+       "label": "피해야 할 함정"
+      }
+     ],
+     "views": {
+      "plan": {
+       "blocks": [
+        {
+         "head": {
+          "title": "지원 전략 — 8곳 포트폴리오"
+         },
+         "blocks": [
+          {
+           "t": "p",
+           "cls": "card-sub",
+           "html": "도전·상향 2곳 · 적정 3곳 · 실속 2곳 · 보험 1곳으로 8곳을 고르는 포트폴리오예요."
+          },
+          {
+           "t": "p",
+           "cls": "card-sub",
+           "html": "2026-12-24 각 대학 공식 홈페이지 기준 · 생활비(스티펜드) 지원 금액·합격 통계는 주로 2026-27 사이클 공식 발표값이고 2027-28 금액은 대부분 아직 미발표예요. 아래 학교별 '학교 지원'은 모두 <b>'학비 전액 면제 + 생활비 연 $XX,XXX 전액 지원 (단, 추가 개인 생활비는 학생 부담)'</b> 형식이에요 — 학교가 나에게 주는 돈이고(내가 내는 비용이 아님), 지원금을 넘는 추가 생활비만 학생 본인 부담이에요. 별표를 눌러 관심 대학을 표시해 두세요. (지금 <b id=\"statStar\">0</b>곳 별표)"
+          }
+         ]
+        }
+       ]
+      },
+      "abbr": {
+       "blocks": [
+        {
+         "id": "schoolAbbr",
+         "head": {
+          "title": "약어 · 정식 학교명 풀이"
+         },
+         "blocks": [
+          {
+           "t": "p",
+           "cls": "card-sub",
+           "html": "본문과 카드에 나오는 미국 대학 약어를 정식명으로 풀어 둔 거예요. 아래 추천 8곳 카드에도 각 학교의 정식명과 짧은 학교 소개를 붙여 두었어요."
+          },
+          {
+           "t": "list",
+           "cls": "abbr-list",
+           "items": [
+            "<b>UTSW</b> — 텍사스 대학교 사우스웨스턴 메디컬 센터 <span class=\"en\">(UT Southwestern Medical Center)</span>",
+            "<b>UCSD</b> — 캘리포니아 대학교 샌디에이고 <span class=\"en\">(UC San Diego)</span>",
+            "<b>WashU</b> — 워싱턴 대학교 세인트루이스 <span class=\"en\">(Washington University in St. Louis)</span>",
+            "<b>Baylor</b> — 베일러 의과대학 <span class=\"en\">(Baylor College of Medicine)</span>",
+            "<b>MD Anderson</b> — MD 앤더슨 암센터 / UTHealth 휴스턴 <span class=\"en\">(MD Anderson Cancer Center UTHealth Houston)</span>",
+            "<b>Georgia Tech</b> — 조지아 공과대학교 <span class=\"en\">(Georgia Institute of Technology)</span>",
+            "<b>Emory</b> — 에모리 대학교 <span class=\"en\">(Emory University)</span>",
+            "<b>Cornell</b> — 코넬 대학교 <span class=\"en\">(Cornell University)</span>",
+            "<b>DFCI</b> — 하버드 다나파버암연구소 <span class=\"en\">(Dana-Farber Cancer Institute)</span>",
+            "<b>Weill Cornell</b> — 코넬 대학교 의과대학(뉴욕) <span class=\"en\">(Weill Cornell Medicine)</span>",
+            "<b>MSKCC</b> — 메모리얼 슬론 케터링 암센터 <span class=\"en\">(Memorial Sloan Kettering Cancer Center)</span>"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "extra": {
+       "blocks": [
+        {
+         "head": {
+          "title": "도전 지원 — Top 5 (추가 시 1곳 이하)"
+         },
+         "blocks": [
+          {
+           "t": "p",
+           "cls": "card-sub",
+           "html": "전체 합격률 1.8~10.5%, 국제학생 비중 4~20%. 미국 국립보건원(NIH) 훈련 지원금(NRSA T32)은 미국 시민·영주권자만 받을 수 있어 국제학생에게 문이 더 좁아요. 포트폴리오에 상향 2곳(Cornell·UTSW)이 있으니 여기서는 1곳 이하로만 추가하세요."
+          },
+          {
+           "t": "minilist",
+           "kind": "top5"
+          }
+         ]
+        },
+        {
+         "head": {
+          "title": "참고 후보 — 신규 검토 5곳"
+         },
+         "blocks": [
+          {
+           "t": "p",
+           "cls": "card-sub",
+           "html": "국제학생 비중·정원 조건이 학교마다 달라요. 관심 있으면 별표해 두세요."
+          },
+          {
+           "t": "minilist",
+           "kind": "newcand"
+          }
+         ]
+        },
+        {
+         "head": {
+          "title": "참고 후보 — 한국 인지도 Top 20"
+         },
+         "blocks": [
+          {
+           "t": "p",
+           "cls": "card-sub",
+           "html": "학비 전액 면제 + 생활비 전액 지원 (단, 추가 개인 생활비는 학생 부담)이지만 국제학생 문이 좁거나 조건이 다른 곳이에요. 관심 있으면 별표해 두세요."
+          },
+          {
+           "t": "minilist",
+           "kind": "extra"
+          }
+         ]
+        }
+       ]
+      },
+      "traps": {
+       "blocks": [
+        {
+         "head": {
+          "title": "피해야 할 함정 · 국제 지원 불리"
+         },
+         "blocks": [
+          {
+           "t": "p",
+           "cls": "card-sub",
+           "html": "공식 자료에서 국제학생 문이 좁거나 조건이 불리하다고 확인된 곳이에요."
+          },
+          {
+           "t": "traplist"
+          }
+         ]
+        }
+       ]
+      }
+     },
+     "chipCls": "k4"
+    },
+    {
+     "t": "prompt",
+     "href": "prompt:코넬 Weill Cornell WCGS와 Ithaca BMCB·GGD 최신 정보 다시 확인해 줘",
+     "label": "코넬 Weill Cornell WCGS와 Ithaca BMCB·GGD 최신 정보 다시 확인해 줘"
+    }
+   ]
+  }
+ },
+ "schools": {
+  "cornell": {
+   "id": "cornell",
+   "name": "Cornell",
+   "tier": "상향",
+   "fullKo": "코넬 대학교",
+   "fullEn": "Cornell University",
+   "intro": "미국 뉴욕주 이타카의 아이비리그 명문 — 의생명 PhD는 뉴욕 맨하탄의 의대 대학원(Weill Cornell Medicine WCGS)과 이타카 캠퍼스(BMCB·GGD)로 나뉘어요.",
+   "sub": "Weill Cornell WCGS(의대 대학원·뉴욕) · Ithaca BMCB·GGD",
+   "stats": [
+    [
+     "합격률",
+     "Weill WCGS ≈6~7%(1,000+→등록 60~70) · Ithaca BMCB·GGD 비공개(코넬 대학원 전체 11.2%)"
+    ],
+    [
+     "국제학생",
+     "Weill WCGS 2021 클래스 29% · Tri-I 20~40%(법원 제출문) · Ithaca 비공개(국적 무관 학비·생활비 전액 지원 명시)"
+    ],
+    [
+     "학교 지원",
+     "학비 전액 면제 + 생활비 연 $48,912(Ithaca, 2026-27 최저) / $55,620(Weill Cornell) 전액 지원 (단, 추가 개인 생활비는 학생 부담) + 건강보험 (조교 의무 없음)"
+    ],
+    [
+     "GRE",
+     "BMCB·GGD 불요 · Weill Cornell 선택(제출 시 반영)"
+    ],
+    [
+     "영어 요건",
+     "Ithaca TOEFL iBT·IELTS 7.0만(듀오링고 불인정) · Weill Cornell TOEFL/IELTS/Duolingo · TOEFL S22/R20/L15/W20"
+    ],
+    [
+     "마감",
+     "12월 1일 (BMCB·GGD·Weill WCGS 공통)"
+    ]
+   ],
+   "feat": [
+    "① Weill Cornell Medicine WCGS(의대 대학원·뉴욕, 의생명 PhD) — BCMB Allied(150+ 연구실), Immunology & Microbial Pathogenesis, Pharmacology, Neuroscience, Physiology Biophysics & Systems Biology, Population Health Sciences + Tri-I(CBM·Chemical Biology). 1,000+ 지원 → 등록 60~70명(2026 입학 70명: NYC 41 + PHS 3 + Houston Methodist 5 + Tri-I Chem Bio 10 + Tri-I CBM 11), 1학년 로테이션, 미혼 신입은 1학년 교내 기숙사 보장(Olin Hall)",
+    "Weill Cornell은 국적과 무관하게 학비 전액 면제 + 생활비 연 $55,620 전액 지원 (단, 추가 개인 생활비는 학생 부담) + 수수료·건강보험 전액. 1~2년차는 대학원이 지원하고 랩 선택 후에는 지도교수(PI)가 지원(외부 연구비·조교 의무 없음)",
+    "UNIST 황성민 교수(2027-1 이동 후보)가 2020~2025 Weill Cornell Medicine 포닥(Cubillos-Ruiz 랩, Meyer Cancer Center) · 박성호 교수도 Weill Cornell PhD·포닥 — WCGS·NYC 네트워크가 추천서·협업 연결고리",
+    "② Cornell Ithaca 순수 생명과학 — BMCB(Biochemistry PhD 또는 Molecular & Cell Biology PhD)와 GGD(Genetics PhD): 100개 연구실·18개 학과/연구소 공유, 1학년 3회 로테이션·2학년 1학기 조교(TA), 1학년 후 BMCB↔GGD 이동 가능. 학비·건강보험 포함 전액 지원(국제학생 포함)"
+   ],
+   "warn": [
+    "Weill WCGS 오퍼 기준 합격률은 미공개(지원→등록 기준 ≈6~7%) · Ithaca BMCB·GGD 합격률·국제 비중 비공개(코넬 대학원 전체 2024-25 11.2%, 14,941→1,667→788)",
+    "국외 학위자는 Weill Cornell 지원 시 외국 학점 평가(NACES/WES Course-by-Course) 필수(지원 전 제출) · Cornell Graduate School도 외국 학위 증빙 별도 확인",
+    "TOEFL/IELTS 면제는 미국 학사 등 조건 충족 시에만 — UNIST 학부는 면제 불가 · Ithaca 듀오링고 불인정 · IELTS 7.0 · TOEFL Speaking 22/Reading 20/Listening 15/Writing 20",
+    "Weill Cornell은 같은 사이클에 뉴욕 1개 프로그램만 지원 가능 · 코넬 지원비 $105 · Ithaca 인터뷰 3월·결정 3월 초중순, Weill은 1~2월 인터뷰·2월 말 결정"
+   ]
+  },
+  "utsw": {
+   "id": "utsw",
+   "name": "UTSW",
+   "tier": "상향",
+   "fullKo": "텍사스 대학교 사우스웨스턴 메디컬 센터",
+   "fullEn": "UT Southwestern Medical Center",
+   "intro": "미국 텍사스주 댈러스의 의생명 특화 명문 — 학부 없이 의대·생명과학 대학원만 운영하며, 노벨상 6명(생리의학상 5명·화학상 1명)을 배출했고 미국립보건원(NIH) 연구비 의대 22위예요.",
+   "sub": "GSBS · 기초생물의학 과정(8개 통합 트랙)",
+   "stats": [
+    [
+     "합격률",
+     "미국인 ≈30%(600→180) · 국제 ≈5%(1,500+→약 80)"
+    ],
+    [
+     "국제학생",
+     "국제 1,500+ → 약 80명 합격 · 재학 비중 비공개"
+    ],
+    [
+     "학교 지원",
+     "학비 전액 면제 + 생활비 연 $40,000 전액 지원 (단, 추가 개인 생활비는 학생 부담) + 수수료·건강보험 (전원 동일)"
+    ],
+    [
+     "GRE",
+     "필수 아님"
+    ],
+    [
+     "영어 요건",
+     "TOEFL/IELTS/Duolingo 최소점 없음(경쟁력 ≈ TOEFL 100) — 면제 불가"
+    ],
+    [
+     "마감",
+     "12월 1일 · 지원비 $0"
+    ]
+   ],
+   "feat": [
+    "미국 국립보건원(NIH) 지원금 의대 22위(3억 1,110만 달러) · 노벨상 6명(1985~) · Simmons 미국국립암연구소(NCI) 종합암센터 · 2025 Lasker상(McKnight)",
+    "BBS 통합 트랙(umbrella) 1개로 입학, 8개 세부 프로그램 중 최대 3개 지원 · 1학년 공통 코어 · 추천: Biological Chemistry+Cancer Biology",
+    "댈러스 한인 커뮤니티 큼(캐럴턴 K-town) · MedPark 원룸(1BR) 월 $1,148~$1,188 · 세후 실수령 월 ≈$3,115"
+   ],
+   "warn": [
+    "국제 합격률 ≈5% — 세 곳 중 가장 좁음 · 차가 사실상 필수",
+    "지원 시 외국 학점 평가(NACES/AICE course-by-course) 필수 · 인터뷰는 전원 온라인 · 평균 5.7년",
+    "영어 최소점은 없지만 경쟁력 있는 점수는 TOEFL iBT 100+"
+   ]
+  },
+  "ucsd": {
+   "id": "ucsd",
+   "name": "UCSD BioSci",
+   "tier": "적정",
+   "fullKo": "캘리포니아 대학교 샌디에이고",
+   "fullEn": "UC San Diego",
+   "intro": "미국 캘리포니아주 샌디에이고(라호야)의 연구중심 공립대학교 — 생명과학·바이오공학이 강하고 소크연구소·스크립스연구소 등 인근 연구기관과 협업이 많아요.",
+   "sub": "Biological Sciences PhD",
+   "stats": [
+    [
+     "합격률",
+     "8.8% (Fall 2025: 727→64→24)"
+    ],
+    [
+     "국제학생",
+     "신입 약 30% 국제 (공식 FAQ)"
+    ],
+    [
+     "학교 지원",
+     "학비 전액 면제 + 생활비는 국내 학생과 동일 수준으로 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 국제학생 추가등록금(NRST) $15,102/년은 학위후보 자격시험(ATC) 통과 또는 3년까지 지원 후 면제"
+    ],
+    [
+     "GRE",
+     "권장·불요"
+    ],
+    [
+     "영어 요건",
+     "TOEFL 100+ & Speaking 23 · IELTS 7.0(Speaking 7) · Duolingo 130"
+    ],
+    [
+     "마감",
+     "12월 2일 (Fall 2027 기준 · 매년 같은 시기)"
+    ]
+   ],
+   "feat": [
+    "국제학생에게 국내 학생과 동일 수준 지원 명시 · 국제학생 추가등록금(NRST)은 학위후보 자격시험(ATC) 통과 시 면제, 대학이 3년 또는 ATC까지 부담",
+    "최근 공식 일정(Fall 2027): 9/2 오픈 → 12/2 마감 → Zoom 인터뷰 1/14~25 → 인캠퍼스 리크루팅 3/4 · 매년 가을 입학만(다음 사이클은 Fall 2028) · 합격 후 외국 학점 평가(WES Course-by-Course) 필요",
+    "참고: BMS(의대)는 2025-26 생활비 연 $44,964 전액 지원 (단, 추가 개인 생활비는 학생 부담) — 단 합격률 2.6%"
+   ],
+   "warn": [
+    "Biological Sciences 생활비(스티펜드) 금액은 안내 책자에 없고, 50% 연구원(GSR Step3)·조교(TA Step1) 급여 수준",
+    "지원금은 보장이 아니라 재정 상황에 따라 변동 가능 · 지원비 국제 $155 · 경쟁력 있는 지원자 평균 GPA 3.7",
+    "영어 최소점 미달 시 심사 제외 — Speaking 23까지 확인"
+   ]
+  },
+  "baylor": {
+   "id": "baylor",
+   "name": "Baylor",
+   "tier": "적정",
+   "fullKo": "베일러 의과대학",
+   "fullEn": "Baylor College of Medicine",
+   "intro": "미국 텍사스주 휴스턴 텍사스메디컬센터(TMC)의 의과대학 — 학부 없이 의과대학·대학원만 두고, 분자·인간유전학 미국립보건원(NIH) 연구비 미국 2위·미국립암연구소(NCI) 종합암센터(Dan L Duncan)를 운영해요.",
+   "sub": "Baylor College of Medicine GSBS · CPSB·CCB·DDMT",
+   "stats": [
+    [
+     "합격률",
+     "9.19% (2026-27: 1,947→179→84) · GPA 3.77"
+    ],
+    [
+     "국제학생",
+     "43%"
+    ],
+    [
+     "학교 지원",
+     "학비 $22,000 전액 면제 + 생활비 연 $40,000(2025-26·2026-27) 전액 지원 (단, 추가 개인 생활비는 학생 부담) + 건강보험 $7,104·시설비 $5,000"
+    ],
+    [
+     "GRE",
+     "불요 (Neuroscience·QCB만 선택 제출)"
+    ],
+    [
+     "영어 요건",
+     "TOEFL 신척도 5.0(기존 90+) · IELTS 6.5 · Duolingo 120(2027 사이클~) · 출신교 registrar 직인 영어수업 확인서로 면제 가능"
+    ],
+    [
+     "마감",
+     "12월 1일 조기 검토(강력 권장) · 최종 1월 1일 · 지원비 $0"
+    ]
+   ],
+   "feat": [
+    "텍사스메디컬센터(TMC) 핵심 기관 · 분자·인간유전학 NIH 연구비 미국 2위 · 미국국립암연구소(NCI) 종합암센터(Dan L Duncan) · CAGT GMP 세포치료센터 · CDD 70억+ 라이브러리",
+    "졸업생 95.6% 진로 확정(포닥 47%·제약/바이오텍 13%·학계 11%) · 서울대·연세대 교수 배출 · 텍사스 주 소득세 0%",
+    "최근 공식 일정(2027 입학): 12/1 조기 검토 → 1/1 최종 → 1~2월 프로그램별 인터뷰 → 2~4월 오퍼 → 7/28~30 오리엔테이션·8/2 개강",
+    "대부분 성공 지원자 GPA 3.6 이상(2026-27 신입 평균 3.77) · 지원비 $0 · 최종 마감 1월 1일로 여유"
+   ],
+   "warn": [
+    "기숙사 없음 — 텍사스메디컬센터(TMC) 원룸(1BR) 평균 $1,252(선호 지역 $1,950~$2,100) + 차 유지비 · 국제학생 추가 수수료 있음",
+    "평균 졸업 6.0년 · 교내 한국 국적자 7명(2026 가을)",
+    "영어 면제는 미국 학위·출신교 직인 영어수업 확인서 등 공식 조건만 — 중·고교 해외 학업 불인정 · TOEFL 5.0·IELTS 6.5 확보 권장"
+   ]
+  },
+  "washu": {
+   "id": "washu",
+   "name": "WashU DBBS",
+   "tier": "적정",
+   "fullKo": "워싱턴 대학교 세인트루이스",
+   "fullEn": "Washington University in St. Louis",
+   "intro": "미국 미주리주 세인트루이스의 사립 명문 — 의대 미국립보건원(NIH) 연구비 미국 2위, 노벨상 연고 19명, 650개 이상 연구실을 둔 생명과학·의학 연구 중심 대학이에요.",
+   "sub": "11개 program · 암·단백질·유전학",
+   "stats": [
+    [
+     "합격률",
+     "전체 6.6% (2025 사이클: 2,122→140→106)"
+    ],
+    [
+     "국제학생",
+     "공식 '역사적으로 신입 약 38% 국제' · 국제 정원 따로 없음"
+    ],
+    [
+     "학교 지원",
+     "학비 $69,190 전액 면제 + 생활비 연 $41,000(2026-27) 전액 지원 (단, 추가 개인 생활비는 학생 부담) + 건강수수료 $5,330"
+    ],
+    [
+     "GRE",
+     "필수 아님 · 제출 불가"
+    ],
+    [
+     "영어 요건",
+     "TOEFL 100/신 5.0 · IELTS 7.0 · Duolingo 130 — 면제 불가"
+    ],
+    [
+     "마감",
+     "11월 15일 (Fall 2027 기준 · 매년 같은 시기)"
+    ]
+   ],
+   "feat": [
+    "NIH 연구비 미국 의대 2위(6억 7,520만 달러) · Siteman NCI 종합암센터 · 노벨상 연고 19명 · 650+ labs",
+    "1학년 3개 로테이션(첫 로테이션 6월 시작 가능) · student-driven 커리큘럼 · 추천: BBSB·Cancer Biology·MGG",
+    "세후 월 실수령 ≈ $3,109(추정) · 대중교통 패스(Metro U-Pass) 무료 · 원룸(1BR) 월 $1,100~$1,300 현실"
+   ],
+   "warn": [
+    "마감 11/15 · 지원비 $45(미국 밖 국제학생 면제 불가)",
+    "2025 합격률 6.6%로 급락 · 평균 5.6~6.0년, 7년 제한 · MTE(교육 경험 5 units) 필수",
+    "세인트루이스 한인 커뮤니티 작음(광역 약 5,000명) · 치과보험 자발적"
+   ]
+  },
+  "gatech": {
+   "id": "gatech",
+   "name": "Georgia Tech",
+   "tier": "실속",
+   "fullKo": "조지아 공과대학교",
+   "fullEn": "Georgia Institute of Technology",
+   "intro": "미국 조지아주 애틀랜타의 공립 공과대학 — 계산·바이오공학(QBioS·Bioinformatics·Bioengineering)이 강점이고, 에모리 대학교와 공동으로 바이오공학 PhD(Coulter)를 운영해요.",
+   "sub": "QBioS · Bioinformatics · Bioengineering",
+   "stats": [
+    [
+     "합격률",
+     "QBioS 24.1% · Bioinformatics 10.6% · BioE 11.5%"
+    ],
+    [
+     "국제학생",
+     "QBioS 48.9% · Bioinformatics 57.9% · BioE 41.1%"
+    ],
+    [
+     "학교 지원",
+     "학비 면제(연구조교 GRA·교육조교 GTA) + 생활비 연 $38,400(College of Sciences, 2027-01-01~) 전액 지원 (단, 추가 개인 생활비는 학생 부담) · BioE 월 $3,407(50% GRA) · 학생 수수료 학기 약 $750 학생 부담"
+    ],
+    [
+     "GRE",
+     "QBioS·BioE 불요 · Bioinformatics 전공별"
+    ],
+    [
+     "영어 요건",
+     "SoBS TOEFL 100(신척도 5.0·영역별 최소) · IELTS 7.5"
+    ],
+    [
+     "마감",
+     "12월 1일 (Bioinformatics 전공별 12/1~12/15)"
+    ]
+   ],
+   "feat": [
+    "국내·국제 구분 없이 성적 우수자에게 조교·연구원 자리(교육조교 GTA·연구조교 GRA) — 1년차 대부분 GTA, 이후 70~80% GRA · 학비는 GRA면 전액 면제·GTA면 감면, 학생 수수료 학기 약 $750은 본인 부담",
+    "국제학생 문이 가장 넓은 그룹 · 합격 통계 공개(10명 미만은 개인정보 보호 규정 FERPA로 비공개)",
+    "Bioengineering은 GT–Emory 공동(Coulter) PhD · College of Sciences 생활비 2027-01-01부터 연 $38,400(월 $3,200) 전액 지원 (단, 추가 개인 생활비는 학생 부담) · QBioS는 1학년 봄 2회 로테이션",
+    "Bioinformatics 마감은 소속 전공(홈스쿨)별 — 생명과학부·BME 12/1, 화학·컴퓨팅·산업공학(ISyE)·수학 12/15"
+   ],
+   "warn": [
+    "국제학생 형편 기반 장학금(need-based aid) 없음 — 조교·연구원 급여(assistantship)가 사실상 전부",
+    "QBioS·Bioinformatics는 소규모(지원 54명·138명) · 의대형 기관 대비 연구비 규모가 작음",
+    "생활비(스티펜드) 지원액이 추천 8곳 중 가장 낮은 편 · Bioinformatics는 전공별 마감·GRE 정책 확인"
+   ]
+  },
+  "mdanderson": {
+   "id": "mdanderson",
+   "name": "MD Anderson GSBS",
+   "tier": "실속",
+   "fullKo": "MD 앤더슨 암센터 / UTHealth 휴스턴",
+   "fullEn": "MD Anderson Cancer Center UTHealth Houston",
+   "intro": "미국 텍사스주 휴스턴의 암 특화 의료·연구기관 — 2025-26 U.S. News 암 치료 11년 연속 미국 1위, 미국립암연구소(NCI) 원년 종합암센터이며 UTHealth 휴스턴과 공동으로 생의학대학원(GSBS)을 운영해요.",
+   "sub": "UTHealth Houston GSBS · 암 특화",
+   "stats": [
+    [
+     "합격률",
+     "15.4% (2025 PhD: 879→135→74)"
+    ],
+    [
+     "국제학생",
+     "신입 27% (2024년 59% → 급감, 2025 국제 합격 36명)"
+    ],
+    [
+     "학교 지원",
+     "학비 전액 면제 + 생활비 연 $41,500(Fall 2026~) 전액 지원 (단, 추가 개인 생활비는 학생 부담) + 수수료·건강보험"
+    ],
+    [
+     "GRE",
+     "불요·불권장(심사 미반영)"
+    ],
+    [
+     "영어 요건",
+     "TOEFL 98(신척도 5.0)만 · IELTS·Duolingo 불인정 · WES/ECE 평가에 영어수업 3년 이상이 찍히면 면제"
+    ],
+    [
+     "마감",
+     "국제 11월 1일 · 지원비 $50(웨비나 참석 시 면제)"
+    ]
+   ],
+   "feat": [
+    "MD Anderson Cancer Center — 2025-26 U.S. News 암 치료 11년 연속 1위 · NCI 원년 종합암센터 · 2025 회계연도(FY25) 임상시험 1,579건",
+    "평균 졸업 약 5.3년 · UTHealth 기숙사 원룸(1BR) $831.50~$1,143.50 · 주차 $22/월 · 세후 실수령 월 ≈$3,225",
+    "추천: Cancer Biology + Therapeutics & Pharmacology / Molecular & Translational Biology"
+   ],
+   "warn": [
+    "국제 신입 27%로 급감(2025 국제 합격 36명) · IELTS·Duolingo 불인정 → TOEFL 우선",
+    "마감 11/1로 가장 빠름 · 2025 합격자 GPA 3.75 · 의사·박사 통합과정(MD/PhD, MSTP)은 국제 지원 불가 — 순수 PhD로 지원",
+    "허리케인 시즌 6~11월 · WES/ECE 평가 필수(지원 시 업로드)"
+   ]
+  },
+  "emory": {
+   "id": "emory",
+   "name": "Emory GDBBS",
+   "tier": "보험",
+   "fullKo": "에모리 대학교",
+   "fullEn": "Emory University",
+   "intro": "미국 조지아주 애틀랜타의 사립 명문 — 윈십(Winship) NCI 종합암센터·에모리 백신센터를 두었고, 미국 질병통제예방센터(CDC)와 인접해 면역·백신·암 연구가 강해요.",
+   "sub": "Laney Graduate School · GDBBS (암·면역·약학·백신)",
+   "stats": [
+    [
+     "합격률",
+     "≈12% offered · 등록 약 70명/년"
+    ],
+    [
+     "국제학생",
+     "지원자 35% 국제 → 입학 클래스 약 11% 국제"
+    ],
+    [
+     "학교 지원",
+     "학비 전액 면제 + 생활비 연 $43,260(FY2026-27) 전액 지원 (단, 추가 개인 생활비는 학생 부담) + 건강보험"
+    ],
+    [
+     "GRE",
+     "불요"
+    ],
+    [
+     "영어 요건",
+     "영어강의 대학은 TOEFL 면제 가능(입학처 이메일 확인) · 그 외 TOEFL/IELTS 제출"
+    ],
+    [
+     "마감",
+     "12월 1일"
+    ]
+   ],
+   "feat": [
+    "Winship NCI 종합암센터 — 면역항암(PD-1 발견 Rafi Ahmed) · Emory Vaccine Center · 미국 질병통제예방센터(CDC) 인접",
+    "NRC 약학 9위 · 면역 10위 · 백신 연구",
+    "영어강의 대학 졸업자는 TOEFL 면제 가능 — UNIST 100% 영어강의 확인서(MOI) 제출로 면제 신청이 되는지 입학처에 이메일 확인"
+   ],
+   "warn": [
+    "국제 전용 합격률 비공개 · 지원자 35%가 국제인데 입학 클래스는 약 11% 국제",
+    "생활비(스티펜드) $43,260은 2026-27 회계연도(FY2026-27) 기준 · 2027-28 금액 미발표",
+    "TOEFL 면제는 입학처 이메일 확인 기준 — 지원 전 최신 요건 한 번 더 확인"
+   ]
+  }
+ },
+ "top5": [
+  {
+   "id": "harvard",
+   "name": "Harvard BBS (HILS)",
+   "desc": "합격률 미공개(GSAS 전체 6%) · 국제 쿼터 없음 · 국적 무관 전원 학비 전액 면제 + 생활비 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 12/1(17:00) · GRE 불수용 · TOEFL 신척도 5.0(스피킹 4.5)/IELTS 7.0"
+  },
+  {
+   "id": "mit",
+   "name": "MIT Biology",
+   "desc": "4.6% (2026: 1,479→68→33 · 2025년 3.6%) · 재학 국제 20%(학과 페이지 14%) · 12/1(17:00) · GRE 불수용 · TOEFL 100(신 5.0)"
+  },
+  {
+   "id": "stanford",
+   "name": "Stanford Biosciences",
+   "desc": "1.8% (2025-26: 6,910→125→95) · 국제 15.9% · Cancer Biology 0.9%(852→8) · 12/1 · 학비 전액 면제 + 생활비 연 $58,460(2026-27) 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 국제학생 펠로우십 제한적"
+  },
+  {
+   "id": "berkeley",
+   "name": "UC Berkeley MCB",
+   "desc": "합격률 미공개 · 2025 입학 34명 · 국제 12% · 11/19 마감(가장 빠름) · 학비 전액 면제 + 생활비 연 $46,126(2026-27) 전액 지원 (단, 추가 개인 생활비는 학생 부담) · GRE 선택"
+  },
+  {
+   "id": "ucsf",
+   "name": "UCSF BMS / Tetrad",
+   "desc": "BMS 10.5%(526→55→27) / Tetrad 10.1%(584→59→17) · 국제 BMS 4.3% / Tetrad 18.8% · 지원 재원 제약으로 국제학생 보통 연 1명 · 12/1 · GRE 불요"
+  }
+ ],
+ "extra": [
+  {
+   "id": "caltech",
+   "name": "Caltech BBE",
+   "desc": "대학원 국제 46.5% · 학비 전액 면제 + 생활비 연 $50,000(2026-27) 전액 지원 (단, 추가 개인 생활비는 학생 부담) · GRE 강력 권장 · 합격률 비공개 · 12/1(Biology·BioE·BMB)"
+  },
+  {
+   "id": "columbia",
+   "name": "Columbia BioSci",
+   "desc": "학비 전액 면제 + 생활비 연 $48,551(2026-27) 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 국제 한도 없음(직전 신입 국제 9명) · GRE 불요 · IELTS 7.5/TOEFL 5.5/Duolingo 135 · 지원비 $125 · 12/2"
+  },
+  {
+   "id": "ucla",
+   "name": "UCLA GPB",
+   "desc": "2024 2,117→199(약 9%) · 신입 국제 10~15%(Fall 2025 재학 12%) · 학비 전액 면제 + 생활비 연 $46,656(2026-27) 전액 지원 (단, 추가 개인 생활비는 학생 부담) · GRE 선택 · 12/1"
+  },
+  {
+   "id": "yale",
+   "name": "Yale BBS",
+   "desc": "2026-27 5.3%(3,291명) · 미국 7.8% vs 비미국 2.5% · 재학 국제 28% · 학비 전액 면제 + 생활비 연 $53,629 전액 지원 (단, 추가 개인 생활비는 학생 부담) · GRE 불요 · 12/1"
+  },
+  {
+   "id": "upenn",
+   "name": "UPenn BGS / CAMB",
+   "desc": "2026 1,656→78(4.7%) · 신입 48명 중 국제 11% · 평균 GPA 3.83 · 학비 전액 면제 + 생활비 연 $49,000 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 지원비 $0 · GRE 불수용 · 12/1 (Perelman 의대 BGS/CAMB)"
+  },
+  {
+   "id": "jhu",
+   "name": "Johns Hopkins SOM",
+   "desc": "BCMB 2026 542→13(2.4%) / CMM 400+→10(2.5% 미만) / BME 국제 44% · 학비 전액 면제 + 생활비 연 $52,000(2026-27) 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 12/1"
+  }
+ ],
+ "newcand": [
+  {
+   "id": "pitt",
+   "name": "Pitt IBGP",
+   "desc": "적정~실속 · 10~20명 입학(지원자 미공개)·클래스 약 30명 · NIH 지원금 7위(6억 6,970만 달러)·의대 8위, 약학 2위·미생물 2위 · Hillman NCI 면역항암·면역대사(Vignali) · 학비 전액 면제 + 생활비 연 $41,200(2026-27)+$2,000 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 12/1 · GPA 3.7"
+  },
+  {
+   "id": "scripps",
+   "name": "Scripps Research",
+   "desc": "적정~상향 · 2024 합격 13%(1,376→76 등록) · 화학·약물발굴(노벨 6·Wolf 6, US News 생화학 4위)·면역 인용 6위 · 학비 전액 면제 + 생활비 연 $48,000(CA)/$45,820(FL) 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 12/1 · 지원비 $100"
+  },
+  {
+   "id": "wisc",
+   "name": "UW-Madison IPiB",
+   "desc": "적정(조건부) · IPiB 국제 ~18%·보장 · 생화학 US News 11위 · 대사·비만(Galmozzi 등)·Carbone 암센터 · 학비 전액 면제 + 생활비 연 $40,000(2027-28) 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 12/1 · 참고: 별도 CMB는 전체 13%·국제 2.9%(23/793)"
+  },
+  {
+   "id": "umass",
+   "name": "UMass Chan",
+   "desc": "조건부(정원 리스크) · RNA Therapeutics Institute(Khvorova 2025 Kröner상·Mello 노벨)·Gene Therapy Center·CRISPR · 대학원 국제 7.9%(2025)·박사 6.3%·외국 학점 평가(NACES) 필수 · 학비 전액 면제 + 생활비 연 $41,607(2025-26) 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 12/1 · 2025-26 박사 정원 73→13명 급감(NIH 컷·오퍼 철회)"
+  },
+  {
+   "id": "utaustin",
+   "name": "UT Austin ILS",
+   "desc": "참고(정보부족) · 화학 Nature Index 5위·약학·구조생물 · 학비(텍사스 주내 요율) 면제 + 생활비 연 $40,000 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 11/30 · TOEFL 80/IELTS 6.5~7 · 국제 지원비 $90 · 국제 비중·합격률 미공개"
+  }
+ ],
+ "traps": [
+  {
+   "name": "Michigan PIBS",
+   "desc": "국제학생 ≤5% · 5개 트랙은 국제학생 불허"
+  },
+  {
+   "name": "Duke (UPGG·CMB·Biochem)",
+   "desc": "국제학생 지원 '극히 제한' 공식 경고 · UPGG 8.4% · CMB 5.3% · Biochem 3.4%"
+  },
+  {
+   "name": "Ohio State",
+   "desc": "교수가 5년치 연구비를 미리 확보해야 함"
+  },
+  {
+   "name": "UNC",
+   "desc": "국제학생 약 3%"
+  },
+  {
+   "name": "UW Seattle MCB / Immunology",
+   "desc": "MCB는 국제 지원자에게 미국 연구실 1년 경험 필수·국제 마감 11/2(국내 12/1) · Immunology는 국제학생 지원 '매우 제한적' · MCB는 학비 면제 + 생활비 연 $49,392 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 3학년 여름 미국 방문연구를 하면 MCB 문은 열림"
+  },
+  {
+   "name": "Case Western BSTP",
+   "desc": "국제 지원자는 석사·포닥 연구경험 요구 — 학부 졸업 후 연구경험이 없는 지원서는 가능성 낮음 · 합격률 11%(AY2025 584→66) · 학비 면제 + 생활비 연 $39,000 전액 지원 (단, 추가 개인 생활비는 학생 부담) · 10/15 우선·1/1"
+  },
+  {
+   "name": "문이 좁은 곳 (참고)",
+   "desc": "Yale BBS(비미국 2.5%) · UPenn BGS(국제 11%·지원 극히 제한) · JHU BCMB/CMM(합격률 2%대) · UCLA GPB(신입 국제 10~15%) · Columbia BioSci(직전 신입 국제 9명/약 20명)"
+  }
+ ]
+}

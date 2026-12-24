@@ -1,0 +1,553 @@
+{
+ "id": "domestic",
+ "panelId": "panelDomestic",
+ "ariaLabel": "국내석박과정",
+ "subbar": {
+  "aria": "국내석박과정 대학",
+  "items": [
+   {
+    "id": "unist",
+    "label": "UNIST"
+   },
+   {
+    "id": "snu",
+    "label": "서울대"
+   },
+   {
+    "id": "kaist",
+    "label": "KAIST"
+   },
+   {
+    "id": "postech",
+    "label": "POSTECH"
+   }
+  ]
+ },
+ "views": {
+  "unist": {
+   "blocks": [
+    {
+     "head": {
+      "title": "UNIST 석·박사통합 — JUMP·일반 통합",
+      "tag": {
+       "kind": "count",
+       "html": "루트 1"
+      }
+     },
+     "blocks": [
+      {
+       "t": "p",
+       "cls": "card-sub",
+       "html": "2026-12-24 기준 · UNIST 학사(잔여 2년 · 조기 1년) → UNIST 석·박사통합 → 미국 포닥. 석·박사 분리·타대 이동 코스는 이 탭에서 다루지 않아요."
+      },
+      {
+       "t": "stats",
+       "items": [
+        [
+         "모집 과정",
+         "석·박사통합(수업연한 6년·최단 2년·재학연한 7년) · <b>JUMP</b>(학사 3년+석·박통합 4년 이내 ≈ 7년, 2026학년도 하반기 시행, 2027학년도 모집요강) <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "지원 자격",
+         "국내·외 학사학위 이상 취득(예정)자 또는 법령상 동등 학력 인정자 <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "영어 요건",
+         "내국인은 공인영어성적 <b>선택 제출</b>(에너지화학공학과 제외 전 학과) — TOEIC·TOEIC S/W·TOEFL(Code 8807)·IELTS Academic·New TEPS·G-TELP·OPIc, 원서접수 마감일 기준 2년 이내 성적. 면제: 영어권 19개국 국적·학위, 영어수업 이수증명서(UNIST 학부·대학원 재학생은 성적증명서로 대체 가능) <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "전형",
+         "1단계 서류평가 → 2단계 면접평가(전공 기초지식·연구의지·능력·영어능력·인성) <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "일정 (2027 전기)",
+         "1차 원서 7/6~7/15 · 2차 원서 10/6~10/15 → 면접 11/27~12/8 → 최종합격 12/22 <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "학비·펀딩",
+         "등록금 <b>전액 면제</b>(국비·UNIST장학) + 학연장려금 석 80·박사 110만 원/월(석 4학기·박사 8학기, 통합 1~4학기 석·5~12학기 박사) + 학생경비 석 24·박사 39.5만 원/월 + 조교(TA) 석 15~30·박사 25~50만 원/월. 생활비(집세·식비 등)는 지원금에서 본인이 해결. <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "소요 기간 (현재 기준)",
+         "조기 졸업(2028.2)+JUMP 4년 → 박사 <b>2032.2(만 28~29)</b> / 정상(2029.2)+JUMP → 2033.2(만 29~30) / 일반 통합 5~6년 → 조기 2033~2034(만 29~31)·정상 2034~2035(만 30~32). 포닥 3~5년 후 복귀: JUMP 조기 2035~2037(만 31~34) · 정상+일반 2037~2040(만 33~37) <span class=\"badge est\">추정</span>"
+        ],
+        [
+         "규모",
+         "자연과학대학 대학원생 113명 중 석박통합 94명(2026.9) — 연구 의지 있는 학부생이 자교로 흡수되는 구조. 생명과학과 전임 18명 중 국내 박사 10명 중 9명이 미국 포닥 경유 <span class=\"badge off\">공식</span>"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "cls": "t3-tip",
+       "html": "<b>UNIST 학부생 실무 포인트</b> — 위 공식 모집요강(2027학년도 전기 2차) 기준"
+      },
+      {
+       "t": "p",
+       "cls": "t3-tip",
+       "html": "① <b>JUMP는 학사 3년+석·박사통합 4년 이내(약 7년)</b> — 2026학년도 하반기 시행. 정상 졸업(2029.2)·일반 통합보다 2~3년 빠르고 등록금 0원이에요. ② <b>UNIST 학부·대학원 100% 영어강의</b>라 내국인은 공인영어 선택 제출·영어수업 이수증명서 면제 가능성이 있어요. ③ 지원 전 지도교수 사전 컨택이 사실상 필수(현재 최장현 교수 인턴, 2027-1 황성민·박지영 등). ④ 2027 전기 1차 7월·2차 10월 접수."
+      }
+     ]
+    },
+    {
+     "head": {
+      "title": "미국 포닥 배출 대표 랩 — UNIST",
+      "tag": {
+       "kind": "count",
+       "html": "미국 포닥 배출"
+      }
+     },
+     "blocks": [
+      {
+       "t": "p",
+       "cls": "card-sub",
+       "html": "공개 자료 기준 대표 랩 — 출국 전 1저자 논문과 추천서를 만드는 랩 선택에 참고하세요."
+      },
+      {
+       "t": "pf",
+       "groups": [
+        {
+         "domain": "대사·비만",
+         "items": [
+          {
+           "name": "최장현",
+           "org": "UNIST · 현재 인턴 지도교수(PI)",
+           "why": "POSTECH 박사 → Harvard/DFCI(Spiegelman) 포닥 · 대사·비만·MASLD · 지금 직접 지도받는 추천서"
+          },
+          {
+           "name": "박지영",
+           "org": "UNIST",
+           "why": "SNU 박사 → UTSW(Scherer) 포닥·Instructor · 2025 PhD 조우빈 → UTSW 포닥 배출 · 2023~24 UCSD 방문"
+          },
+          {
+           "name": "윤혜진",
+           "org": "UNIST",
+           "why": "SNU 박사 → Harvard Med(Haigis) 포닥 2015~2022 · HFSP 2026"
+          },
+          {
+           "name": "고명곤",
+           "org": "UNIST",
+           "why": "SNU 박사 → Harvard Med → La Jolla Institute(Rao) · Nature 2010·2013 · LJI/UCSD·UPenn 라인"
+          }
+         ]
+        },
+        {
+         "domain": "면역항암",
+         "items": [
+          {
+           "name": "황성민",
+           "org": "UNIST · 2027-1 후보",
+           "why": "POSTECH 박사 → Weill Cornell(2020~2025) 포닥 · Nature 2024 1저자 · 2026년까지 MSKCC·Duke 공저"
+          },
+          {
+           "name": "이상준",
+           "org": "UNIST",
+           "why": "쓰쿠바 박사 → St. Jude(Kanneganti) 포닥 · Nature 2021 · Sci Immunol · 선천면역·PANoptosis"
+          },
+          {
+           "name": "채영찬",
+           "org": "UNIST",
+           "why": "POSTECH 박사 → Wistar 포닥·Associate Staff Scientist · Johns Hopkins 방문 2023~24"
+          }
+         ]
+        },
+        {
+         "domain": "단백질·모달리티·암·DNA",
+         "items": [
+          {
+           "name": "강세병",
+           "org": "UNIST",
+           "why": "UAB PhD · PhD 3명 → <b>Wistar(2025)·Penn(2025)·St. Jude(2023)</b> 포닥 배출 · 단백질 나노입자·나노바디"
+          },
+          {
+           "name": "김은희",
+           "org": "UNIST",
+           "why": "아주대 박사 → Cleveland Clinic·MSKCC 포닥 · <b>PhD 2024 → DFCI 포닥</b>, MS 2023 → Boston Children's"
+          },
+          {
+           "name": "김홍태",
+           "org": "UNIST",
+           "why": "가톨릭대 박사 → Mayo·Yale(Junjie Chen) 포닥 · <b>PhD 이남수 → MD Anderson</b> · DNA 손상·CML"
+          },
+          {
+           "name": "김재익",
+           "org": "UNIST",
+           "why": "(신경) SNU 박사 → Stanford 포닥 · PhD 이영은 → MIT, 김현진 → Univ of Colorado"
+          },
+          {
+           "name": "남덕우",
+           "org": "UNIST",
+           "why": "(AI) KAIST PhD · PhD Sora Yoon → UPenn 포닥(2020) · UPenn 공저"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "head": {
+      "title": "분야별 \"어디로 갈까\" 5초 요약"
+     },
+     "blocks": [
+      {
+       "t": "p",
+       "cls": "card-sub",
+       "html": "2026-12-24 기준 · 국내 4교(UNIST·서울대·KAIST·POSTECH)의 분야별 강한 랩을 한눈에 정리했어요. <span class=\"badge est\">추정</span> 판단"
+      },
+      {
+       "t": "list",
+       "warn": false,
+       "items": [
+        "<b>RNA·mRNA·유전자제어</b> → 서울대 김빛내리 / KAIST 김윤기·허원도",
+        "<b>면역항암·마이크로바이옴</b> → KAIST 이흥규·박수형 / POSTECH 임신혁·이승우 / 서울대 박주홍·이홍균",
+        "<b>대사·비만·노화</b> → 서울대 김재범 / KAIST 이승재·박병현 / UNIST 최장현·박지영",
+        "<b>단백질 구조·모달리티·AI 신약</b> → POSTECH 조윤제·이지오 / 서울대 노성훈·최희정·백민경 / KAIST 김호민 / UNIST 강세병",
+        "<b>후성유전·암세포·DNA 손상</b> → 서울대 백성희·이현숙 / KAIST 강석조 / UNIST 김홍태·고명곤",
+        "<b>AI·유전체·생물정보</b> → KAIST 정인경 / 서울대 백민경·장혜식 / POSTECH 김상욱 / UNIST 남덕우",
+        "<b>신경과학</b> → 서울대 정종경·최명환 / KAIST 정원석 / POSTECH 김태경 / UNIST 김재익"
+       ],
+       "style": "margin-top:10px"
+      }
+     ]
+    }
+   ]
+  },
+  "snu": {
+   "blocks": [
+    {
+     "head": {
+      "title": "서울대 생명과학부 — 석·박사통합",
+      "tag": {
+       "kind": "count",
+       "html": "루트 2"
+      }
+     },
+     "blocks": [
+      {
+       "t": "p",
+       "cls": "card-sub",
+       "html": "2026-12-24 기준 · UNIST 학사(잔여 2년 · 조기 1년) → 서울대 생명과학부 석·박사통합 → 미국 포닥. 석·박사 분리·타대 이동 코스는 다루지 않아요."
+      },
+      {
+       "t": "stats",
+       "items": [
+        [
+         "모집 과정",
+         "석사·석박통합·박사 모두 모집. 2027 전기: 석사 10 · <b>석박통합 38</b> · 박사 6명 (2026 전기 석 10·통합 36·박사 6 / 2026 후기 석 7·통합 25·박사 4) <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "영어 요건",
+         "<b>TEPS 327 또는 TOEFL iBT 96</b>(2026 개편 후 5.0). TOEIC·IELTS 불인정. 한국 대학 학위는 면제 없음 <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "전형·로테이션",
+         "1단계 서류 50% → 2단계 면접·구술 50%. <b>연구발표 6분 + 질의응답 14분(총 20분)</b>, 전공 문제 1개(분자세포·개체생물·계통생태 중 택1). 합격 후 입학 전 방학기간 연구실 로테이션 원칙 <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "모집 시기",
+         "전기(9월 접수 → 10월 면접 → 11월 발표, 3월 입학) · 후기(4월 접수 → 4월 말 면접, 9월 입학) <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "학비·펀딩",
+         "등록금 380.2만 원/학기 · BK21 석 100·박사 160만 원/월 수준 · RA·TA로 충당. 생활비는 지원금에서 본인이 해결 <span class=\"badge est\">추정</span>"
+        ],
+        [
+         "소요 기간 (현재 기준)",
+         "석박통합 5~6년: 조기 2028.2+5~6년 → 박사 2033~2034(만 29~31) / 정상 2029.2+5~6년 → 2034~2035(만 30~32). 포닥 3~5년 후 복귀 2036~2040(만 32~37) <span class=\"badge est\">추정</span>"
+        ],
+        [
+         "규모·강점",
+         "교원 50명 · IBS RNA 연구단(김빛내리)·유전공학연구소·바이오인공지능연구단·SNU병원/의과대학 임상 협업. 분야 폭이 가장 넓음 <span class=\"badge off\">공식</span>"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "cls": "t3-tip",
+       "html": "<b>UNIST 학부생 실무 포인트</b> — 서울대 2027 전기 모집요강 기준"
+      },
+      {
+       "t": "p",
+       "cls": "t3-tip",
+       "html": "① <b>지도교수 사전 컨택이 사실상 필수</b>예요. ② 서류 50%·면접 50%라 <b>연구발표 6분+질의 14분</b>을 UNIST 학부 인턴 경험(최장현 랩 마우스 대사·조직병리)으로 준비하면 유리해요. ③ 공인영어는 <b>TEPS 또는 TOEFL iBT만</b> 인정 — TOEIC·IELTS는 불인정이에요. ④ 전기 9월 접수·10월 면접이 기본 일정이에요."
+      }
+     ]
+    },
+    {
+     "head": {
+      "title": "미국 포닥 배출 대표 랩 — 서울대 생명과학부",
+      "tag": {
+       "kind": "count",
+       "html": "미국 포닥 배출"
+      }
+     },
+     "blocks": [
+      {
+       "t": "p",
+       "cls": "card-sub",
+       "html": "공개 자료 기준 대표 랩 — 출국 전 1저자 논문과 추천서를 만드는 랩 선택에 참고하세요."
+      },
+      {
+       "t": "pf",
+       "groups": [
+        {
+         "domain": "서울대 (생명과학부)",
+         "items": [
+          {
+           "name": "김빛내리",
+           "org": "IBS RNA 연구단장 · NAS·RS 회원",
+           "why": "RNA·mRNA·CRISPR — 최근 제자·포닥 → <b>Harvard(Weingarten)·Yale(Pyle)·Stanford(Howard Chang)·MIT(Kwanghun Chung)·Broad·UCSF/Arc Institute·Univ of Washington(Shendure)</b>·Mount Sinai·UCLA·ETH. RNA 모달리티·유전자제어 최강 카드."
+          },
+          {
+           "name": "백성희",
+           "org": "후성유전·분자세포유전",
+           "why": "→ <b>MSKCC(2026)·Cambridge Gurdon(2025)·CHOP·UC Berkeley(→UTSW 교수)·UCSF·Stanford·MGH/Harvard</b>. 후성유전·염색질·암, 미국 동부·서부 네트워크 고루 보유."
+          },
+          {
+           "name": "정종경",
+           "org": "유전공학연구소장",
+           "why": "세포신호·신경·대사(파킨슨·미토콘드리아) → <b>UMass 부교수·Univ of Toronto 부교수·UC Irvine 교수·UNC Chapel Hill 조교수</b>·UCSF·Caltech·UPenn·Dana-Farber. 배출이 매우 많고 제자들이 미국에서 교수·연구원으로 자리 잡음."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "kaist": {
+   "blocks": [
+    {
+     "head": {
+      "title": "KAIST 생명과학과 · 의과학대학원(GSMSE) — 석·박사통합",
+      "tag": {
+       "kind": "count",
+       "html": "루트 2"
+      }
+     },
+     "blocks": [
+      {
+       "t": "p",
+       "cls": "card-sub",
+       "html": "2026-12-24 기준 · UNIST 학사(잔여 2년 · 조기 1년) → KAIST 생명과학과 또는 의과학대학원(GSMSE) 석·박사통합 → 미국 포닥. 두 곳 모두 <b>석사 단독 모집이 없어 석박통합·박사만</b> 모집해요."
+      },
+      {
+       "t": "stats",
+       "items": [
+        [
+         "모집 과정",
+         "생명과학과·GSMSE 모두 <b>석박통합·박사만</b> 모집(석사 단독 모집 없음). GSMSE 매년 약 30~50명(FAQ) <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "영어 요건",
+         "생명과학과: <b>TOEFL iBT 83</b>(개편 후 4.5)·IELTS 6.5·TOEIC 720·TEPS 326 — 지원 시 필수. 면제는 영어권 19개국 학위만(KAIST 최근 졸업자도 면제 안 함, <b>UNIST 불해당</b>). GSMSE: 지원 시 면제, 입학 후 2년 내 제출 <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "전형·로테이션",
+         "서류 → 면접. 지원 전 희망 지도교수 사전 컨택·지원서 기재. GSMSE는 1단계 서류 → 2단계 면접(인성·논문), 입학 후 전임교수 랩 로테이션 → 지도교수 선정 <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "모집 시기",
+         "봄학기 1차(6월 말~7월 초 접수 → 9월 발표) · 2차(9월 말~12월 접수) · 가을(3~5월). GSMSE 봄(7월 접수 → 9월 발표)·가을(4월 접수 → 6월 발표) <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "학비·펀딩",
+         "국비: 수업료 9,559,000원/학기 중 8,809,000원 장학 → <b>실납부 750,000원/학기</b>. KAIST장학생: 5,211,000원 장학(나머지 지도교수·기관 부담). 스티펜드 석 80·박사 110만 원/월 + 학자금 석 26.5·박사 45만 원/월 + 국비TA·일반조교수당 <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "소요 기간 (현재 기준)",
+         "통합 5~6년(수업연한 5년, 연차초과 多 — 2022년 기준 통합 연차초과 71%): 조기 2028.2+5~6.5년 → 박사 2033~2034(만 29~31) / 정상 2029.2+5~6.5년 → 2034~2035(만 30~32). 포닥 3~5년 후 복귀 2036~2040(만 32~37) <span class=\"badge est\">추정</span>"
+        ],
+        [
+         "규모·강점",
+         "교원 40명 + GSMSE(면역·암·대사·신경·유전체). IBS 캠퍼스 연구단, RNA 건강장수 연구센터(이승재), 기숙사 전원 입사 기회 <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "확인된 UNIST 학부→KAIST 사례",
+         "Seongwan Park: UNIST 생명과학 2014~2018 → KAIST 생명과학 석박통합 2018~2025(정인경 랩) → IBS 포닥 <span class=\"badge off\">공식</span>"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "cls": "t3-tip",
+       "html": "<b>UNIST 학부생 실무 포인트</b> — KAIST 2026~2027 모집요강 기준"
+      },
+      {
+       "t": "p",
+       "cls": "t3-tip",
+       "html": "① <b>TOEFL iBT 83을 지원 전에 확보</b>해야 해요(UNIST 학부는 면제 불해당). ② 생명과학과는 지원 전 지도교수 사전 컨택·지원서 기재, 분야가 미정이면 <b>GSMSE 로테이션</b>이 유리해요. ③ 정상 졸업 기준 UNIST JUMP(2032 박사)보다 2년 늦어요. ④ 박사 졸업 지연(통합 연차초과 71%)·스티펜드 10학기 보장 이후 부담을 감안하세요."
+      }
+     ]
+    },
+    {
+     "head": {
+      "title": "미국 포닥 배출 대표 랩 — KAIST 생명과학과 · GSMSE",
+      "tag": {
+       "kind": "count",
+       "html": "미국 포닥 배출"
+      }
+     },
+     "blocks": [
+      {
+       "t": "p",
+       "cls": "card-sub",
+       "html": "공개 자료 기준 대표 랩 — 출국 전 1저자 논문과 추천서를 만드는 랩 선택에 참고하세요."
+      },
+      {
+       "t": "pf",
+       "groups": [
+        {
+         "domain": "KAIST (생명과학과 · GSMSE)",
+         "items": [
+          {
+           "name": "이흥규",
+           "org": "면역항암(뇌종양·T세포)",
+           "why": "→ <b>Harvard Med(도동선)·Boston Children's(김채원)·WashU(김유민)·Univ of Rochester(김현진)·Cedars-Sinai(임주희)·City of Hope(김재호)</b> 등 6명+. KAIST 면역항암 1순위 · Yale·Iwasaki 라인 · JEM 2025."
+          },
+          {
+           "name": "임대식",
+           "org": "Wnt·줄기세포·간암",
+           "why": "→ <b>Harvard Med·MIT·UC Berkeley·MD Anderson·Penn</b> 등 8명+. 미국 포닥 배출 수 최상위."
+          },
+          {
+           "name": "정원일",
+           "org": "GSMSE · 간·대식세포·신경면역대사",
+           "why": "김소연 → <b>Cedars-Sinai</b> · 정종민 → <b>McGovern Medical School</b>. 2035 대사·간질환."
+          },
+          {
+           "name": "정인경",
+           "org": "3D 유전체·AI 유전체",
+           "why": "Andrew Lee → <b>Boston Children's/Broad</b> · Seongwan Park(UNIST 학사→KAIST 박사) → IBS. dry lab·AI 바이오. <b>UNIST 학부→KAIST 박사 선례</b>."
+          },
+          {
+           "name": "김윤기",
+           "org": "RNA·circRNA 치료제",
+           "why": "POSTECH 학·석·박 → Rochester(Maquat) 포닥 · circRNA·RNA 치료제."
+          },
+          {
+           "name": "윤기준",
+           "org": "뇌 오가노이드",
+           "why": "POSTECH 학·박 → SNU → Johns Hopkins·Penn 포닥 · 뇌 오가노이드."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "postech": {
+   "blocks": [
+    {
+     "head": {
+      "title": "POSTECH 생명과학과 — 석·박사통합",
+      "tag": {
+       "kind": "count",
+       "html": "루트 2"
+      }
+     },
+     "blocks": [
+      {
+       "t": "p",
+       "cls": "card-sub",
+       "html": "2026-12-24 기준 · UNIST 학사(잔여 2년 · 조기 1년) → POSTECH 생명과학과 석·박사통합 → 미국 포닥. <b>석사 단독 모집이 없어 석박통합·박사만</b> 모집해요."
+      },
+      {
+       "t": "stats",
+       "items": [
+        [
+         "모집 과정",
+         "<b>석박통합·박사만</b> 모집(석사 단독 모집 없음). 시스템생명공학부 25명/년 <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "영어 요건",
+         "<b>TOEFL iBT 79</b>(4.5)·TOEIC 750·TEPS 327·IELTS 6.0. <b>면제: 학사 전 과목 영어 이수 증빙</b> — UNIST는 전 과정 100% 영어강의이므로 교무처 증빙으로 면제 가능성 있음(입학팀 확인 필요) <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "전형·로테이션",
+         "1단계 서류(학부 성적·자기소개·연구계획·실적, <b>SCI 주저자 논문 있으면 합격자 선정 가능</b>) → 2단계 전공 구술·인성 면접. <b>일반 트랙(지도교수 1~3지망)</b> vs <b>랩 로테이션 트랙</b>(입학 후 3개월 조율 후 지도교수 확정) <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "모집 시기",
+         "1차(2월 말~4월 접수 → 6월 발표) · 2차(7월~9월 접수 → 11월 발표) <span class=\"badge off\">공식</span>"
+        ],
+        [
+         "학비·펀딩",
+         "등록금 517.2만 원/학기로 TA·RA에 포함. TA·RA 생활비 석 96.6·박사 131.6만 원/월(등록금 88.4만 원 포함 시 185·220만 원) <span class=\"badge est\">추정</span>"
+        ],
+        [
+         "소요 기간 (현재 기준)",
+         "석박통합 5~6년: 조기 2028.2+5~6년 → 박사 2033~2034(만 29~31) / 정상 2029.2+5~6년 → 2034~2035(만 30~32). 포닥 3~5년 후 복귀 2036~2040(만 32~37) <span class=\"badge est\">추정</span>"
+        ],
+        [
+         "규모·강점",
+         "교원 29명(소규모) · <b>포항가속기연구소(4세대 방사광가속기)·자체 전자현미경 3대</b>(구조생물학 강점) · Brain Research Center · 시스템생명공학부. 생명과학 IBS 연구단은 없음(3개 연구단은 물리·수학 분야) <span class=\"badge off\">공식</span>"
+        ]
+       ]
+      },
+      {
+       "t": "p",
+       "cls": "t3-tip",
+       "html": "<b>UNIST 학부생 실무 포인트</b> — POSTECH 2027-28 모집요강 기준"
+      },
+      {
+       "t": "p",
+       "cls": "t3-tip",
+       "html": "① <b>로테이션 트랙으로 컨택 없이도 지원 가능</b> — 분야가 미정이면 유리해요. ② UNIST 학부 100% 영어강의 증빙으로 <b>영어 요건 면제 가능성</b>이 있어 입학팀에 확인해 보세요. ③ 1차 2월 말~4월, 2차 7~9월 접수예요. ④ 교원 29명 소규모라 대형 연구중심대보다 선택지가 좁아요."
+      }
+     ]
+    },
+    {
+     "head": {
+      "title": "미국 포닥 배출 대표 랩 — POSTECH 생명과학과",
+      "tag": {
+       "kind": "count",
+       "html": "미국 포닥 배출"
+      }
+     },
+     "blocks": [
+      {
+       "t": "p",
+       "cls": "card-sub",
+       "html": "공개 자료 기준 대표 랩 — 출국 전 1저자 논문과 추천서를 만드는 랩 선택에 참고하세요."
+      },
+      {
+       "t": "pf",
+       "groups": [
+        {
+         "domain": "POSTECH (생명과학과)",
+         "items": [
+          {
+           "name": "임신혁",
+           "org": "면역(마이크로바이옴·점막면역)",
+           "why": "<b>포스텍 최고의 미국 포닥 배출 랩</b> → Harvard Med(2023·2026)·Univ of Washington(2022)·Weill Cornell(2014·2020)·St. Jude(2026)·NIH·NCI·Washington Univ. 2030년대 면역·마이크로바이옴."
+          },
+          {
+           "name": "김태경",
+           "org": "생명과학과 학과장 · 신경 후성유전·뇌질환",
+           "why": "PI 본인 Rutgers PhD → Harvard Med 포닥 → UTSW 부교수 → 포스텍. 신경·후성유전."
+          },
+          {
+           "name": "조윤제",
+           "org": "구조생물학(종양억제·GPCR)",
+           "why": "PI 본인 Cornell PhD → NIH(Pavletich) 포닥. 포항가속기·전자현미경 3대. 구조·신약."
+          },
+          {
+           "name": "이지오",
+           "org": "항체구조·단백질공학",
+           "why": "항체·ADC 모달리티. 랩 배출 사례는 공개 자료 기준 미확인."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
