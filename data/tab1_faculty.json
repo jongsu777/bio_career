@@ -658,7 +658,8 @@
          "Alumni 비공개이므로 최근 5년 졸업생 진로·2029년 이후 주력 과제를 직접 질문",
          "소분자 신약·미토콘드리아 쪽 관심이면 적합"
         ],
-        "homepage": "https://sites.google.com/site/mitomed/"
+        "homepage": "https://sites.google.com/site/mitomed/",
+        "statsCols": 3
        }
       }
      ]
