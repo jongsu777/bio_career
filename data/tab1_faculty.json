@@ -1,13 +1,13 @@
 {
  "id": "lab",
  "panelId": "panelLab",
- "ariaLabel": "UNIST BSC Lab",
+ "ariaLabel": "UNIST BS Lab",
  "subbar": {
   "aria": "UNIST 생명과학랩실 보기",
   "items": [
    {
     "id": "summary",
-    "label": "BSC Lab"
+    "label": "BS Lab"
    }
   ]
  },

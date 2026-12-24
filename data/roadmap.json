@@ -8,9 +8,9 @@
    "id": "lab",
    "label": [
     "UNIST",
-    "BSC Lab"
+    "BS Lab"
    ],
-   "ariaLabel": "UNIST BSC Lab",
+   "ariaLabel": "UNIST BS Lab",
    "panelId": "panelLab",
    "file": "tab1_faculty"
   },
@@ -398,7 +398,7 @@
      {
       "t": "p",
       "cls": "card-sub",
-      "html": "출처: 각 탭(UNIST BSC/BME Lab · 추천랩실 · 국내/미국석박 · 미국포닥 · 한국복귀 · 수의학편입)의 2026-12-24 기준 공식 자료·보도 조사. 세부 조건은 각 상단 메뉴에서 확인하세요.",
+      "html": "출처: 각 탭(UNIST BS/BME Lab · 추천랩실 · 국내/미국석박 · 미국포닥 · 한국복귀 · 수의학편입)의 2026-12-24 기준 공식 자료·보도 조사. 세부 조건은 각 상단 메뉴에서 확인하세요.",
       "style": "margin-top:12px"
      }
     ]
