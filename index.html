@@ -2453,7 +2453,22 @@ main { min-width: 0; }
       '<svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg></button></div>';
   }
 
+  /* 미국 대학 카드 하단 3단 분석 박스 — UNIST 교수 카드(.fac-analysis)와 같은 흰 박스 + 초록/주황/검정 알약 배지 */
+  function schoolAnalysisHtml(groups) {
+    return '<div class="fac-analysis school-analysis">' + groups.map(function (g) {
+      return '<div class="fit-box ' + attr(g.kind) + '">' +
+        '<span class="fit-label ' + attr(g.kind) + '">' + esc(g.label) + '</span>' +
+        '<ul>' + (g.items || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+    }).join("") + '</div>';
+  }
+
   function schoolCardHtml(s) {
+    var statsCls = 'stat-grid' + (s.statsCls ? ' ' + attr(s.statsCls) : '');
+    var tail = (s.analysis && s.analysis.length) ? schoolAnalysisHtml(s.analysis) :
+      '<div class="school-section"><div class="ss-label">특징</div><ul class="dots">' +
+      s.feat.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' +
+      '<div class="school-section"><div class="ss-label warn">주의</div><ul class="dots warn">' +
+      s.warn.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
     return '<article class="school">' +
       '<div class="school-head"><div>' +
       '<div class="school-name">' + esc(s.name) + '<span class="tier">' + esc(s.tier) + '</span></div>' +
@@ -2462,13 +2477,10 @@ main { min-width: 0; }
       '<button class="star-btn" type="button" data-star="' + attr(s.id) + '" aria-pressed="false" aria-label="' + esc(s.name) + ' 관심 대학 별표">' +
       '<svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg></button></div>' +
       '<p class="school-intro"><b>학교 소개</b> — ' + esc(s.intro) + '</p>' +
-      '<div class="stat-grid">' + s.stats.map(function (pair) {
+      '<div class="' + statsCls + '">' + s.stats.map(function (pair) {
         return '<div class="stat"><div class="k">' + esc(pair[0]) + '</div><div class="v">' + esc(pair[1]) + '</div></div>';
       }).join("") + '</div>' +
-      '<div class="school-section"><div class="ss-label">특징</div><ul class="dots">' +
-      s.feat.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' +
-      '<div class="school-section"><div class="ss-label warn">주의</div><ul class="dots warn">' +
-      s.warn.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' +
+      tail +
       '</article>';
   }
 

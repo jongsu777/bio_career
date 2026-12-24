@@ -315,17 +315,34 @@
      "12월 1일 (BMCB·GGD·Weill WCGS 공통)"
     ]
    ],
-   "feat": [
-    "① Weill Cornell Medicine WCGS(의대 대학원·뉴욕, 의생명 PhD) — BCMB Allied(150+ 연구실), Immunology & Microbial Pathogenesis, Pharmacology, Neuroscience, Physiology Biophysics & Systems Biology, Population Health Sciences + Tri-I(CBM·Chemical Biology). 1,000+ 지원 → 등록 60~70명(2026 입학 70명: NYC 41 + PHS 3 + Houston Methodist 5 + Tri-I Chem Bio 10 + Tri-I CBM 11), 1학년 로테이션, 미혼 신입은 1학년 교내 기숙사 보장(Olin Hall)",
-    "Weill Cornell은 국적과 무관하게 학비 전액 면제 + 생활비 연 $55,620 전액 지원 (단, 추가 개인 생활비는 학생 부담) + 수수료·건강보험 전액. 1~2년차는 대학원이 지원하고 랩 선택 후에는 지도교수(PI)가 지원(외부 연구비·조교 의무 없음)",
-    "UNIST 황성민 교수(2027-1 이동 후보)가 2020~2025 Weill Cornell Medicine 포닥(Cubillos-Ruiz 랩, Meyer Cancer Center) · 박성호 교수도 Weill Cornell PhD·포닥 — WCGS·NYC 네트워크가 추천서·협업 연결고리",
-    "② Cornell Ithaca 순수 생명과학 — BMCB(Biochemistry PhD 또는 Molecular & Cell Biology PhD)와 GGD(Genetics PhD): 100개 연구실·18개 학과/연구소 공유, 1학년 3회 로테이션·2학년 1학기 조교(TA), 1학년 후 BMCB↔GGD 이동 가능. 학비·건강보험 포함 전액 지원(국제학생 포함)"
-   ],
-   "warn": [
-    "Weill WCGS 오퍼 기준 합격률은 미공개(지원→등록 기준 ≈6~7%) · Ithaca BMCB·GGD 합격률·국제 비중 비공개(코넬 대학원 전체 2024-25 11.2%, 14,941→1,667→788)",
-    "국외 학위자는 Weill Cornell 지원 시 외국 학점 평가(NACES/WES Course-by-Course) 필수(지원 전 제출) · Cornell Graduate School도 외국 학위 증빙 별도 확인",
-    "TOEFL/IELTS 면제는 미국 학사 등 조건 충족 시에만 — UNIST 학부는 면제 불가 · Ithaca 듀오링고 불인정 · IELTS 7.0 · TOEFL Speaking 22/Reading 20/Listening 15/Writing 20",
-    "Weill Cornell은 같은 사이클에 뉴욕 1개 프로그램만 지원 가능 · 코넬 지원비 $105 · Ithaca 인터뷰 3월·결정 3월 초중순, Weill은 1~2월 인터뷰·2월 말 결정"
+   "statsCls": "boxed",
+   "analysis": [
+    {
+     "kind": "good",
+     "label": "특징·강점",
+     "items": [
+      "① Weill Cornell Medicine WCGS(의대 대학원·뉴욕, 의생명 PhD) — BCMB Allied(150+ 연구실), Immunology & Microbial Pathogenesis, Pharmacology, Neuroscience, Physiology Biophysics & Systems Biology, Population Health Sciences + Tri-I(CBM·Chemical Biology). 1,000+ 지원 → 등록 60~70명(2026 입학 70명: NYC 41 + PHS 3 + Houston Methodist 5 + Tri-I Chem Bio 10 + Tri-I CBM 11), 1학년 로테이션, 미혼 신입은 1학년 교내 기숙사 보장(Olin Hall)",
+      "Weill Cornell은 국적과 무관하게 학비 전액 면제 + 생활비 연 $55,620 전액 지원 (단, 추가 개인 생활비는 학생 부담) + 수수료·건강보험 전액. 1~2년차는 대학원이 지원하고 랩 선택 후에는 지도교수(PI)가 지원(외부 연구비·조교 의무 없음)",
+      "② Cornell Ithaca 순수 생명과학 — BMCB(Biochemistry PhD 또는 Molecular & Cell Biology PhD)와 GGD(Genetics PhD): 100개 연구실·18개 학과/연구소 공유, 1학년 3회 로테이션·2학년 1학기 조교(TA), 1학년 후 BMCB↔GGD 이동 가능. 학비·건강보험 포함 전액 지원(국제학생 포함)"
+     ]
+    },
+    {
+     "kind": "gap",
+     "label": "주의·리스크",
+     "items": [
+      "Weill WCGS 오퍼 기준 합격률은 미공개(지원→등록 기준 ≈6~7%) · Ithaca BMCB·GGD 합격률·국제 비중 비공개(코넬 대학원 전체 2024-25 11.2%, 14,941→1,667→788)",
+      "국외 학위자는 Weill Cornell 지원 시 외국 학점 평가(NACES/WES Course-by-Course) 필수(지원 전 제출) · Cornell Graduate School도 외국 학위 증빙 별도 확인",
+      "TOEFL/IELTS 면제는 미국 학사 등 조건 충족 시에만 — UNIST 학부는 면제 불가 · Ithaca 듀오링고 불인정 · IELTS 7.0 · TOEFL Speaking 22/Reading 20/Listening 15/Writing 20"
+     ]
+    },
+    {
+     "kind": "plan",
+     "label": "컨택·전략",
+     "items": [
+      "UNIST 황성민 교수(2027-1 이동 후보)가 2020~2025 Weill Cornell Medicine 포닥(Cubillos-Ruiz 랩, Meyer Cancer Center) · 박성호 교수도 Weill Cornell PhD·포닥 — WCGS·NYC 네트워크가 추천서·협업 연결고리",
+      "Weill Cornell은 같은 사이클에 뉴욕 1개 프로그램만 지원 가능 · 코넬 지원비 $105 · Ithaca 인터뷰 3월·결정 3월 초중순, Weill은 1~2월 인터뷰·2월 말 결정"
+     ]
+    }
    ]
   },
   "utsw": {
