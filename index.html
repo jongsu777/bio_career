@@ -1285,6 +1285,74 @@ main { min-width: 0; }
   .stat-grid.rows .stat .k { font-size: 12px; color: var(--quiet); padding-top: 0; }
   .stat-grid.rows .stat .v { font-size: 13px; line-height: 1.6; }
 }
+/* 박스형 stats(강병헌 교수 카드 .fac-stats.boxed와 동일 시각 언어): 3열 박스 그리드 + 은은한 테두리 가이드 + 항목별 파스텔 알약 배지 */
+.stat-grid.boxed {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+.stat-grid.boxed .stat {
+  grid-column: span 2;
+  background: var(--card);
+  border: 1px solid rgb(15 23 42 / .14);
+  border-radius: 14px;
+  padding: 12px 14px 14px;
+}
+/* 항목이 3의 배수+2(예: 8개)면 마지막 줄 2개가 3열 폭을 반씩 나눠 빈 칸 없이 채움 */
+.stat-grid.boxed .stat:nth-child(3n+1):nth-last-child(2),
+.stat-grid.boxed .stat:last-child:nth-child(3n+2) { grid-column: span 3; }
+.stat-grid.boxed .stat .k {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+  color: var(--pill-fg, var(--text));
+  background: var(--pill-bg, transparent);
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* 항목별 파스텔 배경 + 진한 글씨 (강병헌 카드 6색과 같은 팔레트 + 보라·로즈 2색) */
+.stat-grid.boxed .stat:nth-child(1) .k { --pill-fg: #1D4ED8; --pill-bg: rgb(37 99 235 / .11); } /* 파랑 */
+.stat-grid.boxed .stat:nth-child(2) .k { --pill-fg: #0E7490; --pill-bg: rgb(8 145 178 / .11); } /* 청록 */
+.stat-grid.boxed .stat:nth-child(3) .k { --pill-fg: #4338CA; --pill-bg: rgb(99 102 241 / .12); } /* 인디고 */
+.stat-grid.boxed .stat:nth-child(4) .k { --pill-fg: #334155; --pill-bg: rgb(71 85 105 / .11); } /* 슬레이트 */
+.stat-grid.boxed .stat:nth-child(5) .k { --pill-fg: #0369A1; --pill-bg: rgb(2 132 199 / .10); } /* 하늘 */
+.stat-grid.boxed .stat:nth-child(6) .k { --pill-fg: #0F766E; --pill-bg: rgb(13 148 136 / .11); } /* 틸 */
+.stat-grid.boxed .stat:nth-child(7) .k { --pill-fg: #6D28D9; --pill-bg: rgb(124 58 237 / .11); } /* 보라 */
+.stat-grid.boxed .stat:nth-child(8) .k { --pill-fg: #BE123C; --pill-bg: rgb(244 63 94 / .10); } /* 로즈 */
+.stat-grid.boxed .stat .v {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.55;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@media (prefers-color-scheme: dark) {
+  .stat-grid.boxed .stat { border-color: rgb(255 255 255 / .16); }
+  .stat-grid.boxed .stat:nth-child(1) .k { --pill-fg: #93C5FD; --pill-bg: rgb(96 165 250 / .16); }
+  .stat-grid.boxed .stat:nth-child(2) .k { --pill-fg: #67E8F9; --pill-bg: rgb(34 211 238 / .15); }
+  .stat-grid.boxed .stat:nth-child(3) .k { --pill-fg: #A5B4FC; --pill-bg: rgb(129 140 248 / .17); }
+  .stat-grid.boxed .stat:nth-child(4) .k { --pill-fg: #CBD5E1; --pill-bg: rgb(148 163 184 / .15); }
+  .stat-grid.boxed .stat:nth-child(5) .k { --pill-fg: #7DD3FC; --pill-bg: rgb(56 189 248 / .15); }
+  .stat-grid.boxed .stat:nth-child(6) .k { --pill-fg: #5EEAD4; --pill-bg: rgb(45 212 191 / .15); }
+  .stat-grid.boxed .stat:nth-child(7) .k { --pill-fg: #C4B5FD; --pill-bg: rgb(167 139 250 / .17); }
+  .stat-grid.boxed .stat:nth-child(8) .k { --pill-fg: #FDA4AF; --pill-bg: rgb(251 113 133 / .15); }
+}
+@media (max-width: 899px) {
+  .stat-grid.boxed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat-grid.boxed .stat,
+  .stat-grid.boxed .stat:nth-child(3n+1):nth-last-child(2),
+  .stat-grid.boxed .stat:last-child:nth-child(3n+2) { grid-column: auto; }
+}
+@media (max-width: 519px) {
+  .stat-grid.boxed { grid-template-columns: minmax(0, 1fr); }
+}
 .school-section { margin-top: 12px; }
 .ss-label {
   font-size: 12px;

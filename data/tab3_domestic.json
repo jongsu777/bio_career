@@ -42,7 +42,7 @@
       },
       {
        "t": "stats",
-       "layout": "rows",
+       "cls": "boxed",
        "items": [
         [
          "모집 과정",
