@@ -1856,7 +1856,23 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
   min-width: 0;
 }
 .fac-card[hidden] { display: none; }
-.fac-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+.fac-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px 12px; flex-wrap: wrap; }
+.fac-who-wrap { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.fac-photo {
+  width: 68px;
+  height: 82px;
+  border-radius: 14px;
+  object-fit: cover;
+  object-position: top center;
+  flex-shrink: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgb(15 23 42 / .08);
+}
+@media (max-width: 639px) {
+  .fac-who-wrap { gap: 10px; }
+  .fac-photo { width: 58px; height: 70px; border-radius: 12px; }
+}
 .fac-who { min-width: 0; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .fac-name { font-size: 16px; font-weight: 700; line-height: 1.35; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .fac-pos { font-size: 12px; font-weight: 600; color: var(--quiet); margin-left: 4px; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
@@ -2487,9 +2503,10 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
 
   function facCardHtml(f, anchorId) {
     var h = '<article class="fac-card"' + (anchorId ? ' id="' + attr(anchorId) + '"' : '') + (f.cats ? ' data-cats="' + attr(f.cats) + '"' : '') + '>';
-    h += '<div class="fac-head"><div class="fac-who">' +
+    var photoHtml = f.photo ? '<img class="fac-photo" src="' + attr(f.photo) + '" alt="' + attr(String(f.name || "").replace(/<[^>]+>/g, "")) + ' 교수 사진" loading="lazy">' : '';
+    h += '<div class="fac-head"><div class="fac-who-wrap">' + photoHtml + '<div class="fac-who">' +
          '<div class="fac-name">' + f.name + (f.pos ? '<span class="fac-pos">' + f.pos + '</span>' : '') + '</div>' +
-         '<div class="fac-org">' + f.org + '</div></div>';
+         '<div class="fac-org">' + f.org + '</div></div></div>';
     if (f.rank || f.homepage) {
       h += '<div class="fac-head-actions">';
       if (f.rank) h += '<span class="fac-rank">' + f.rank + '</span>';
@@ -4049,7 +4066,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     boot(emb);
   } else if (typeof fetch === "function") {
     Promise.all(missing.map(function (n) {
-      return fetch("./data/" + n + ".json?v=20261224bme19").then(function (res) { return res.json(); });
+      return fetch("./data/" + n + ".json?v=20261225bs6").then(function (res) { return res.json(); });
     })).then(function (arr) {
       missing.forEach(function (n, i) { emb[n] = arr[i]; });
       boot(emb);

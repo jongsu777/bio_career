@@ -307,7 +307,8 @@
         "contact": [
          "IBS 유전체항상성연구단 내 세부 연구팀(암 DNA 복구/CRISPR) 학부 인턴 가능 여부 문의.",
          "단순 견학보다 1년 이상 장기 프로젝트 참여 의사를 밝히는 것이 유리."
-        ]
+        ],
+        "photo": "./assets/faculty/myungkj.jpg"
        }
       }
      ]
@@ -381,7 +382,8 @@
         "contact": [
          "영문 CV와 함께 C. elegans 유전학 또는 WGS 돌연변이 분석 인턴 참여 여부 이메일 문의.",
          "이세민 교수님 랩과의 공동 연구(WGS 돌연변이 시그니처) 접점도 함께 확인."
-        ]
+        ],
+        "photo": "./assets/faculty/gartner.png"
        }
       }
      ]
@@ -459,7 +461,8 @@
         "contact": [
          "직접교차분화/간 어셈블로이드(NASH 과제) 쪽 기초 연구 트랙으로 학부 인턴 참여가 가능한지 문의.",
          "창업 프로젝트가 아닌 학술 연구·논문 참여 비중을 미리 확인."
-        ]
+        ],
+        "photo": "./assets/faculty/kimjb.jpg"
        }
       }
      ]
@@ -532,7 +535,8 @@
         ],
         "contact": [
          "최근 활발한 Orai1 면역·적혈구 분화·엔토시스 과제 중 학부생이 참여할 수 있는 Wet-lab 주제 문의."
-        ]
+        ],
+        "photo": "./assets/faculty/parkcy.png"
        }
       }
      ]
@@ -605,7 +609,8 @@
         ],
         "contact": [
          "시스템 면역 모델링(Dry)과 면역 오가노이드 협업(Wet) 중 학부생에게 어떤 역할이 열리는지 확인."
-        ]
+        ],
+        "photo": "./assets/faculty/parkkm.png"
        }
       }
      ]
@@ -678,7 +683,8 @@
         ],
         "contact": [
          "신생 랩 초기 멤버로서 공간전사체 분석 또는 뇌종양 오믹스 학부 연구 참여 가능 여부 확인."
-        ]
+        ],
+        "photo": "./assets/faculty/choisw.jpg"
        }
       }
      ]
@@ -751,7 +757,8 @@
         ],
         "contact": [
          "학부 인턴 수용이 매우 활발하므로 프라임 에디팅 스크리닝 또는 기능유전체 분석 인턴 지원 추천."
-        ]
+        ],
+        "photo": "./assets/faculty/kwontj.jpg"
        }
       }
      ]
@@ -825,7 +832,8 @@
         ],
         "contact": [
          "Python/R·리눅스 기초를 갖춘 뒤 암 단일세포/공간전사체 학부 연구원 지원 추천."
-        ]
+        ],
+        "photo": "./assets/faculty/leesm.jpg"
        }
       }
      ]
@@ -898,7 +906,8 @@
         ],
         "contact": [
          "노화(Geromics) 또는 액체생검 메틸레이션 분석 분야 학부 인턴 가능 여부 문의."
-        ]
+        ],
+        "photo": "./assets/faculty/parkjh.jpg"
        }
       }
      ]
@@ -984,7 +993,8 @@
          "생명과학과 주전공 학생을 BME 랩 학부연구생으로 받는지, 생명과학과 졸업요건·학점 인정이 되는지 학과에 먼저 확인",
          "CV+1쪽 관심사(CRISPR 항암·오가노이드) 첨부, 카스큐어 임상 일정과 학부생이 맡을 수 있는 프로젝트(유전자 편집 스크리닝·오가노이드 전임상) 질문"
         ],
-        "homepage": "https://gel.unist.ac.kr/"
+        "homepage": "https://gel.unist.ac.kr/",
+        "photo": "./assets/faculty/chosw.jpg"
        }
       }
      ]
@@ -1074,7 +1084,8 @@
          "생명과학과 주전공 학생 수용 여부와 졸업논문·학점 인정을 학과에 함께 확인",
          "CV+1쪽 관심사(오가노이드·BBB 칩·동물대체) 첨부, 학부생이 맡을 프로젝트(신장·종양 오가노이드, 장기칩) 질문"
         ],
-        "homepage": "https://www.mtenlab.net/"
+        "homepage": "https://www.mtenlab.net/",
+        "photo": "./assets/faculty/parkte.jpg"
        }
       }
      ]
