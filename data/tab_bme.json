@@ -105,69 +105,87 @@
        "t": "table",
        "cls": "fac-table",
        "rows": [
-        [
-         "명경재",
-         "특훈교수 · IBS 유전체항상성연구단장",
-         "DNA 복제·손상복구·PARP 내성 극복(UNI418)",
-         "전 미국 NIH NHGRI 종신연구원 · UCSD 박사후",
-         "IBS 대형 연구단 · 세계적 석학(논문 240+편) · 추천서 최상급"
-        ],
-        [
-         "Anton Gartner",
-         "교수 · HST / 유전체안정성연구실",
-         "C. elegans 유전체 안정성·돌연변이 시그니처",
-         "CSHL 포닥 · 영국 던디대 교수 출신",
-         "IBS CGI 소속 · PhD 12·포닥 12 중 7명 독립 교수 임용"
-        ],
-        [
-         "김정범",
-         "부교수 · 분자생의학연구실(MBL)",
-         "직접교차분화 줄기세포·간 어셈블로이드·세포치료제",
-         "독일 막스플랑크 박사 · 한스쇨러 센터장",
-         "슈파인세라퓨틱스 대표(2025 SelectUSA 세계 1위) · 실용/창업 강점"
-        ],
-        [
-         "박찬영",
-         "부교수 · Ca2+ Dynamics 연구실(CDL)",
-         "STIM1/Orai1 칼슘채널·면역·바이러스·엔토시스",
-         "미국 Stanford 신경생물학 포닥 7년",
-         "PNAS(2025)·EMM(2026)·Cell Comm Signal(2026) 등 활발한 원저"
-        ],
-        [
-         "박계명",
-         "조교수 · 시스템 면역 다이내믹스",
-         "시스템 면역학·다중오믹스·면역 수리/ML 모델",
-         "미국 NIH NIAID 5년 방문연구원 · 메릴랜드대 박사",
-         "연세대 의대 M.D.·서울대 물리학 · 기초+임상+AI 면역 융합"
-        ],
-        [
-         "최승원",
-         "조교수 · 신경종양 정밀의학연구실",
-         "신경교종·뇌종양 미세환경·공간전사체 정밀의학",
-         "미국 Columbia대 시스템생물학 포닥(2021~2025)",
-         "성균관대/삼성서울병원 신경외과 의과학자 · 2025 부임 신진"
-        ],
-        [
-         "권태준",
-         "교수 · 기능유전체연구실",
-         "CRISPR-Cas9 암 표적·모델동물·기능유전체",
-         "UT Austin 세포분자생물학 박사·포닥 · 케임브리지 M.Phil",
-         "학부 인턴 다수 수용(2026년 3명·2025년 7명) · 졸업생 바이오에피스 등 진출"
-        ],
-        [
-         "이세민",
-         "교수 · 계산생물학실험실",
-         "암유전체·단일세포유전체·공간전사체·생물정보학",
-         "미국 Harvard 의대 포닥(5년) · 영국 Cambridge 박사",
-         "학부 인턴·연구원 다수 참여 · KOGIC·C5 핵심 · 미국 추천서 최상급"
-        ],
-        [
-         "박종화",
-         "교수 · 게놈랩(KOGIC)",
-         "한국인 표준게놈(Korea4K)·노화·액체생검(ctDNA)",
-         "Harvard 의대(George Church) 포닥 · Cambridge 박사",
-         "클리노믹스 공동대표 · 국가유전체/바이오벤처 네트워크 강점"
-        ]
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"bme\" data-goto-sub=\"p_myungkj\">명경재<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "특훈교수 · IBS 유전체항상성연구단장",
+          "DNA 복제·손상복구·PARP 내성 극복(UNI418)",
+          "전 미국 NIH NHGRI 종신연구원 · UCSD 박사후",
+          "IBS 대형 연구단 · 세계적 석학(논문 240+편) · 추천서 최상급"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"bme\" data-goto-sub=\"p_gartner\">Anton Gartner<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "교수 · HST / 유전체안정성연구실",
+          "C. elegans 유전체 안정성·돌연변이 시그니처",
+          "CSHL 포닥 · 영국 던디대 교수 출신",
+          "IBS CGI 소속 · PhD 12·포닥 12 중 7명 독립 교수 임용"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"bme\" data-goto-sub=\"p_kimjb\">김정범<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "부교수 · 분자생의학연구실(MBL)",
+          "직접교차분화 줄기세포·간 어셈블로이드·세포치료제",
+          "독일 막스플랑크 박사 · 한스쇨러 센터장",
+          "슈파인세라퓨틱스 대표(2025 SelectUSA 세계 1위) · 실용/창업 강점"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"bme\" data-goto-sub=\"p_parkcy\">박찬영<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "부교수 · Ca2+ Dynamics 연구실(CDL)",
+          "STIM1/Orai1 칼슘채널·면역·바이러스·엔토시스",
+          "미국 Stanford 신경생물학 포닥 7년",
+          "PNAS(2025)·EMM(2026)·Cell Comm Signal(2026) 등 활발한 원저"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"bme\" data-goto-sub=\"p_parkkm\">박계명<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "조교수 · 시스템 면역 다이내믹스",
+          "시스템 면역학·다중오믹스·면역 수리/ML 모델",
+          "미국 NIH NIAID 5년 방문연구원 · 메릴랜드대 박사",
+          "연세대 의대 M.D.·서울대 물리학 · 기초+임상+AI 면역 융합"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"bme\" data-goto-sub=\"p_choisw\">최승원<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "조교수 · 신경종양 정밀의학연구실",
+          "신경교종·뇌종양 미세환경·공간전사체 정밀의학",
+          "미국 Columbia대 시스템생물학 포닥(2021~2025)",
+          "성균관대/삼성서울병원 신경외과 의과학자 · 2025 부임 신진"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"bme\" data-goto-sub=\"p_kwontj\">권태준<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "교수 · 기능유전체연구실",
+          "CRISPR-Cas9 암 표적·모델동물·기능유전체",
+          "UT Austin 세포분자생물학 박사·포닥 · 케임브리지 M.Phil",
+          "학부 인턴 다수 수용(2026년 3명·2025년 7명) · 졸업생 바이오에피스 등 진출"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"bme\" data-goto-sub=\"p_leesm\">이세민<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "교수 · 계산생물학실험실",
+          "암유전체·단일세포유전체·공간전사체·생물정보학",
+          "미국 Harvard 의대 포닥(5년) · 영국 Cambridge 박사",
+          "학부 인턴·연구원 다수 참여 · KOGIC·C5 핵심 · 미국 추천서 최상급"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"bme\" data-goto-sub=\"p_bhakjh\">박종화<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "교수 · 게놈랩(KOGIC)",
+          "한국인 표준게놈(Korea4K)·노화·액체생검(ctDNA)",
+          "Harvard 의대(George Church) 포닥 · Cambridge 박사",
+          "클리노믹스 공동대표 · 국가유전체/바이오벤처 네트워크 강점"
+         ]
+        }
        ],
        "head": [
         "교수명",
