@@ -266,14 +266,20 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 .dd-flyout .dd-link { min-height: 38px; padding: 7px 11px; }
-.dd-flyout.dd-flyout-grid {
+.dd-flyout.dd-flyout-grid,
+.dd-flyout.dd-flyout-grid2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(92px, 1fr));
   gap: 4px;
   padding: 10px;
   max-width: min(360px, calc(100vw - 32px));
 }
-.dd-flyout.dd-flyout-grid .dd-link {
+.dd-flyout.dd-flyout-grid2 {
+  grid-template-columns: repeat(2, minmax(100px, 1fr));
+  max-width: min(260px, calc(100vw - 32px));
+}
+.dd-flyout.dd-flyout-grid .dd-link,
+.dd-flyout.dd-flyout-grid2 .dd-link {
   min-height: 34px;
   padding: 6px 8px;
   justify-content: center;
@@ -409,14 +415,20 @@ body {
   background: rgb(248 250 252 / .95);
   border-radius: 0 10px 10px 0;
 }
-.m-sub2.m-sub2-grid {
+.m-sub2.m-sub2-grid,
+.m-sub2.m-sub2-grid2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5px;
   padding: 6px 8px;
 }
-.m-sub2.m-sub2-grid[hidden] { display: none; }
-.m-sub2.m-sub2-grid .m-child {
+.m-sub2.m-sub2-grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.m-sub2.m-sub2-grid[hidden],
+.m-sub2.m-sub2-grid2[hidden] { display: none; }
+.m-sub2.m-sub2-grid .m-child,
+.m-sub2.m-sub2-grid2 .m-child {
   padding: 7px 4px;
   min-height: 34px;
   justify-content: center;
@@ -453,7 +465,8 @@ body {
   min-height: 38px;
   padding: 4px 10px;
 }
-.m-sub2.m-sub2-grid .m-child { background: var(--card); border: 1px solid rgb(15 23 42 / .06); }
+.m-sub2.m-sub2-grid .m-child,
+.m-sub2.m-sub2-grid2 .m-child { background: var(--card); border: 1px solid rgb(15 23 42 / .06); }
 .m-link.active { background: rgb(37 99 235 / .11); color: #1e3a8a; font-weight: 700; }
 @media (prefers-color-scheme: dark) {
   .m-item { border-bottom-color: rgb(255 255 255 / .07); }
@@ -461,7 +474,8 @@ body {
   .m-acc-btn[aria-expanded="true"] { color: #93c5fd; background: rgb(96 165 250 / .14); }
   .m-sub { border-left-color: rgb(96 165 250 / .35); }
   .m-sub2 { border-left-color: rgb(255 255 255 / .18); background: rgb(255 255 255 / .04); }
-  .m-sub2.m-sub2-grid .m-child { background: rgb(255 255 255 / .05); border-color: rgb(255 255 255 / .08); }
+  .m-sub2.m-sub2-grid .m-child,
+  .m-sub2.m-sub2-grid2 .m-child { background: rgb(255 255 255 / .05); border-color: rgb(255 255 255 / .08); }
   .m-link.active { background: rgb(96 165 250 / .18); color: #bfdbfe; }
 }
 /* 헤더 아래 얇은 서브 바: 기본정보 1줄 */
@@ -724,14 +738,20 @@ body {
   .ph-dd-panel { min-width: 184px; padding: 5px; }
   .ph-dd-item { min-height: 40px; padding: 8px 10px; font-size: 12.5px; }
 }
-.ph-dd-panel.ph-dd-grid {
+.ph-dd-panel.ph-dd-grid,
+.ph-dd-panel.ph-dd-grid2 {
   display: grid;
   grid-template-columns: repeat(3, minmax(92px, 1fr));
   gap: 4px;
   padding: 8px;
   max-width: min(360px, calc(100vw - 28px));
 }
-.ph-dd-panel.ph-dd-grid .ph-dd-item {
+.ph-dd-panel.ph-dd-grid2 {
+  grid-template-columns: repeat(2, minmax(100px, 1fr));
+  max-width: min(260px, calc(100vw - 28px));
+}
+.ph-dd-panel.ph-dd-grid .ph-dd-item,
+.ph-dd-panel.ph-dd-grid2 .ph-dd-item {
   min-height: 34px;
   padding: 6px 8px;
   gap: 3px;
@@ -739,11 +759,16 @@ body {
   text-align: center;
   font-size: 12.5px;
 }
-.ph-dd-panel.ph-dd-grid .ph-dd-check { display: none; }
+.ph-dd-panel.ph-dd-grid .ph-dd-check,
+.ph-dd-panel.ph-dd-grid2 .ph-dd-check { display: none; }
 @media (max-width: 639px) {
   .ph-dd-panel.ph-dd-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     max-width: min(350px, calc(100vw - 24px));
+  }
+  .ph-dd-panel.ph-dd-grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: min(250px, calc(100vw - 24px));
   }
 }
 .ph-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; margin-left: auto; }
@@ -2980,7 +3005,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
             '<button class="m-link m-group-head" type="button" ' + headAttr + '>' + esc(n.label) + '</button>' +
             '<button class="m-acc-btn" type="button" data-acc-sub="' + gid + '" aria-expanded="false" aria-label="' + attr(n.label) + ' 하위 메뉴 펼치기"><span class="acc-ico" aria-hidden="true">▸</span></button>' +
           '</div>' +
-          '<div class="m-sub2' + (n.children.length > 10 ? ' m-sub2-grid' : '') + '" id="' + gid + '" hidden>' + kids + '</div>' +
+          '<div class="m-sub2' + (n.children.length > 10 ? ' m-sub2-grid' : n.children.length === 10 ? ' m-sub2-grid2' : '') + '" id="' + gid + '" hidden>' + kids + '</div>' +
         '</div>';
       }).join("");
       return '<div class="m-item" data-mtab="' + attr(tid) + '">' +
@@ -3423,7 +3448,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
         '<button class="ph-crumb ph-crumb-dd" type="button" ' + o.navAttrs +
           ' aria-haspopup="true" aria-expanded="false" aria-controls="' + id + '" title="' + attr(o.title || "") + '">' +
           esc(o.label) + '<span class="ph-caret" aria-hidden="true">▾</span></button>' +
-        '<div class="ph-dd" id="' + id + '"><div class="ph-dd-panel' + (o.items.length > 10 ? ' ph-dd-grid' : '') + '" role="menu" aria-label="' + attr(o.aria || (o.label + " 하위 메뉴")) + '">';
+        '<div class="ph-dd" id="' + id + '"><div class="ph-dd-panel' + (o.items.length > 10 ? ' ph-dd-grid' : o.items.length === 10 ? ' ph-dd-grid2' : '') + '" role="menu" aria-label="' + attr(o.aria || (o.label + " 하위 메뉴")) + '">';
       o.items.forEach(function (it) {
         var a = 'data-ph-dd-tab="' + attr(it.tab) + '" data-ph-dd-sub="' + attr(it.sub) + '"';
         if (it.s3) a += ' data-ph-dd-s3="' + attr(it.s3) + '"';
@@ -3712,7 +3737,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
           '<button class="dd-link dd-parent' + (headOn ? " active" : "") + '" type="button" role="menuitem" aria-haspopup="true"' + (headOn ? ' aria-current="true"' : "") + ' ' + attrs + '>' +
             '<span class="dd-lbl">' + esc(n.label) + '</span><span class="dd-arrow" aria-hidden="true">\u203A</span>' +
           '</button>' +
-          '<div class="dd-fly"><div class="dd-flyout' + (n.children.length > 10 ? ' dd-flyout-grid' : '') + '" role="menu" aria-label="' + attr(n.label) + ' 하위 메뉴">' +
+          '<div class="dd-fly"><div class="dd-flyout' + (n.children.length > 10 ? ' dd-flyout-grid' : n.children.length === 10 ? ' dd-flyout-grid2' : '') + '" role="menu" aria-label="' + attr(n.label) + ' 하위 메뉴">' +
             n.children.map(function (c) {
               var on = ddActive(tab.id, c.sub, c.groupName, c.sub3);
               var a = 'data-menu-tab="' + tid + '" data-menu-sub="' + attr(c.sub) + '"';
