@@ -1977,6 +1977,7 @@ main { min-width: 0; }
 .subview.active, .sub3view.active { display: flex; }
 .sub3-group { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .card > .lab-card + .lab-card { margin-top: 10px; }
+.card > .fac-card + .fac-card { margin-top: 10px; }
 .card > .lab-card { background: var(--fill); }
 .badge {
   display: inline-block;
@@ -2183,8 +2184,8 @@ main { min-width: 0; }
     return h + '</div>';
   }
 
-  function facHtml(f) {
-    var h = '<article class="fac-card"' + (f.cats ? ' data-cats="' + attr(f.cats) + '"' : '') + '>';
+  function facCardHtml(f, anchorId) {
+    var h = '<article class="fac-card"' + (anchorId ? ' id="' + attr(anchorId) + '"' : '') + (f.cats ? ' data-cats="' + attr(f.cats) + '"' : '') + '>';
     h += '<div class="fac-head"><div class="fac-who">' +
          '<div class="fac-name">' + f.name + (f.pos ? '<span class="fac-pos">' + f.pos + '</span>' : '') + '</div>' +
          '<div class="fac-org">' + f.org + '</div></div>';
@@ -2197,7 +2198,8 @@ main { min-width: 0; }
     h += '</div>';
     if (f.tags && f.tags.length) {
       h += '<div class="fac-tags">' + f.tags.map(function (t) {
-        return '<span class="fac-tag' + (t.rec ? ' rec' : '') + '">' + t.text + '</span>';
+        var o = (typeof t === "string") ? { text: t, rec: false } : t;
+        return '<span class="fac-tag' + (o.rec ? ' rec' : '') + '">' + o.text + '</span>';
       }).join("") + '</div>';
     }
     h += '<p class="fac-desc">' + f.desc + '</p>';
@@ -2207,26 +2209,25 @@ main { min-width: 0; }
     return h;
   }
 
+  function facHtml(f) {
+    return facCardHtml(f, null);
+  }
+
+  /* UNIST 추천랩실 하단 추천 교수 상세 카드 — tab1 교수 상세 카드(fac)와 같은 6칸+3단 박스+랩 홈페이지 레이아웃으로 렌더한다. */
   function labHtml(l) {
-    var h = '<article class="lab-card"' + (l.id ? ' id="' + attr(l.id) + '"' : '') + '>';
-    h += '<div class="lab-head"><div class="lab-who">' +
-         '<div class="lab-name">' + l.name + (l.pos ? '<span class="lab-pos">' + l.pos + '</span>' : '') + '</div>' +
-         '<div class="lab-org">' + l.org + '</div></div>';
-    if (l.rank) h += '<span class="lab-rank' + (l.rankAlt ? ' alt' : '') + '">' + l.rank + '</span>';
-    h += '</div>';
-    h += '<div class="lab-tags">' + l.tags.map(function (t) { return '<span class="lab-tag">' + t + '</span>'; }).join("") + '</div>';
-    h += '<p class="lab-desc">' + l.desc + '</p>';
-    if (l.stats && l.stats.length) h += statsHtml(l.stats);
-    if (l.fitGrid) {
-      h += '<div class="fit-grid">' + l.fitGrid.map(function (bx) {
-        return '<div class="fit-box"><span class="fit-label' + (bx.kind ? ' ' + bx.kind : '') + '">' + bx.label + '</span>' +
-               '<ul>' + bx.items.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul></div>';
-      }).join("") + '</div>';
+    if (!l) return "";
+    var f = l;
+    if (!f.fit && !f.warn && !f.contact && f.fitGrid) {
+      f = {};
+      Object.keys(l).forEach(function (k) { f[k] = l[k]; });
+      f.fit = []; f.warn = []; f.contact = [];
+      l.fitGrid.forEach(function (bx) {
+        if (bx.kind === "good") f.fit = bx.items || [];
+        else if (bx.kind === "gap") f.warn = bx.items || [];
+        else if (bx.kind === "plan") f.contact = bx.items || [];
+      });
     }
-    if (l.fit) h += '<p class="fac-fit">' + l.fit + '</p>';
-    if (l.warn) h += '<p class="fac-warn">' + l.warn + '</p>';
-    h += '</article>';
-    return h;
+    return facCardHtml(f, l.id || null);
   }
 
   function tableInner(b) {
