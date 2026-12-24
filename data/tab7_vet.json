@@ -431,7 +431,7 @@
       },
       {
        "t": "t3table",
-       "cls": "t3-table",
+       "cls": "t3table round-table",
        "aria": "필기·면접 과목별 정리",
        "head": [
         "과목",
