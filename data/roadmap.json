@@ -222,7 +222,7 @@
      },
      {
       "t": "t3table",
-      "cls": "t3-table",
+      "cls": "t3-table round-table",
       "aria": "3대 루트 비교",
       "head": [
        "루트",
