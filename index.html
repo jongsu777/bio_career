@@ -1217,6 +1217,56 @@ main { min-width: 0; }
   font-weight: 600;
   line-height: 1.4;
 }
+/* 가로형 행 배치(stats layout:"rows") — 왼쪽 고정폭 굵은 라벨 + 오른쪽 넓은 내용, 행 사이 얇은 구분선 */
+.stat-grid.rows {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin-top: 12px;
+  border-top: 1px solid rgb(15 23 42 / .10);
+  border-bottom: 1px solid rgb(15 23 42 / .10);
+}
+.stat-grid.rows .stat {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  column-gap: 20px;
+  align-items: start;
+  background: transparent;
+  border-radius: 0;
+  padding: 12px 2px;
+  border-bottom: 1px solid rgb(15 23 42 / .07);
+}
+.stat-grid.rows .stat:last-child { border-bottom: 0; }
+.stat-grid.rows .stat .k {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.55;
+  margin: 0;
+  padding-top: 1px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.stat-grid.rows .stat .v {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.65;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@media (prefers-color-scheme: dark) {
+  .stat-grid.rows { border-top-color: rgb(255 255 255 / .14); border-bottom-color: rgb(255 255 255 / .14); }
+  .stat-grid.rows .stat { border-bottom-color: rgb(255 255 255 / .09); }
+}
+@media (max-width: 640px) {
+  .stat-grid.rows .stat {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3px;
+    padding: 11px 1px;
+  }
+  .stat-grid.rows .stat .k { font-size: 12px; color: var(--quiet); padding-top: 0; }
+  .stat-grid.rows .stat .v { font-size: 13px; line-height: 1.6; }
+}
 .school-section { margin-top: 12px; }
 .ss-label {
   font-size: 12px;
@@ -2146,8 +2196,12 @@ main { min-width: 0; }
   /* =====================================================================
      렌더러 — JSON 블록 → HTML 문자열
      ===================================================================== */
-  function statsHtml(items) {
-    return '<div class="stat-grid">' + (items || []).map(function (kv) {
+  function statsHtml(items, opts) {
+    opts = opts || {};
+    var gridCls = "stat-grid";
+    if (opts.layout === "rows") gridCls += " rows";
+    else if (opts.cls) gridCls += " " + attr(opts.cls);
+    return '<div class="' + gridCls + '">' + (items || []).map(function (kv) {
       return '<div class="stat"><div class="k">' + kv[0] + '</div><div class="v">' + kv[1] + '</div></div>';
     }).join("") + '</div>';
   }
@@ -2325,7 +2379,7 @@ main { min-width: 0; }
     if (t === "h2" || t === "h3") {
       return '<' + t + ' class="' + attr(b.cls) + '"' + (b.style ? ' style="' + attr(b.style) + '"' : '') + '>' + b.html + '</' + t + '>';
     }
-    if (t === "stats") return statsHtml(b.items);
+    if (t === "stats") return statsHtml(b.items, b);
     if (t === "list") {
       var cls = b.cls || ("dots" + (b.warn ? " warn" : ""));
       return '<ul class="' + attr(cls) + '"' + (b.style ? ' style="' + attr(b.style) + '"' : '') + '>' +

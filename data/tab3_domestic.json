@@ -42,6 +42,7 @@
       },
       {
        "t": "stats",
+       "layout": "rows",
        "items": [
         [
          "모집 과정",
