@@ -46,9 +46,9 @@
   {
    "id": "postdoc",
    "label": [
-    "미포닥"
+    "미국포닥과정"
    ],
-   "ariaLabel": "미포닥",
+   "ariaLabel": "미국포닥과정",
    "panelId": "panelPostdoc",
    "file": "tab5_postdoc"
   },

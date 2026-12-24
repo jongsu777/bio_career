@@ -1,9 +1,9 @@
 {
  "id": "postdoc",
  "panelId": "panelPostdoc",
- "ariaLabel": "미포닥",
+ "ariaLabel": "미국포닥과정",
  "subbar": {
-  "aria": "미포닥 보기",
+  "aria": "미국포닥과정 보기",
   "items": [
    {
     "id": "routes",

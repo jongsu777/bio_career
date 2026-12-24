@@ -996,7 +996,7 @@
       },
       {
        "t": "golink",
-       "label": "「미포닥」 탭에서 3루트 → 미국 포닥 비교 보기",
+       "label": "「미국포닥과정」 탭에서 3루트 → 미국 포닥 비교 보기",
        "tab": "postdoc",
        "sub": "routes",
        "alt": true
