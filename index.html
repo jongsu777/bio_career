@@ -155,7 +155,7 @@ body {
   .tab-btn.active { color: #93c5fd; }
   .tab-btn.active::after { background: #60a5fa; }
 }
-/* ===== PC 마우스 호버 드롭다운 (2·3차 메뉴) ===== */
+/* ===== PC 마우스 호버: 2차 세로 드롭다운 → 3차 옆 플라이아웃 ===== */
 .nav-dropdown {
   position: absolute;
   top: 100%;
@@ -165,8 +165,10 @@ body {
   border: 1px solid rgb(15 23 42 / .10);
   border-radius: 16px;
   box-shadow: 0 22px 48px rgb(15 23 42 / .18), 0 2px 6px rgb(15 23 42 / .06);
-  padding: 10px;
-  min-width: 200px;
+  padding: 8px;
+  width: max-content;
+  min-width: 210px;
+  max-width: min(300px, calc(100vw - 24px));
 }
 /* 헤더(서브바 포함)와 드롭다운 사이의 투명한 호버 브리지 */
 .nav-dropdown::before {
@@ -178,12 +180,10 @@ body {
   height: 48px;
 }
 .nav-dropdown[hidden] { display: none; }
-.nav-dropdown.simple { width: max-content; max-width: min(320px, calc(100vw - 24px)); }
-.nav-dropdown.mega { width: min(1040px, calc(100vw - 24px)); padding: 16px 18px; }
 @media (prefers-color-scheme: dark) {
   .nav-dropdown { border-color: rgb(255 255 255 / .12); box-shadow: 0 22px 48px rgb(0 0 0 / .5); }
 }
-.dd-list { display: flex; flex-direction: column; gap: 2px; min-width: 190px; }
+.dd-list { display: flex; flex-direction: column; gap: 2px; min-width: 194px; }
 .dd-link {
   appearance: none;
   border: none;
@@ -208,43 +208,54 @@ body {
 }
 .dd-link:hover { background: var(--fill); }
 .dd-link.active { background: rgb(37 99 235 / .10); color: #1e3a8a; font-weight: 700; }
-.dd-mega { display: flex; flex-direction: column; gap: 12px; }
-.dd-toprow { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid rgb(15 23 42 / .08); }
-.dd-toplink { background: var(--fill); width: auto; min-height: 38px; padding: 0 14px; border-radius: 999px; font-weight: 700; }
-.dd-toplink:hover { background: var(--key); color: var(--on-key); }
-.dd-toplink.active { background: #2563eb; color: #ffffff; }
-.dd-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 18px; align-items: start; }
-.dd-cols.single { grid-template-columns: minmax(0, 1fr); }
-.dd-col { min-width: 0; }
-.dd-group-head {
-  appearance: none;
-  border: none;
-  background: transparent;
-  width: 100%;
-  text-align: left;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .02em;
-  color: var(--quiet);
-  min-height: 32px;
-  padding: 6px 8px 6px 0;
-  margin: 0 0 6px;
-  border-bottom: 1px solid rgb(15 23 42 / .08);
-  border-radius: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 4px;
+/* 2차 항목(3차 있음) + 화살표 + 옆으로 열리는 3차 플라이아웃 */
+.dd-item { position: relative; }
+.dd-item > .dd-parent { justify-content: space-between; gap: 10px; }
+.dd-lbl { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.dd-arrow { flex: 0 0 auto; font-size: 15px; line-height: 1; color: var(--faint); font-weight: 700; }
+.dd-item:hover > .dd-parent,
+.dd-item:focus-within > .dd-parent { background: var(--fill); }
+.dd-item:hover > .dd-parent.active,
+.dd-item:focus-within > .dd-parent.active { background: rgb(37 99 235 / .10); }
+.dd-item:hover > .dd-parent .dd-arrow,
+.dd-item:focus-within > .dd-parent .dd-arrow { color: #1e3a8a; }
+.dd-fly {
+  display: none;
+  position: absolute;
+  left: 100%;
+  top: -8px;
+  padding-left: 6px; /* 시각적 간격 + 호버 브리지 */
+  z-index: 2;
 }
-.dd-group-head::after { content: "\203A"; font-size: 14px; line-height: 1; }
-.dd-group-head:hover, .dd-group-head.active { color: #1e3a8a; }
-.dd-children { display: grid; grid-template-columns: repeat(auto-fit, minmax(114px, 1fr)); gap: 2px 4px; }
-.dd-children .dd-link { min-height: 38px; padding: 6px 10px; }
+.dd-item:hover > .dd-fly,
+.dd-item:focus-within > .dd-fly { display: block; }
+.dd-item.flip > .dd-fly { left: auto; right: 100%; padding-left: 0; padding-right: 6px; }
+.dd-flyout {
+  background: var(--card);
+  border: 1px solid rgb(15 23 42 / .10);
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgb(15 23 42 / .16), 0 2px 6px rgb(15 23 42 / .06);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  min-width: 190px;
+  max-width: 280px;
+  max-height: 70vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.dd-flyout .dd-link { min-height: 38px; padding: 7px 11px; }
 @media (prefers-color-scheme: dark) {
-  .dd-link.active, .dd-group-head:hover, .dd-group-head.active { color: #93c5fd; }
-  .dd-link.active { background: rgb(96 165 250 / .16); }
-  .dd-toprow, .dd-group-head { border-color: rgb(255 255 255 / .1); }
+  .dd-link.active { color: #93c5fd; background: rgb(96 165 250 / .16); }
+  .dd-item:hover > .dd-parent,
+  .dd-item:focus-within > .dd-parent { background: rgb(255 255 255 / .07); }
+  .dd-item:hover > .dd-parent.active,
+  .dd-item:focus-within > .dd-parent.active { background: rgb(96 165 250 / .16); }
+  .dd-item:hover > .dd-parent .dd-arrow,
+  .dd-item:focus-within > .dd-parent .dd-arrow { color: #93c5fd; }
+  .dd-flyout { border-color: rgb(255 255 255 / .12); box-shadow: 0 18px 40px rgb(0 0 0 / .5); }
 }
 @media (max-width: 899px) {
   .nav-dropdown { display: none !important; }
@@ -2468,7 +2479,7 @@ main { min-width: 0; }
       });
       $$("[data-menu-sub]").forEach(function (el) {
         var tabId = el.dataset.menuTab, sub = el.dataset.menuSub;
-        var isHead = el.classList.contains("dd-group-head") || el.classList.contains("m-group-head");
+        var isHead = el.classList.contains("dd-parent") || el.classList.contains("m-group-head");
         var on;
         if (isHead) on = (curTab === tabId && curSub === sub);
         else if (el.dataset.menuSub3) on = (curTab === tabId && curSub === sub && cur3[el.dataset.menuGroup] === el.dataset.menuSub3);
@@ -2537,38 +2548,46 @@ main { min-width: 0; }
     }
     function dropdownHtml(tab) {
       var tid = attr(tab.id);
-      if (!tab.mega) {
-        return '<div class="dd-list" role="menu">' + tab.nodes.map(function (n) {
+      var h = '<div class="dd-list" role="menu">';
+      tab.nodes.forEach(function (n) {
+        if (n.type === "link") {
           var on = ddActive(tab.id, n.sub, null, null);
-          return '<button class="dd-link' + (on ? " active" : "") + '" type="button" role="menuitem"' + (on ? ' aria-current="true"' : "") +
-                 ' data-menu-tab="' + tid + '" data-menu-sub="' + attr(n.sub) + '">' + esc(n.label) + '</button>';
-        }).join("") + '</div>';
-      }
-      var topLinks = tab.nodes.filter(function (n) { return n.type === "link"; });
-      var groups = tab.nodes.filter(function (n) { return n.type === "group"; });
-      var h = '<div class="dd-mega" role="menu">';
-      if (topLinks.length) {
-        h += '<div class="dd-toprow">' + topLinks.map(function (n) {
-          var on = ddActive(tab.id, n.sub, null, null);
-          return '<button class="dd-link dd-toplink' + (on ? " active" : "") + '" type="button" role="menuitem"' + (on ? ' aria-current="true"' : "") +
-                 ' data-menu-tab="' + tid + '" data-menu-sub="' + attr(n.sub) + '">' + esc(n.label) + '</button>';
-        }).join("") + '</div>';
-      }
-      h += '<div class="dd-cols' + (groups.length === 1 ? ' single' : '') + '">' + groups.map(function (g) {
-        var headOn = ddActive(tab.id, g.sub, null, null);
-        var attrs = 'data-menu-tab="' + tid + '" data-menu-sub="' + attr(g.sub) + '"';
-        if (g.groupName) attrs += ' data-menu-group="' + attr(g.groupName) + '" data-menu-sub3="' + attr(g.sub3) + '"';
-        var col = '<div class="dd-col">' +
-          '<button class="dd-group-head' + (headOn ? " active" : "") + '" type="button" role="menuitem"' + (headOn ? ' aria-current="true"' : "") + ' ' + attrs + '>' + esc(g.label) + '</button>' +
-          '<div class="dd-children">' + g.children.map(function (c) {
-            var on = ddActive(tab.id, c.sub, c.groupName, c.sub3);
-            var a = 'data-menu-tab="' + tid + '" data-menu-sub="' + attr(c.sub) + '"';
-            if (c.sub3) a += ' data-menu-group="' + attr(c.groupName) + '" data-menu-sub3="' + attr(c.sub3) + '"';
-            return '<button class="dd-link' + (on ? " active" : "") + '" type="button" role="menuitem"' + (on ? ' aria-current="true"' : "") + ' ' + a + '>' + esc(c.label) + '</button>';
-          }).join("") + '</div></div>';
-        return col;
-      }).join("") + '</div></div>';
-      return h;
+          h += '<button class="dd-link' + (on ? " active" : "") + '" type="button" role="menuitem"' + (on ? ' aria-current="true"' : "") +
+               ' data-menu-tab="' + tid + '" data-menu-sub="' + attr(n.sub) + '">' + esc(n.label) + '</button>';
+          return;
+        }
+        var headOn = ddActive(tab.id, n.sub, null, null);
+        var attrs = 'data-menu-tab="' + tid + '" data-menu-sub="' + attr(n.sub) + '"';
+        if (n.groupName) attrs += ' data-menu-group="' + attr(n.groupName) + '" data-menu-sub3="' + attr(n.sub3) + '"';
+        h += '<div class="dd-item has-sub">' +
+          '<button class="dd-link dd-parent' + (headOn ? " active" : "") + '" type="button" role="menuitem" aria-haspopup="true"' + (headOn ? ' aria-current="true"' : "") + ' ' + attrs + '>' +
+            '<span class="dd-lbl">' + esc(n.label) + '</span><span class="dd-arrow" aria-hidden="true">\u203A</span>' +
+          '</button>' +
+          '<div class="dd-fly"><div class="dd-flyout" role="menu" aria-label="' + attr(n.label) + ' 하위 메뉴">' +
+            n.children.map(function (c) {
+              var on = ddActive(tab.id, c.sub, c.groupName, c.sub3);
+              var a = 'data-menu-tab="' + tid + '" data-menu-sub="' + attr(c.sub) + '"';
+              if (c.sub3) a += ' data-menu-group="' + attr(c.groupName) + '" data-menu-sub3="' + attr(c.sub3) + '"';
+              return '<button class="dd-link' + (on ? " active" : "") + '" type="button" role="menuitem"' + (on ? ' aria-current="true"' : "") + ' ' + a + '>' + esc(c.label) + '</button>';
+            }).join("") +
+          '</div></div></div>';
+      });
+      return h + '</div>';
+    }
+    function updateFlyoutSide(item) {
+      if (!item) return;
+      var fly = item.querySelector(".dd-fly");
+      if (!fly) return;
+      fly.style.display = "block";
+      fly.style.visibility = "hidden";
+      var w = fly.offsetWidth;
+      fly.style.display = "";
+      fly.style.visibility = "";
+      var r = item.getBoundingClientRect();
+      var spaceRight = window.innerWidth - r.right;
+      var spaceLeft = r.left;
+      var flip = spaceRight < w + 16 && spaceLeft > w + 16;
+      item.classList.toggle("flip", flip);
     }
     function closeDropdown() {
       if (!dd) return;
@@ -2589,21 +2608,17 @@ main { min-width: 0; }
       clearTimeout(ddTimer);
       if (ddTabId !== tabId) {
         dd.innerHTML = dropdownHtml(tab);
-        dd.className = "nav-dropdown " + (tab.mega ? "mega" : "simple");
+        dd.className = "nav-dropdown";
         ddTabId = tabId;
       }
       dd.hidden = false;
-      if (tab.mega) {
-        dd.style.left = "50%";
-      } else {
-        var btn = item ? item.querySelector(".tab-btn") : null;
-        var rect = btn ? btn.getBoundingClientRect() : null;
-        var hw = dd.offsetWidth;
-        var cx = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
-        if (hw + 16 > window.innerWidth) cx = window.innerWidth / 2;
-        else cx = Math.max(hw / 2 + 8, Math.min(window.innerWidth - hw / 2 - 8, cx));
-        dd.style.left = cx + "px";
-      }
+      var btn = item ? item.querySelector(".tab-btn") : null;
+      var rect = btn ? btn.getBoundingClientRect() : null;
+      var hw = dd.offsetWidth;
+      var cx = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      if (hw + 16 > window.innerWidth) cx = window.innerWidth / 2;
+      else cx = Math.max(hw / 2 + 8, Math.min(window.innerWidth - hw / 2 - 8, cx));
+      dd.style.left = cx + "px";
       $$(".nav-item", nav).forEach(function (it) {
         var b = it.querySelector(".tab-btn");
         if (b) b.setAttribute("aria-expanded", it.dataset.navTab === tabId ? "true" : "false");
@@ -2628,6 +2643,10 @@ main { min-width: 0; }
     if (dd) {
       dd.addEventListener("mouseenter", function () { clearTimeout(ddTimer); });
       dd.addEventListener("mouseleave", scheduleCloseDropdown);
+      dd.addEventListener("mouseover", function (e) {
+        var item = e.target && e.target.closest ? e.target.closest(".dd-item.has-sub") : null;
+        if (item) updateFlyoutSide(item);
+      });
       dd.addEventListener("keydown", function (e) {
         if (e.key !== "Escape") return;
         closeDropdown();
