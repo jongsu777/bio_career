@@ -3233,6 +3233,10 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
 
     function renderPageActions() {
       if (!phActionsEl) return;
+      if (curTab === "home") {
+        phActionsEl.innerHTML = "";
+        return;
+      }
       var backDisabled = !historyCanBack() && !backFallback();
       var lt = listTargetForPage();
       var h = '<button class="ph-btn" type="button" data-ph-back="1"' + (backDisabled ? ' disabled' : '') +
