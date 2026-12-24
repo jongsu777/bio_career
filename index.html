@@ -3787,9 +3787,18 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
         phDdClose();
       }
 
-      // 드롭다운/드로어의 2·3차 메뉴 항목 클릭 → 해당 뷰로 이동
+      // 드롭다운/드로어의 2·3차 메뉴 항목 클릭 → 모바일 2차 그룹(.m-group-head)은 하위 메뉴 토글, 최종 항목만 이동
       var mi = t.closest("[data-menu-sub]");
       if (mi) {
+        if (mi.classList.contains("m-group-head")) {
+          var mGrp = mi.closest(".m-group");
+          var mSub2 = mGrp ? mGrp.querySelector(".m-sub2") : null;
+          var mAccSub = mGrp ? mGrp.querySelector("[data-acc-sub]") : null;
+          if (mSub2 && mAccSub) {
+            toggleAcc(mAccSub, mSub2, false);
+            return;
+          }
+        }
         var mt = mi.dataset.menuTab, ms = mi.dataset.menuSub;
         var m3 = mi.dataset.menuSub3 || null;
         navigateTo(mt, ms, m3);
@@ -3798,6 +3807,15 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
 
       var tabBtn = t.closest(".tab-btn[data-tab]");
       if (tabBtn) {
+        if (tabBtn.classList.contains("m-tab-btn")) {
+          var mIt = tabBtn.closest(".m-item");
+          var mSubBox = mIt ? mIt.querySelector(".m-sub") : null;
+          var mAccTop = mIt ? mIt.querySelector("[data-acc-top]") : null;
+          if (mSubBox && mAccTop && mSubBox.children.length > 0) {
+            toggleAcc(mAccTop, mSubBox, true);
+            return;
+          }
+        }
         var tt = tabBtn.dataset.tab;
         navigateTo(tt, defaultSub[tt], null);
         return;
