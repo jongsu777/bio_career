@@ -268,101 +268,105 @@
        ]
       },
       {
-       "t": "pdgrid",
-       "groups": [
+       "t": "table",
+       "cls": "fac-table",
+       "wrap": "tbl-wrap",
+       "head": [
+        "대학",
+        "모집 (일반·학사)",
+        "공인영어 최저",
+        "전형 (배점·필기·면접)",
+        "2027 경쟁률"
+       ],
+       "rows": [
         {
-         "domain": "2027 최종요강",
-         "items": [
-          {
-           "name": "강원대",
-           "org": "일반 9 · 학사 1 · 일반 26.89:1 · 학사 25:1",
-           "why": "<b>영어</b> TOEIC 850 · TEPS 336 · TOEFL 98<br><b>전형</b> 1단계 영어 100(10배수) → 2단계 영어 30 + 필기 70(일반생물 25 + 일반화학 25, 60분) · 면접 없음",
-           "goto": {
-            "tab": "vet",
-            "sub": "knu_gw"
-           }
-          },
-          {
-           "name": "건국대",
-           "org": "일반 2 · 학사 2 · 일반 45:1",
-           "why": "<b>영어</b> 없음(자체 필기 영어 20문항)<br><b>전형</b> 1단계 필기 100(영어 20 + 수학 20, 60분, 7배수) → 2단계 필기 70 + 서류 30 · 면접 없음",
-           "goto": {
-            "tab": "vet",
-            "sub": "konkuk"
-           }
-          },
-          {
-           "name": "경북대",
-           "org": "일반 4 · 학사 최대 2 · 일반 50:1 · 학사 지원 76명",
-           "why": "<b>영어</b> 최저 없음(TOEIC·TEPS·TOEFL iBT)<br><b>전형</b> 1단계 영어 100 + GPA 50 → 2단계 + 면접 100(생명과학 자료조서 후 구술) · 필기 없음",
-           "goto": {
-            "tab": "vet",
-            "sub": "knu"
-           }
-          },
-          {
-           "name": "경상국립대",
-           "org": "일반 7 · 학사 최대 2 · 일반 40:1 · 학사 25:1",
-           "why": "<b>영어</b> TOEIC 900 · TEPS 370 · TOEFL 105<br><b>전형</b> 1단계 필기 50 + 영어 20(5배수) → 최종 필기 50 + 면접 25 + 전공이수능력 15 + GPA 10",
-           "goto": {
-            "tab": "vet",
-            "sub": "gnu"
-           }
-          },
-          {
-           "name": "서울대",
-           "org": "학사 1 (일반 미모집) · 학사 32:1",
-           "why": "<b>영어</b> TEPS 327 · TOEFL 96(5.0)<br><b>전형</b> 1단계 영어 60 + 서류 40(10배수) → 2단계 필기(생물학) 60 + 면접·구술 40",
-           "goto": {
-            "tab": "vet",
-            "sub": "snu"
-           }
-          },
-          {
-           "name": "전남대",
-           "org": "일반 11 · 학사 2 · 일반 23.82:1 · 학사 22:1",
-           "why": "<b>영어</b> 최저 없음(TOEIC·TEPS·TOEFL iBT)<br><b>전형</b> 1단계 영어 30 + GPA 10(12배수) → 2단계 + 필기(수의학개론) 30(3배수) → 3단계 + 면접 30",
-           "goto": {
-            "tab": "vet",
-            "sub": "jnu"
-           }
-          },
-          {
-           "name": "전북대",
-           "org": "일반 11 · 학사 2 · 일반 20.17:1 · 학사 23:1",
-           "why": "<b>영어</b> 최저 없음(NEW TEPS·TOEIC·TOEFL iBT)<br><b>전형</b> 1단계 GPA 20 + 영어 80(5배수) → 2단계 + 필답(생물 40 + 화학 40, 50분) 80 + 면접 20",
-           "goto": {
-            "tab": "vet",
-            "sub": "jbnu"
-           }
-          },
-          {
-           "name": "제주대",
-           "org": "일반 4 · 학사 1 · 일반 35.25:1 · 학사 32:1",
-           "why": "<b>영어</b> 필수 제출(최저 기준 없음)<br><b>전형</b> 1단계 GPA 50 + 영어 50(일반 5배수·학사 10배수) → 2단계 1단계 40 + 필기(수의학개론 30문항, 50분) 30 + 면접 30",
-           "goto": {
-            "tab": "vet",
-            "sub": "jeju"
-           }
-          },
-          {
-           "name": "충남대",
-           "org": "학사 2 (일반 미모집) · 학사 90:1",
-           "why": "<b>영어</b> TOEIC 381 · TEPS 163 · TOEFL 36<br><b>전형</b> 1단계 영어 50(20배수) → 2단계 + 필답(생명과학, 60분) 50(3배수) → 3단계 면접 P/F",
-           "goto": {
-            "tab": "vet",
-            "sub": "cnu"
-           }
-          },
-          {
-           "name": "충북대",
-           "org": "일반 5 (학사 미모집) · 일반 18.2:1",
-           "why": "<b>영어</b> TEPS 370 · TOEFL 92 (TOEIC 미반영)<br><b>전형</b> 1단계 영어 60 단독 → 2단계 영어 60 + 면접·전공구술 20 + 전공필기 20",
-           "goto": {
-            "tab": "vet",
-            "sub": "cbnu"
-           }
-          }
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"vet\" data-goto-sub=\"knu_gw\">강원대<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "일반 9",
+          "TOEIC 850 · TEPS 336 · TOEFL 98",
+          "1단계 영어 100(10배수) → 2단계 영어 30 + 필기 70(일반생물 25 + 일반화학 25, 60분) · 면접 없음",
+          "학사 1 · 일반 26.89:1 · 학사 25:1"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"vet\" data-goto-sub=\"konkuk\">건국대<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "일반 2",
+          "없음(자체 필기 영어 20문항)",
+          "1단계 필기 100(영어 20 + 수학 20, 60분, 7배수) → 2단계 필기 70 + 서류 30 · 면접 없음",
+          "학사 2 · 일반 45:1"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"vet\" data-goto-sub=\"knu\">경북대<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "일반 4",
+          "최저 없음(TOEIC·TEPS·TOEFL iBT)",
+          "1단계 영어 100 + GPA 50 → 2단계 + 면접 100(생명과학 자료조서 후 구술) · 필기 없음",
+          "학사 최대 2 · 일반 50:1 · 학사 지원 76명"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"vet\" data-goto-sub=\"gnu\">경상국립대<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "일반 7",
+          "TOEIC 900 · TEPS 370 · TOEFL 105",
+          "1단계 필기 50 + 영어 20(5배수) → 최종 필기 50 + 면접 25 + 전공이수능력 15 + GPA 10",
+          "학사 최대 2 · 일반 40:1 · 학사 25:1"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"vet\" data-goto-sub=\"snu\">서울대<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "학사 1 (일반 미모집)",
+          "TEPS 327 · TOEFL 96(5.0)",
+          "1단계 영어 60 + 서류 40(10배수) → 2단계 필기(생물학) 60 + 면접·구술 40",
+          "학사 32:1"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"vet\" data-goto-sub=\"jnu\">전남대<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "일반 11",
+          "최저 없음(TOEIC·TEPS·TOEFL iBT)",
+          "1단계 영어 30 + GPA 10(12배수) → 2단계 + 필기(수의학개론) 30(3배수) → 3단계 + 면접 30",
+          "학사 2 · 일반 23.82:1 · 학사 22:1"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"vet\" data-goto-sub=\"jbnu\">전북대<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "일반 11",
+          "최저 없음(NEW TEPS·TOEIC·TOEFL iBT)",
+          "1단계 GPA 20 + 영어 80(5배수) → 2단계 + 필답(생물 40 + 화학 40, 50분) 80 + 면접 20",
+          "학사 2 · 일반 20.17:1 · 학사 23:1"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"vet\" data-goto-sub=\"jeju\">제주대<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "일반 4",
+          "필수 제출(최저 기준 없음)",
+          "1단계 GPA 50 + 영어 50(일반 5배수·학사 10배수) → 2단계 1단계 40 + 필기(수의학개론 30문항, 50분) 30 + 면접 30",
+          "학사 1 · 일반 35.25:1 · 학사 32:1"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"vet\" data-goto-sub=\"cnu\">충남대<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "학사 2 (일반 미모집)",
+          "TOEIC 381 · TEPS 163 · TOEFL 36",
+          "1단계 영어 50(20배수) → 2단계 + 필답(생명과학, 60분) 50(3배수) → 3단계 면접 P/F",
+          "학사 90:1"
+         ]
+        },
+        {
+         "cells": [
+          "<button class=\"prof-link\" type=\"button\" data-goto-tab=\"vet\" data-goto-sub=\"cbnu\">충북대<span class=\"prof-arrow\" aria-hidden=\"true\">›</span></button>",
+          "일반 5 (학사 미모집)",
+          "TEPS 370 · TOEFL 92 (TOEIC 미반영)",
+          "1단계 영어 60 단독 → 2단계 영어 60 + 면접·전공구술 20 + 전공필기 20",
+          "일반 18.2:1"
          ]
         }
        ]
