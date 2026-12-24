@@ -476,6 +476,24 @@ body {
     border-left-color: #60a5fa;
   }
 }
+/* ===== 스크롤 시 Page Header까지 상단 고정(데스크톱·태블릿 ≥769px): 메뉴바+기본정보 바로 아래에 붙고 그 아래 본문만 스크롤 =====
+   불투명 배경(--ground)으로 뒤로 지나가는 본문 글자가 비치지 않게 하며, z-index는 본문 카드보다 높고 상단 메뉴 드롭다운(.site-header:100)보다 낮다. */
+@media (min-width: 769px) {
+  .ph-sticky {
+    position: sticky;
+    top: calc(var(--site-header-h, 0px) - 1px);
+    z-index: 50;
+    background: var(--ground);
+    margin: 0 -20px -14px;
+    padding: 0 20px 14px;
+  }
+}
+@media (min-width: 769px) and (max-width: 899px) {
+  .ph-sticky { margin: 0 -14px -14px; padding: 0 14px 14px; }
+}
+@media (max-width: 768px) {
+  .ph-sticky { position: static; }
+}
 .ph-top {
   display: flex;
   align-items: flex-start;
@@ -2163,14 +2181,16 @@ main { min-width: 0; }
 
 <div class="wrap">
 
-  <section class="page-header" id="pageHeader" aria-label="현재 페이지">
-    <div class="ph-top">
-      <nav class="ph-crumbs" id="phCrumbs" aria-label="현재 위치"></nav>
-      <div class="ph-actions" id="phActions"></div>
-    </div>
-    <h2 class="ph-title" id="phTitle"></h2>
-    <p class="ph-sub" id="phSub"></p>
-  </section>
+  <div class="ph-sticky" id="phSticky">
+    <section class="page-header" id="pageHeader" aria-label="현재 페이지">
+      <div class="ph-top">
+        <nav class="ph-crumbs" id="phCrumbs" aria-label="현재 위치"></nav>
+        <div class="ph-actions" id="phActions"></div>
+      </div>
+      <h2 class="ph-title" id="phTitle"></h2>
+      <p class="ph-sub" id="phSub"></p>
+    </section>
+  </div>
 
   <section class="road-panel" id="roadPanel" hidden aria-label="2026~2029 준비 로드맵과 실행 체크리스트"></section>
 
@@ -3865,7 +3885,20 @@ main { min-width: 0; }
     document.addEventListener("focusin", function (e) {
       if (phDdOpenWrap && !phDdOpenWrap.contains(e.target)) phDdClose();
     });
+    /* 고정 Page Header(.ph-sticky)의 top 기준: 상단 고정 사이트 헤더(메뉴바+기본정보 줄)의 실제 높이를 CSS 변수로 반영 */
+    var siteHeaderEl = $("#siteHeader");
+    function syncSiteHeaderH() {
+      if (!siteHeaderEl) return;
+      var hh = siteHeaderEl.getBoundingClientRect().height;
+      document.documentElement.style.setProperty("--site-header-h", hh + "px");
+    }
+    syncSiteHeaderH();
+    if (siteHeaderEl && window.ResizeObserver) {
+      try { new ResizeObserver(syncSiteHeaderH).observe(siteHeaderEl); } catch (e) {}
+    }
+    window.addEventListener("load", syncSiteHeaderH);
     window.addEventListener("resize", function () {
+      syncSiteHeaderH();
       if (window.innerWidth >= 900 && mobileNav.classList.contains("open")) setMenu(false, false);
       if (dd && !dd.hidden) closeDropdown();
       phDdClose();
