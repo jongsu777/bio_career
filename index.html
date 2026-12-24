@@ -2558,7 +2558,7 @@ main { min-width: 0; }
         var headOn = ddActive(tab.id, g.sub, null, null);
         var attrs = 'data-menu-tab="' + tid + '" data-menu-sub="' + attr(g.sub) + '"';
         if (g.groupName) attrs += ' data-menu-group="' + attr(g.groupName) + '" data-menu-sub3="' + attr(g.sub3) + '"';
-        h += '<div class="dd-col">' +
+        var col = '<div class="dd-col">' +
           '<button class="dd-group-head' + (headOn ? " active" : "") + '" type="button" role="menuitem"' + (headOn ? ' aria-current="true"' : "") + ' ' + attrs + '>' + esc(g.label) + '</button>' +
           '<div class="dd-children">' + g.children.map(function (c) {
             var on = ddActive(tab.id, c.sub, c.groupName, c.sub3);
@@ -2566,6 +2566,7 @@ main { min-width: 0; }
             if (c.sub3) a += ' data-menu-group="' + attr(c.groupName) + '" data-menu-sub3="' + attr(c.sub3) + '"';
             return '<button class="dd-link' + (on ? " active" : "") + '" type="button" role="menuitem"' + (on ? ' aria-current="true"' : "") + ' ' + a + '>' + esc(c.label) + '</button>';
           }).join("") + '</div></div>';
+        return col;
       }).join("") + '</div></div>';
       return h;
     }
