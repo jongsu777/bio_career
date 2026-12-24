@@ -126,9 +126,9 @@
  "home": {
   "id": "home",
   "panelId": "panelHome",
-  "ariaLabel": "🗺️ 바이오진로 로드맵",
-  "title": "🗺️ 바이오진로 로드맵",
-  "crumb": "🗺️ 바이오진로 로드맵",
+  "ariaLabel": "🗺️ Bio Roadmap",
+  "title": "🗺️ Bio Roadmap",
+  "crumb": "🗺️ Bio Roadmap",
   "sub": "2003년생 군필 · UNIST 생명과학과 2학년(곧 3학년) · 남은 학부 2년(조기 1년) → 3대 루트 → 미국 포닥 → 한국 복귀 · 2026-12-24 기준",
   "blocks": [
    {

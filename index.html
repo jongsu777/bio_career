@@ -2292,7 +2292,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
 
 <header class="site-header" id="siteHeader">
   <div class="nav-bar">
-    <h1 class="brand" id="appTitle" role="link" tabindex="0" title="홈 · 바이오진로 로드맵으로 이동" aria-label="Bio Roadmap 홈 — 바이오진로 로드맵으로 이동">🧬 Bio Roadmap</h1>
+    <h1 class="brand" id="appTitle" role="link" tabindex="0" title="홈 · Bio Roadmap으로 이동" aria-label="Bio Roadmap 홈으로 이동">🧬 Bio Roadmap</h1>
     <nav class="topnav" id="tabNav" role="navigation" aria-label="바이오 진로 메뉴"></nav>
     <div class="nav-actions">
       <button class="menu-toggle" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" aria-label="메뉴 열기"><span aria-hidden="true">☰</span></button>
@@ -2806,7 +2806,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
   /* 메인(홈) = 🗺️ 바이오진로 로드맵 패널 — data/roadmap.json의 home.blocks를 다른 페이지와 같은 카드/블록 렌더러로 그린다. */
   function homePanelHtml(r) {
     var d = r.home || {};
-    var h = '<section class="panel" data-panel="' + attr(d.id || "home") + '" id="' + attr(d.panelId || "panelHome") + '" role="tabpanel" aria-label="' + attr(d.ariaLabel || d.title || "바이오진로 로드맵") + '">';
+    var h = '<section class="panel" data-panel="' + attr(d.id || "home") + '" id="' + attr(d.panelId || "panelHome") + '" role="tabpanel" aria-label="' + attr(d.ariaLabel || d.title || "Bio Roadmap") + '">';
     h += '<div class="subview" data-sub="main">' + (d.blocks || []).map(function (b) { return isCard(b) ? cardHtml(b, d) : blockHtml(b, d); }).join("") + '</div>';
     return h + '</section>';
   }
@@ -3442,10 +3442,10 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
       if (!phCrumbsEl || !phTitleEl) return;
       var crumbs = "";
       var title = "", sub = "";
-      var homeBtn = '<button class="ph-crumb" type="button" data-ph-home="1" aria-label="홈 — 바이오진로 로드맵으로 이동" title="홈 — 바이오진로 로드맵으로 이동"><span class="ph-home-ico" aria-hidden="true">🏠</span>홈</button>';
+      var homeBtn = '<button class="ph-crumb" type="button" data-ph-home="1" aria-label="홈 — Bio Roadmap으로 이동" title="홈 — Bio Roadmap으로 이동"><span class="ph-home-ico" aria-hidden="true">🏠</span>홈</button>';
       if (curTab === "home") {
         var homeDef = r.home || {};
-        var homeLbl = homeDef.crumb || homeDef.title || "🗺️ 바이오진로 로드맵";
+        var homeLbl = homeDef.crumb || homeDef.title || "🗺️ Bio Roadmap";
         crumbs = homeBtn + '<span class="ph-sep" aria-hidden="true">›</span><span class="ph-cur" aria-current="location">' + esc(homeLbl) + '</span>';
         title = homeLbl;
         sub = homeDef.sub || "";
