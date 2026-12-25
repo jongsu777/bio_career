@@ -516,6 +516,29 @@ body {
   word-break: keep-all;
   overflow-wrap: anywhere;
   min-width: 0;
+  flex: 1 1 auto;
+}
+.top-update-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid rgb(245 158 11 / .45);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (prefers-color-scheme: dark) {
+  .top-update-badge {
+    background: rgb(245 158 11 / .18);
+    color: #fcd34d;
+    border-color: rgb(245 158 11 / .38);
+  }
 }
 /* ===== 대학 홈페이지 서브페이지 스타일 Page Header: 브레드크럼 + 큰 제목 + 뒤로/목록 버튼 ===== */
 .page-header {
@@ -2370,6 +2393,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
   <div class="sub-strip">
     <div class="sub-strip-inner">
       <p class="top-info" id="appInfo"></p>
+      <span class="top-update-badge" id="appUpdateBadge" hidden></span>
     </div>
   </div>
 </header>
@@ -2887,6 +2911,11 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     // 상단(Header)
     $("#appTitle").textContent = "🧬 Bio Roadmap";
     $("#appInfo").textContent = r.header.info;
+    var ub = $("#appUpdateBadge");
+    if (ub && r.header.updateBadge) {
+      ub.textContent = r.header.updateBadge;
+      ub.hidden = false;
+    }
 
     // 1차 탭 라벨 합치기 (예: ['UNIST','생명과학랩실'] → 'UNIST 생명과학랩실')
     function tabLabelText(t) {
@@ -4066,7 +4095,7 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
     boot(emb);
   } else if (typeof fetch === "function") {
     Promise.all(missing.map(function (n) {
-      return fetch("./data/" + n + ".json?v=20261225bs6").then(function (res) { return res.json(); });
+      return fetch("./data/" + n + ".json?v=20261225bs7").then(function (res) { return res.json(); });
     })).then(function (arr) {
       missing.forEach(function (n, i) { emb[n] = arr[i]; });
       boot(emb);
