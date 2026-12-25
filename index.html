@@ -1880,22 +1880,36 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
   min-width: 0;
 }
 .fac-card[hidden] { display: none; }
+.fac-top-split {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+.fac-photo-col {
+  flex-shrink: 0;
+}
+.fac-main-col {
+  flex: 1;
+  min-width: 0;
+}
 .fac-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px 12px; flex-wrap: wrap; }
 .fac-who-wrap { display: flex; align-items: center; gap: 13px; min-width: 0; }
 .fac-photo {
-  width: 68px;
-  height: 82px;
+  display: block;
+  width: 148px;
+  height: 192px;
   border-radius: 14px;
   object-fit: cover;
   object-position: top center;
   flex-shrink: 0;
   background: var(--card);
   border: 1px solid var(--line);
-  box-shadow: 0 2px 8px rgb(15 23 42 / .08);
+  box-shadow: 0 3px 10px rgb(15 23 42 / .10);
 }
 @media (max-width: 639px) {
+  .fac-top-split { gap: 12px; }
   .fac-who-wrap { gap: 10px; }
-  .fac-photo { width: 58px; height: 70px; border-radius: 12px; }
+  .fac-photo { width: 96px; height: 126px; border-radius: 12px; }
 }
 .fac-who { min-width: 0; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
 .fac-name { font-size: 16px; font-weight: 700; line-height: 1.35; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
@@ -2528,24 +2542,29 @@ button.pd-pill:hover .prof-arrow { transform: translateX(2px); }
 
   function facCardHtml(f, anchorId) {
     var h = '<article class="fac-card"' + (anchorId ? ' id="' + attr(anchorId) + '"' : '') + (f.cats ? ' data-cats="' + attr(f.cats) + '"' : '') + '>';
-    var photoHtml = f.photo ? '<img class="fac-photo" src="' + attr(f.photo) + '" alt="' + attr(String(f.name || "").replace(/<[^>]+>/g, "")) + ' 교수 사진" loading="lazy">' : '';
-    h += '<div class="fac-head"><div class="fac-who-wrap">' + photoHtml + '<div class="fac-who">' +
+    var photoHtml = f.photo ? '<div class="fac-photo-col"><img class="fac-photo" src="' + attr(f.photo) + '" alt="' + attr(String(f.name || "").replace(/<[^>]+>/g, "")) + ' 교수 사진" loading="lazy"></div>' : '';
+    var rightHtml = '<div class="fac-head"><div class="fac-who-wrap"><div class="fac-who">' +
          '<div class="fac-name">' + f.name + (f.pos ? '<span class="fac-pos">' + f.pos + '</span>' : '') + '</div>' +
          '<div class="fac-org">' + f.org + '</div></div></div>';
     if (f.rank || f.homepage) {
-      h += '<div class="fac-head-actions">';
-      if (f.rank) h += '<span class="fac-rank">' + f.rank + '</span>';
-      if (f.homepage) h += '<a class="fac-link-btn" href="' + attr(f.homepage) + '" target="_blank" rel="noopener noreferrer">🌐 랩 홈페이지 ↗</a>';
-      h += '</div>';
+      rightHtml += '<div class="fac-head-actions">';
+      if (f.rank) rightHtml += '<span class="fac-rank">' + f.rank + '</span>';
+      if (f.homepage) rightHtml += '<a class="fac-link-btn" href="' + attr(f.homepage) + '" target="_blank" rel="noopener noreferrer">🌐 랩 홈페이지 ↗</a>';
+      rightHtml += '</div>';
     }
-    h += '</div>';
+    rightHtml += '</div>';
     if (f.tags && f.tags.length) {
-      h += '<div class="fac-tags">' + f.tags.map(function (t) {
+      rightHtml += '<div class="fac-tags">' + f.tags.map(function (t) {
         var o = (typeof t === "string") ? { text: t, rec: false } : t;
         return '<span class="fac-tag' + (o.rec ? ' rec' : '') + '">' + o.text + '</span>';
       }).join("") + '</div>';
     }
-    h += '<p class="fac-desc">' + f.desc + '</p>';
+    rightHtml += '<p class="fac-desc">' + f.desc + '</p>';
+    if (photoHtml) {
+      h += '<div class="fac-top-split">' + photoHtml + '<div class="fac-main-col">' + rightHtml + '</div></div>';
+    } else {
+      h += rightHtml;
+    }
     if (f.stats && f.stats.length) h += facStatsHtml(f.stats, f);
     h += facAnalysisHtml(f);
     h += '</article>';
