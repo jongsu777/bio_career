@@ -296,6 +296,9 @@ body {
   white-space: nowrap;
   font-size: 12.5px;
 }
+/* 4차 플라이아웃(2차 그룹 > 3차 그룹 > 칩)이 있는 플라이아웃은 잘리지 않게 overflow를 열어 둔다 */
+.dd-flyout.has-nested { overflow: visible; }
+.dd-fly .dd-flyout .dd-link { white-space: nowrap; }
 @media (prefers-color-scheme: dark) {
   .dd-link.active { color: #93c5fd; background: rgb(96 165 250 / .16); }
   .dd-item:hover > .dd-parent,
@@ -434,6 +437,11 @@ body {
 .m-sub2.m-sub2-grid2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+/* 4차 메뉴(2차 그룹 > 3차 그룹 > 칩) 아코디언 */
+.m-group-3 { display: flex; flex-direction: column; min-width: 0; }
+.m-sub3 { margin: 2px 0 4px 8px; padding: 4px 6px; background: rgb(15 23 42 / .035); }
+.m-sub3 .m-child { min-height: 34px; padding: 3px 10px; font-size: 12.5px; }
+.m-sub3 .m-link { font-size: 13px; }
 .m-sub2.m-sub2-grid[hidden],
 .m-sub2.m-sub2-grid2[hidden] { display: none; }
 .m-sub2.m-sub2-grid .m-child,
@@ -2581,10 +2589,10 @@ body.auth-locked #mainPanels { display: none !important; }
   function attr(s) { return esc(s); }
 
   /* =====================================================================
-     데이터 로드 — Supabase bio_sections(RLS) 9행(사용자 JWT)만 사용한다.
+     데이터 로드 — Supabase bio_sections(RLS) 10행(사용자 JWT)만 사용한다.
      (정적 JSON 폴백 없음 · 1안 Full RLS Lock 2026-12-31)
      ===================================================================== */
-  var DATA_NAMES = ["roadmap", "tab1_faculty", "tab_bme", "tab2_recommend", "tab3_domestic", "tab4_us", "tab5_postdoc", "tab6_return", "tab7_vet"];
+  var DATA_NAMES = ["roadmap", "tab1_faculty", "tab_bme", "tab2_recommend", "tab3_domestic", "tab4_us", "tab5_postdoc", "tab6_return", "tab7_vet", "tab8_explore"];
 
   /* =====================================================================
      렌더러 — JSON 블록 → HTML 문자열
@@ -2747,7 +2755,7 @@ body.auth-locked #mainPanels { display: none !important; }
     return '<div class="fac-analysis school-analysis">' + groups.map(function (g) {
       return '<div class="fit-box ' + attr(g.kind) + '">' +
         '<span class="fit-label ' + attr(g.kind) + '">' + esc(g.label) + '</span>' +
-        '<ul>' + (g.items || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+        '<ul>' + (g.items || []).map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul></div>';
     }).join("") + '</div>';
   }
 
@@ -3034,6 +3042,25 @@ body.auth-locked #mainPanels { display: none !important; }
     return '<section class="panel" data-panel="' + attr(data.id) + '" id="' + attr(def.panelId) + '" role="tabpanel" aria-label="' + attr(data.ariaLabel) + '">' + h + '</section>';
   }
 
+  /* 탭 하나 = 패널 하나. roadmap의 file(1개) 또는 parts(여러 파일)의 뷰들을 한 패널의 subview로 합쳐 그린다.
+     (sub 뷰 id는 subAlias[file][view]로 바꿔 탭 안에서 겹치지 않게 한다) */
+  function subIdFor(def, file, vid) {
+    var al = (def.subAlias && def.subAlias[file]) || {};
+    return al[vid] || vid;
+  }
+  function tabPanelHtml(def, D) {
+    var files = (def.parts && def.parts.length) ? def.parts : (def.file ? [def.file] : []);
+    var h = "";
+    files.forEach(function (f) {
+      var data = D[f] || {};
+      Object.keys(data.views || {}).forEach(function (vid) {
+        h += '<div class="subview" data-sub="' + attr(subIdFor(def, f, vid)) + '">' + viewHtml(data.views[vid], data) + '</div>';
+      });
+      (data.tail || []).forEach(function (b) { h += blockHtml(b, data); });
+    });
+    return '<section class="panel" data-panel="' + attr(def.id) + '" id="' + attr(def.panelId) + '" role="tabpanel" aria-label="' + attr(def.ariaLabel || def.id) + '">' + h + '</section>';
+  }
+
   /* 메인(홈) = 🗺️ 바이오진로 로드맵 패널 — data/roadmap.json의 home.blocks를 다른 페이지와 같은 카드/블록 렌더러로 그린다. */
   function homePanelHtml(r) {
     var d = r.home || {};
@@ -3081,78 +3108,109 @@ body.auth-locked #mainPanels { display: none !important; }
     }
 
     /* 2차 하위 메뉴 표시 이름 (사용자 요청 반영: data/*.json은 그대로 두고 표시 라벨만 덮어쓴다)
-       - lab > summary      : '18명 요약'        → '생명과학랩실'
-       - lab > 교수 18명 그룹 : '교수별 상세 18명' → '생명과학교수님' */
+       - tab1_faculty > summary : '18명 요약'        → 'BS Lab'
+       - tab1_faculty > 교수 그룹: '교수별 상세 18명' → 'BS Professors' */
     var SUB_LABEL_OVERRIDE = {
-      lab: { summary: "BS Lab", profGroup: "BS Professors" },
-      bme: { summary: "BME Lab", profGroup: "BME Professors" }
+      tab1_faculty: { summary: "BS Lab", profGroup: "BS Professors" },
+      tab_bme: { summary: "BME Lab", profGroup: "BME Professors" }
     };
-    function subLabel(tabId, it) {
-      var ov = SUB_LABEL_OVERRIDE[tabId];
+    function subLabel(file, it) {
+      var ov = SUB_LABEL_OVERRIDE[file];
       return (ov && it && ov[it.id]) ? ov[it.id] : (it ? it.label : "");
+    }
+
+    /* 탭 정의(roadmap.tabs) → 메뉴 트리
+       · file       : 데이터 파일 1개(기존 방식 — 그 파일의 subbar/chips에서 2차 메뉴를 자동 구성)
+       · parts      : 여러 데이터 파일을 한 탭 패널로 합칠 때의 파일 목록. sub 뷰 id가 겹치면 subAlias[file][view]로 바꾼다.
+       · menuSpec   : 2차 메뉴의 순서·구성을 roadmap에서 직접 지정(병합 탭용)
+            { k:"view",  file, view }  → 그 뷰 하나를 2차 링크로
+            { k:"chips", file }        → 그 파일의 칩(교수 이름) 묶음을 2차 그룹으로
+            { k:"group", file, label } → 그 파일의 2차(subbar) 항목 전체를 label 이름의 2차 그룹으로
+       (4차 메뉴: 2차 그룹 → 3차 항목(자체에 sub3 칩 그룹이 있으면 c.children을 가진 그룹) → 4차 칩) */
+    function tabFiles(t) { return (t.parts && t.parts.length) ? t.parts : (t.file ? [t.file] : []); }
+    function subIdOf(t, file, vid) {
+      var al = (t.subAlias && t.subAlias[file]) || {};
+      return al[vid] || vid;
     }
 
     function buildMenu(D, r) {
       var menu = { tabs: [], map: {}, path: {}, sub3Labels: {} };
+
+      function sub3Of(d, vid) {
+        var gs = [];
+        collectSub3((d.views || {})[vid] && d.views[vid].blocks, gs);
+        return gs.length ? gs[0] : null;
+      }
+      // 2차 항목(it) 하나 → 노드. 뷰 안에 sub3 칩 그룹이 있으면 3차(c.children)를 가진 group, 없으면 link
+      function itemNode(t, file, d, it) {
+        var sid = subIdOf(t, file, it.id);
+        var g = sub3Of(d, it.id);
+        if (g && g.chips && g.chips.length) {
+          var gname = g.group || (t.id + "_" + it.id);
+          menu.sub3Labels[gname] = {};
+          var kids = g.chips.map(function (c) {
+            menu.sub3Labels[gname][c.id] = c.label;
+            return { label: c.label, sub: sid, sub3: c.id, groupName: gname };
+          });
+          return { type: "group", label: subLabel(file, it), sub: sid, sub3: g.chips[0].id, groupName: gname, children: kids };
+        }
+        return { type: "link", sub: sid, label: subLabel(file, it) };
+      }
+      function chipsNode(t, file, d) {
+        var cItems = (d.chips && d.chips.items) || [];
+        var allProf = cItems.length && cItems.every(function (c) { return /^p_/.test(c.id); });
+        var profOv = SUB_LABEL_OVERRIDE[file] && SUB_LABEL_OVERRIDE[file].profGroup;
+        var groupLabel = allProf ? (profOv || ("교수별 상세 " + cItems.length + "명")) : ((d.chips && d.chips.aria) || "상세 보기");
+        return {
+          type: "group",
+          label: groupLabel,
+          sub: cItems[0].id,
+          sub3: null,
+          groupName: null,
+          children: cItems.map(function (c) {
+            return { label: c.label, sub: subIdOf(t, file, c.id), sub3: null, groupName: null };
+          })
+        };
+      }
+
       r.tabs.forEach(function (t) {
-        var d = D[t.file] || {};
         var nodes = [];
-        var hasSubbar = !!(d.subbar && d.subbar.items && d.subbar.items.length);
-        var hasChips = !!(d.chips && d.chips.items && d.chips.items.length);
-        var viewKeys = Object.keys(d.views || {});
-
-        // 각 2차 뷰(view) 안에 있는 3차 sub3 그룹 찾기
-        var vgroups = {};
-        viewKeys.forEach(function (vid) {
-          var gs = [];
-          collectSub3(d.views[vid] && d.views[vid].blocks, gs);
-          if (gs.length) vgroups[vid] = gs[0];
-        });
-
-        if (hasSubbar && hasChips) {
-          // 예: UNIST 생명과학랩실 — '생명과학랩실'(2차 링크) + 교수 이름 칩 18명(그룹)
-          d.subbar.items.forEach(function (it) {
-            nodes.push({ type: "link", sub: it.id, label: subLabel(t.id, it) });
-          });
-          var cItems = d.chips.items;
-          var allProf = cItems.every(function (c) { return /^p_/.test(c.id); });
-          var profOv = SUB_LABEL_OVERRIDE[t.id] && SUB_LABEL_OVERRIDE[t.id].profGroup;
-          var groupLabel = allProf ? (profOv || ("교수별 상세 " + cItems.length + "명")) : (d.chips.aria || "상세 보기");
-          nodes.push({
-            type: "group",
-            label: groupLabel,
-            sub: cItems[0].id,
-            sub3: null,
-            groupName: null,
-            children: cItems.map(function (c) {
-              return { label: c.label, sub: c.id, sub3: null, groupName: null };
-            })
-          });
-        } else {
-          var items = hasSubbar ? d.subbar.items
-            : (hasChips ? d.chips.items
-              : viewKeys.map(function (k) { return { id: k, label: k }; }));
-          items.forEach(function (it) {
-            var g = vgroups[it.id];
-            if (g && g.chips && g.chips.length) {
-              var gname = g.group || (t.id + "_" + it.id);
-              menu.sub3Labels[gname] = {};
-              var children = g.chips.map(function (c) {
-                menu.sub3Labels[gname][c.id] = c.label;
-                return { label: c.label, sub: it.id, sub3: c.id, groupName: gname };
-              });
+        if (t.menuSpec && t.menuSpec.length) {
+          t.menuSpec.forEach(function (sp) {
+            var file = sp.file, d = D[file] || {};
+            if (sp.k === "view") {
+              var sit = ((d.subbar && d.subbar.items) || []).filter(function (x) { return x.id === sp.view; })[0] || { id: sp.view, label: sp.label || sp.view };
+              nodes.push(itemNode(t, file, d, sit));
+            } else if (sp.k === "chips") {
+              nodes.push(chipsNode(t, file, d));
+            } else if (sp.k === "group") {
+              var items = (d.subbar && d.subbar.items) || [];
+              var kids = items.map(function (it) { return itemNode(t, file, d, it); });
               nodes.push({
                 type: "group",
-                label: subLabel(t.id, it),
-                sub: it.id,
-                sub3: g.chips[0].id,
-                groupName: gname,
-                children: children
+                label: sp.label,
+                sub: kids.length ? kids[0].sub : null,
+                sub3: null,
+                groupName: null,
+                children: kids
               });
-            } else {
-              nodes.push({ type: "link", sub: it.id, label: subLabel(t.id, it) });
             }
           });
+        } else {
+          var d = D[t.file] || {};
+          var hasSubbar = !!(d.subbar && d.subbar.items && d.subbar.items.length);
+          var hasChips = !!(d.chips && d.chips.items && d.chips.items.length);
+          var viewKeys = Object.keys(d.views || {});
+          if (hasSubbar && hasChips) {
+            // 예: UNIST 생명과학랩실 — 'BS Lab'(2차 링크) + 교수 이름 칩 18명(그룹)
+            d.subbar.items.forEach(function (it) { nodes.push(itemNode(t, t.file, d, it)); });
+            nodes.push(chipsNode(t, t.file, d));
+          } else {
+            var items = hasSubbar ? d.subbar.items
+              : (hasChips ? d.chips.items
+                : viewKeys.map(function (k) { return { id: k, label: k }; }));
+            items.forEach(function (it) { nodes.push(itemNode(t, t.file, d, it)); });
+          }
         }
 
         // 브레드크럼/Page Header용 경로 (2차/3차 라벨 + 상위 단계 기본 뷰로 이동할 정보)
@@ -3164,7 +3222,11 @@ body.auth-locked #mainPanels { display: none !important; }
             path[n.sub] = { l2: n.label, sub2: n.sub, groupName: n.groupName || null, sub3: n.sub3 };
           } else {
             n.children.forEach(function (c) {
-              path[c.sub] = { l2: n.label, l3: c.label, sub2: n.children[0].sub, groupName: null, sub3: null };
+              if (c.children && c.children.length) {
+                path[c.sub] = { l2: n.label, l3: c.label, sub2: c.sub, groupName: c.groupName || null, sub3: c.sub3 || null };
+              } else {
+                path[c.sub] = { l2: n.label, l3: c.label, sub2: n.children[0].sub, groupName: null, sub3: null };
+              }
             });
           }
         });
@@ -3197,7 +3259,7 @@ body.auth-locked #mainPanels { display: none !important; }
         esc(t.label) + '</button></div>';
     }).join("");
 
-    // 모바일 ☰ 드로어: 상위 7개 + 2차·3차 아코디언
+    // 모바일 ☰ 드로어: 상위 6개 + 2·3·4차 아코디언
     mobileNav.innerHTML = menu.tabs.map(function (tab) {
       var tid = tab.id;
       var subs = tab.nodes.map(function (n, ni) {
@@ -3207,9 +3269,25 @@ body.auth-locked #mainPanels { display: none !important; }
         var gid = "macc_" + tid + "_" + ni;
         var headAttr = 'data-menu-tab="' + attr(tid) + '" data-menu-sub="' + attr(n.sub) + '"';
         if (n.groupName) headAttr += ' data-menu-group="' + attr(n.groupName) + '" data-menu-sub3="' + attr(n.sub3) + '"';
-        var kids = n.children.map(function (c) {
+        var kids = n.children.map(function (c, ci) {
           var a = 'data-menu-tab="' + attr(tid) + '" data-menu-sub="' + attr(c.sub) + '"';
           if (c.sub3) a += ' data-menu-group="' + attr(c.groupName) + '" data-menu-sub3="' + attr(c.sub3) + '"';
+          if (c.children && c.children.length) {
+            // 4차가 있는 3차 항목: 아코디언 하나 더
+            var cgid = gid + "_" + ci;
+            var gk = c.children.map(function (g) {
+              var a2 = 'data-menu-tab="' + attr(tid) + '" data-menu-sub="' + attr(g.sub) + '"';
+              if (g.sub3) a2 += ' data-menu-group="' + attr(g.groupName) + '" data-menu-sub3="' + attr(g.sub3) + '"';
+              return '<button class="m-link m-child" type="button" ' + a2 + '>' + esc(g.label) + '</button>';
+            }).join("");
+            return '<div class="m-group m-group-3">' +
+              '<div class="m-row m-row-sub">' +
+                '<button class="m-link m-child m-group-head" type="button" ' + a + '>' + esc(c.label) + '</button>' +
+                '<button class="m-acc-btn" type="button" data-acc-sub="' + cgid + '" aria-expanded="false" aria-label="' + attr(c.label) + ' 하위 메뉴 펼치기"><span class="acc-ico" aria-hidden="true">▸</span></button>' +
+              '</div>' +
+              '<div class="m-sub2 m-sub3" id="' + cgid + '" hidden>' + gk + '</div>' +
+            '</div>';
+          }
           return '<button class="m-link m-child" type="button" ' + a + '>' + esc(c.label) + '</button>';
         }).join("");
         return '<div class="m-group">' +
@@ -3230,7 +3308,7 @@ body.auth-locked #mainPanels { display: none !important; }
     }).join("");
 
     var main = $("#mainPanels");
-    main.innerHTML = homePanelHtml(r) + r.tabs.map(function (t) { return panelHtml(t, D[t.file]); }).join("");
+    main.innerHTML = homePanelHtml(r) + r.tabs.map(function (t) { return tabPanelHtml(t, D); }).join("");
 
     // 약어(uni-chip) title 풀어쓰기
     var ABBR = (D.tab2_recommend && D.tab2_recommend.abbr) || [];
@@ -3257,7 +3335,7 @@ body.auth-locked #mainPanels { display: none !important; }
         }
         return null;
       }
-      [{ tab: "lab", d: D.tab1_faculty || {} }, { tab: "bme", d: D.tab_bme || {} }].forEach(function (src) {
+      [{ tab: "lab", d: D.tab1_faculty || {} }, { tab: "lab", d: D.tab_bme || {} }].forEach(function (src) {
         var fviews = src.d.views || {};
         Object.keys(fviews).forEach(function (vid) {
           if (!/^p_/.test(vid)) return;
@@ -3442,7 +3520,11 @@ body.auth-locked #mainPanels { display: none !important; }
       var tdef = null;
       r.tabs.forEach(function (t) { if (t.id === tabId) tdef = t; });
       if (!tdef) return null;
-      var td = D[tdef.file] || {};
+      var files = tabFiles(tdef), td = null;
+      for (var fi = 0; fi < files.length; fi++) {
+        if ((D[files[fi]] || {}).views && (D[files[fi]].views || {})[subId]) { td = D[files[fi]]; break; }
+      }
+      if (!td) return null;
       var v = (td.views || {})[subId];
       if (!v) return null;
       var g = null;
@@ -3470,8 +3552,8 @@ body.auth-locked #mainPanels { display: none !important; }
     }
 
     function pageHeading(tabLbl, p, s3) {
-      // 1) 교수 상세(lab/bme > p_*): "○○ 교수 연구실" + 랩·호실
-      if ((curTab === "lab" || curTab === "bme") && curSub && /^p_/.test(curSub)) {
+      // 1) 교수 상세(유니스트랩 > p_*): "○○ 교수 연구실" + 랩·호실
+      if (curTab === "lab" && curSub && /^p_/.test(curSub)) {
         var fac = findFacData(curSub);
         if (fac) {
           var posParts = String(fac.pos || "").split("·");
@@ -3486,10 +3568,10 @@ body.auth-locked #mainPanels { display: none !important; }
       }
       // 2) 생명과학랩실 / BME랩실 요약
       if (curTab === "lab" && curSub === "summary") {
-        return { title: SUB_LABEL_OVERRIDE.lab.summary, sub: "UNIST 생명과학과 교수 18명 · 랩·분야·미국 네트워크 한눈 요약" };
+        return { title: SUB_LABEL_OVERRIDE.tab1_faculty.summary, sub: "UNIST 생명과학과 교수 18명 · 랩·분야·미국 네트워크 한눈 요약" };
       }
-      if (curTab === "bme" && curSub === "summary") {
-        return { title: SUB_LABEL_OVERRIDE.bme.summary, sub: "UNIST BME 순수 바이오 교수 9명 · 랩·분야·미국 네트워크 한눈 요약" };
+      if (curTab === "lab" && curSub === "bme_summary") {
+        return { title: SUB_LABEL_OVERRIDE.tab_bme.summary, sub: "UNIST BME 순수 바이오 교수 11명 · 랩·분야·미국 네트워크 한눈 요약" };
       }
       // 3) 3차 뷰(대학 상세·수의대 상세 등)
       if (s3 && s3.key) {
@@ -3514,8 +3596,10 @@ body.auth-locked #mainPanels { display: none !important; }
     }
 
     function listTargetForPage() {
-      if ((curTab === "lab" || curTab === "bme") && curSub && /^p_/.test(curSub)) {
-        return { tab: curTab, sub: "summary", s3: null, name: SUB_LABEL_OVERRIDE[curTab].summary };
+      if (curTab === "lab" && curSub && /^p_/.test(curSub)) {
+        var isBme = !!((D.tab_bme || {}).views || {})[curSub];
+        var labFile = isBme ? "tab_bme" : "tab1_faculty";
+        return { tab: "lab", sub: isBme ? "bme_summary" : "summary", s3: null, name: SUB_LABEL_OVERRIDE[labFile].summary };
       }
       var s3 = activeSub3Info();
       if (s3 && s3.key) {
@@ -3648,6 +3732,15 @@ body.auth-locked #mainPanels { display: none !important; }
       if (p.groupName) {
         for (i = 0; i < tab.nodes.length; i++) {
           if (tab.nodes[i].type === "group" && tab.nodes[i].groupName === p.groupName) { node = tab.nodes[i]; break; }
+        }
+        if (!node) {
+          // 4차 메뉴(2차 그룹 > 3차 그룹 > 칩): 현재 3차 그룹의 4차 항목만 보여준다
+          for (i = 0; i < tab.nodes.length && !node; i++) {
+            var cs = tab.nodes[i].children || [];
+            for (j = 0; j < cs.length; j++) {
+              if (cs[j].type === "group" && cs[j].groupName === p.groupName) { node = cs[j]; break; }
+            }
+          }
         }
       }
       if (!node) {
@@ -3874,8 +3967,25 @@ body.auth-locked #mainPanels { display: none !important; }
       renderPageHeader();
     }
 
+    /* 예전 8탭 시절의 탭 id가 남아 있는 내부 링크·북마크 호환: 병합된 탭으로 옮겨 준다. */
+    var TAB_ALIAS = {
+      bme: { tab: "lab", subMap: { summary: "bme_summary" } },
+      reclab: { tab: "lab" },
+      domestic: { tab: "grad" },
+      usphd: { tab: "grad" }
+    };
+    function resolveTarget(tab, sub, s3) {
+      var al = TAB_ALIAS[tab];
+      if (!al) return { tab: tab, sub: sub, s3: s3 };
+      var ns = sub;
+      if (sub && al.subMap && al.subMap[sub]) ns = al.subMap[sub];
+      return { tab: al.tab, sub: ns, s3: s3 };
+    }
+
     // 앱 안 이동: 상태 반영 → URL 해시 push → 맨 위로 스크롤.
     function navigateTo(tab, sub, s3Key) {
+      var rt = resolveTarget(tab, sub, s3Key || null);
+      tab = rt.tab; sub = rt.sub; s3Key = rt.s3;
       if (!panels[tab]) tab = "lab";
       if (sub == null) sub = defaultSub[tab];
       var before = curTab ? stateOf() : null;
@@ -3910,6 +4020,7 @@ body.auth-locked #mainPanels { display: none !important; }
     // URL 해시 → 화면 상태 (초기 로드 길과 브라우저 뒤로/앞으로 popstate·hashchange에서)
     function routeFromLocation() {
       var st = parseHash(location.hash);
+      if (st) st = resolveTarget(st.tab, st.sub, st.s3);
       if (!st || !panels[st.tab]) st = { tab: "home", sub: "main", s3: null };
       if (st.tab === "home") st.sub = "main";
       if (!hasSubView(st.tab, st.sub)) st.sub = defaultSub[st.tab];
@@ -3939,6 +4050,27 @@ body.auth-locked #mainPanels { display: none !important; }
       if (!groupName) return true;
       return activeSub3Key(groupName) === sub3;
     }
+    /* 3차 항목 하나 → dd-link 버튼. 자체에 4차(c.children)가 있으면 옆으로 열리는 플라이아웃(dd-item)으로 */
+    function ddChildHtml(tid, c) {
+      var on = ddActive(tid, c.sub, c.groupName, c.sub3);
+      var a = 'data-menu-tab="' + tid + '" data-menu-sub="' + attr(c.sub) + '"';
+      if (c.sub3) a += ' data-menu-group="' + attr(c.groupName) + '" data-menu-sub3="' + attr(c.sub3) + '"';
+      if (c.children && c.children.length) {
+        return '<div class="dd-item has-sub dd-item-3">' +
+          '<button class="dd-link dd-parent' + (on ? " active" : "") + '" type="button" role="menuitem" aria-haspopup="true"' + (on ? ' aria-current="true"' : "") + ' ' + a + '>' +
+            '<span class="dd-lbl">' + esc(c.label) + '</span><span class="dd-arrow" aria-hidden="true">\u203A</span>' +
+          '</button>' +
+          '<div class="dd-fly"><div class="dd-flyout" role="menu" aria-label="' + attr(c.label) + ' 하위 메뉴">' +
+            c.children.map(function (g) {
+              var on2 = ddActive(tid, g.sub, g.groupName, g.sub3);
+              var a2 = 'data-menu-tab="' + tid + '" data-menu-sub="' + attr(g.sub) + '"';
+              if (g.sub3) a2 += ' data-menu-group="' + attr(g.groupName) + '" data-menu-sub3="' + attr(g.sub3) + '"';
+              return '<button class="dd-link' + (on2 ? " active" : "") + '" type="button" role="menuitem"' + (on2 ? ' aria-current="true"' : "") + ' ' + a2 + '>' + esc(g.label) + '</button>';
+            }).join("") +
+          '</div></div></div>';
+      }
+      return '<button class="dd-link' + (on ? " active" : "") + '" type="button" role="menuitem"' + (on ? ' aria-current="true"' : "") + ' ' + a + '>' + esc(c.label) + '</button>';
+    }
     function dropdownHtml(tab) {
       var tid = attr(tab.id);
       var h = '<div class="dd-list" role="menu">';
@@ -3952,17 +4084,13 @@ body.auth-locked #mainPanels { display: none !important; }
         var headOn = ddActive(tab.id, n.sub, null, null);
         var attrs = 'data-menu-tab="' + tid + '" data-menu-sub="' + attr(n.sub) + '"';
         if (n.groupName) attrs += ' data-menu-group="' + attr(n.groupName) + '" data-menu-sub3="' + attr(n.sub3) + '"';
+        var nested = n.children.some(function (c) { return c.children && c.children.length; });
         h += '<div class="dd-item has-sub">' +
           '<button class="dd-link dd-parent' + (headOn ? " active" : "") + '" type="button" role="menuitem" aria-haspopup="true"' + (headOn ? ' aria-current="true"' : "") + ' ' + attrs + '>' +
             '<span class="dd-lbl">' + esc(n.label) + '</span><span class="dd-arrow" aria-hidden="true">\u203A</span>' +
           '</button>' +
-          '<div class="dd-fly"><div class="dd-flyout' + (n.children.length > 12 ? ' dd-flyout-grid' : n.children.length >= 10 ? ' dd-flyout-grid2' : '') + '" role="menu" aria-label="' + attr(n.label) + ' 하위 메뉴">' +
-            n.children.map(function (c) {
-              var on = ddActive(tab.id, c.sub, c.groupName, c.sub3);
-              var a = 'data-menu-tab="' + tid + '" data-menu-sub="' + attr(c.sub) + '"';
-              if (c.sub3) a += ' data-menu-group="' + attr(c.groupName) + '" data-menu-sub3="' + attr(c.sub3) + '"';
-              return '<button class="dd-link' + (on ? " active" : "") + '" type="button" role="menuitem"' + (on ? ' aria-current="true"' : "") + ' ' + a + '>' + esc(c.label) + '</button>';
-            }).join("") +
+          '<div class="dd-fly"><div class="dd-flyout' + (n.children.length > 12 ? ' dd-flyout-grid' : n.children.length >= 10 ? ' dd-flyout-grid2' : '') + (nested ? ' has-nested' : '') + '" role="menu" aria-label="' + attr(n.label) + ' 하위 메뉴">' +
+            n.children.map(function (c) { return ddChildHtml(tid, c); }).join("") +
           '</div></div></div>';
       });
       return h + '</div>';
@@ -4230,7 +4358,7 @@ body.auth-locked #mainPanels { display: none !important; }
      시작 — Supabase 로그인·권한 확인 뒤에만 bio_sections(RLS)에서 데이터 로드
      · 비로그인 → 잠금 게이트(로그인/회원가입)
      · 로그인됐지만 is_admin 아님 & (status !== 'approved' 또는 'bio' 없음) → 승인 대기 / 권한 없음 화면 + 로그아웃
-     · 허용 → bio_sections 9행을 사용자 JWT로만 로드(정적 data/*.json 폴백 없음)
+     · 허용 → bio_sections 10행을 사용자 JWT로만 로드(정적 data/*.json 폴백 없음)
      ===================================================================== */
   var SB_URL = "https://yrgszrdhasikgwoksafl.supabase.co";
   var SB_KEY = "sb_publishable_R-MoSeRkTvjXtC4s4Dmfnw_lwL6Rtmd";
@@ -4362,7 +4490,7 @@ body.auth-locked #mainPanels { display: none !important; }
   }
   function bioCloseModal() { var mo = document.getElementById("authModal"); if (mo) mo.hidden = true; }
 
-  // bio_sections 9행을 사용자 JWT로만 불러와 boot(D)
+  // bio_sections 10행을 사용자 JWT로만 불러와 boot(D)
   function bioLoadSections(session) {
     var headers = { "apikey": SB_KEY, "Authorization": "Bearer " + session.access_token };
     return fetch(SB_URL + "/rest/v1/bio_sections?select=id,payload", { headers: headers, cache: "no-store" }).then(function (res) {
